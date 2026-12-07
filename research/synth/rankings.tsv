@@ -50,6 +50,7 @@ Ceremonial Dagger	RY25	B	tier
 Chance Doll	E-G	A	rank #11 of 41
 Chance Doll	RR25	A	tier
 Charged Perforator	RY25	S	tier
+Charged Perforator	TM24	A	#2 of 14
 Chronic Expansion	E-W	B	rank #13 of 35
 Chronic Expansion	R24	S	tier
 Chronic Expansion	S25	A	tier
@@ -64,6 +65,7 @@ Crowbar	E-W	A	rank #7 of 35
 Crowbar	RY25	C	tier
 Death Mark	E-G	B	rank #15 of 41
 Death Mark	RY25	B	tier
+Defense Nucleus	TM24	D	#14 of 14
 Defiant Gouge	P22	D	tier
 Defiant Gouge	RT22	D	F
 Delicate Watch	E-W	A	rank #10 of 35
@@ -84,6 +86,7 @@ Elusive Antlers	E-W	A	rank #12 of 35
 Elusive Antlers	RR25	S	tier
 Elusive Antlers	W25	B	tier
 Empathy Cores	RY25	A	tier
+Empathy Cores	TM24	B	#6 of 14
 Encrusted Key	E-V	A	rank #2 of 14
 Energy Drink	E-W	S	rank #3 of 35
 Energy Drink	RY25	S	tier
@@ -109,6 +112,7 @@ Functional Coupler	RA25	S	tier
 Functional Coupler	W25	S	tier
 Gasoline	E-W	A	rank #5 of 35
 Gasoline	RY25	S	tier
+Genesis Loop	TM24	C	#10 of 14
 Gesture of the Drowned	P22	S	tier
 Gesture of the Drowned	RT22	S	
 Ghor's Tome	E-G	C	rank #28 of 41
@@ -120,6 +124,7 @@ Growth Nectar	E-R	B	rank #22 of 34
 H3AD-5T v2	E-R	A	rank #5 of 34
 H3AD-5T v2	PC22	S	tier
 H3AD-5T v2	RY25	S	tier
+Halcyon Seed	TM24	B	#9 of 14
 Happiest Mask	E-R	D	rank #33 of 34
 Happiest Mask	PC22	D	tier
 Hardlight Afterburner	E-R	B	rank #15 of 34
@@ -131,7 +136,7 @@ Hearty Stew	E-M	B	rank #3 of 5
 Hearty Stew	RA25	A	tier
 Hearty Stew	W25	A	tier
 Helfire Tincture	P22	B	tier
-Helfire Tincture	RT22	B	
+Helfire Tincture	RT22	B	tier
 Her Biting Embrace	PE22	C	tier
 Hiker's Boots	E-W	A	rank #4 of 35
 Hiker's Boots	RA25	A	tier
@@ -146,6 +151,7 @@ Infusion	E-G	C	rank #36 of 41
 Infusion	RY25	A	tier
 Interstellar Desk Plant	E-R	B	rank #19 of 34
 Interstellar Desk Plant	PC22	D	tier
+Irradiant Pearl	TM24	S	#1 of 14
 Jade Elephant	PE22	B	tier
 Kinetic Dampener	E-G	C	rank #30 of 41
 Kinetic Dampener	RA25	B	tier
@@ -161,6 +167,7 @@ Lens-Maker's Glasses	RY25	S	tier
 Lepton Daisy	E-G	C	rank #37 of 41
 Light Flux Pauldron	P22	D	tier
 Light Flux Pauldron	RT22	C	
+Little Disciple	TM24	A	#4 of 14
 Longstanding Solitude	RR25	S	"best item in the game"
 Lost Seer's Lenses	E-V	C	rank #12 of 14
 Luminous Shot	E-G	B	rank #16 of 41
@@ -172,8 +179,10 @@ Mercurial Rachis	P22	C	tier
 Mercurial Rachis	RT22	C	
 Milky Chrysalis	PE22	B	tier
 Mired Urn	RY25	A	tier
+Mired Urn	TM24	B	#7 of 14
 Mocha	E-W	A	rank #9 of 35
 Molten Perforator	RY25	A	tier
+Molten Perforator	TM24	A	#3 of 14
 Monster Tooth	E-W	C	rank #26 of 35
 Monster Tooth	RY25	C	tier
 Needletick	E-V	B	rank #8 of 14
@@ -197,9 +206,11 @@ Orphaned Core	RA25	S	tier
 Orphaned Core	W25	D	tier
 Paul's Goat Hoof	E-W	S	rank #1 of 35
 Paul's Goat Hoof	RY25	S	tier
+Pearl	TM24	C	#11 of 14
 Personal Shield Generator	E-W	C	rank #24 of 35
 Personal Shield Generator	RY25	B	tier
 Planula	RY25	C	tier
+Planula	TM24	C	#13 of 14
 Plasma Shrimp	E-V	A	rank #4 of 14
 Pluripotent Larva	E-V	B	rank #9 of 14
 Pocket I.C.B.M.	E-R	A	rank #8 of 34
@@ -214,6 +225,7 @@ Primordial Cube	PE22	C	tier
 Purity	P22	B	tier
 Purity	RT22	C	
 Queen's Gland	RY25	C	tier
+Queen's Gland	TM24	B	#8 of 14
 Quick Fix	E-M	C	rank #4 of 5
 Quick Fix	RA25	A	tier
 Quick Fix	W25	C	tier
@@ -256,6 +268,7 @@ Shared Design	PE22	S	tier
 Shattering Justice	E-R	B	rank #14 of 34
 Shattering Justice	PC22	S	tier
 Shatterspleen	RY25	S	tier
+Shatterspleen	TM24	A	#5 of 14
 Shipping Request Form	E-G	B	rank #20 of 41
 Shuriken	E-G	A	rank #12 of 41
 Silence Between Two Strikes	PE22	S	tier
@@ -285,6 +298,7 @@ Symbiotic Scorpion	PC22	S	top of S
 Tentabauble	E-V	C	rank #10 of 14
 The Crowdfunder	PE22	A	high A
 Titanic Knurl	RY25	C	tier
+Titanic Knurl	TM24	C	#12 of 14
 Topaz Brooch	E-W	C	rank #29 of 35
 Topaz Brooch	RY25	A	tier
 Tougher Times	E-W	B	rank #21 of 35
