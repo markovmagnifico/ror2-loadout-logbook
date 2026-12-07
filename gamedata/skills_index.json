@@ -617,7 +617,7 @@
         "Desc":  "Enter target painting mode to launch heat-seeking harpoon missiles that deal 500% damage each. Can store up to 4.",
         "Cooldown":  "2.5",
         "Stock":  "4",
-        "Icon":  null
+        "Icon":  "skills/EngiHarpoons.png"
     },
     {
         "Asset":  "EngiBodyPlaceSpiderMine",
@@ -1027,7 +1027,7 @@
         "Desc":  "Stunning. Dash forward, dealing 700% damage and Exposing enemies after 1 second.",
         "Cooldown":  "8",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/MercBodyFocusedAssault.png"
     },
     {
         "Asset":  "MercBodyAssaulter",
@@ -1905,7 +1905,7 @@
         "Desc":  "Manifest spiraling orbs dealing 150% damage. Hits grant temporary barrier. Exhilarate on activation at max orbs.",
         "Cooldown":  "7",
         "Stock":  "3",
-        "Icon":  null
+        "Icon":  "skills/SeekerBodySoulSpiral.png"
     },
     {
         "Asset":  "tok_skillDescriptionToken:_0",
@@ -2242,6 +2242,526 @@
         "Icon":  "skills/DrifterBodyPassiveScrapToStats.png"
     },
     {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_assets_all_0b9c735f4812638d267bec059cae82d0.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "CancelCleanup",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "SKILL_GENERIC_CANCEL_NAME",
+        "Name":  "Cancel",
+        "Desc":  "Cancel the skill.",
+        "Cooldown":  "0",
+        "Stock":  "0",
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "JailerDroneRemoteOpSkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_JAILER_PRIMARY_SKILL_NAME",
+        "Name":  "Lockdown",
+        "Desc":  "Roots all targets within the target area.",
+        "Cooldown":  "20",
+        "Stock":  "1",
+        "Icon":  "skills/JailerDroneRemoteOpSkillDef.png"
+    },
+    {
+        "Asset":  "BombardmentDroneSkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_BOMBARDMENT_PRIMARY_SKILL_NAME",
+        "Name":  "Bombardment",
+        "Desc":  "Bombards the target area.",
+        "Cooldown":  "15",
+        "Stock":  "1",
+        "Icon":  "skills/BombardmentDroneSkillDef.png"
+    },
+    {
+        "Asset":  "ApproachEnemySkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/ApproachEnemySkillDef.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "DroneJailerTrapSkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_JAILER_PRIMARY_SKILL_NAME",
+        "Name":  "Lockdown",
+        "Desc":  "Roots all targets within the target area.",
+        "Cooldown":  "15",
+        "Stock":  "1",
+        "Icon":  "skills/DroneJailerTrapSkillDef.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "RechargeBeam",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_RECHARGE_PRIMARY_SKILL_NAME",
+        "Name":  "Barrier Buildup",
+        "Desc":  "Projects a barrier onto an allied target.",
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/RechargeBeam.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "LaserDisc",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_COPYCAT_PRIMARY_SKILL_NAME",
+        "Name":  "Freeze Disc",
+        "Desc":  "Fires a bouncing disc that freezes targets.",
+        "Cooldown":  "15",
+        "Stock":  "1",
+        "Icon":  "skills/LaserDisc.png"
+    },
+    {
+        "Asset":  "DroneRecycleRemoteOp",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_CLEANUP_PRIMARY_SKILL_NAME",
+        "Name":  "Recycle",
+        "Desc":  "Slows nearby enemies. Turns dead enemies into pickups that either heal or grant money.",
+        "Cooldown":  "20",
+        "Stock":  "1",
+        "Icon":  "skills/DroneRecycleRemoteOp.png"
+    },
+    {
+        "Asset":  "BombardmentDroneRemoteOpSkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_BOMBARDMENT_PRIMARY_SKILL_NAME",
+        "Name":  "Bombardment",
+        "Desc":  "Bombards the target area.",
+        "Cooldown":  "20",
+        "Stock":  "1",
+        "Icon":  "skills/BombardmentDroneRemoteOpSkillDef.png"
+    },
+    {
+        "Asset":  "ElevateEnemySkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/ElevateEnemySkillDef.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "JunkDroneSupriseSkill",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_JUNK_PRIMARY_SKILL_NAME",
+        "Name":  "Surprise!",
+        "Desc":  "Dispenses temporary items.",
+        "Cooldown":  "120",
+        "Stock":  "1",
+        "Icon":  "skills/JunkDroneSupriseSkill.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "DroneRecycle",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "DRONE_CLEANUP_PRIMARY_SKILL_NAME",
+        "Name":  "Recycle",
+        "Desc":  "Slows nearby enemies. Turns dead enemies into pickups that either heal or grant money.",
+        "Cooldown":  "24",
+        "Stock":  "1",
+        "Icon":  "skills/DroneRecycle.png"
+    },
+    {
+        "Asset":  "GrabEnemySkillDef",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/GrabEnemySkillDef.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc3-drones_static_assets_all_1763fafcb870dfd01c839716beb5a820.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
         "Asset":  "CommandShieldFormation",
         "Bundle":  "ror2-dlc3-dronetech_static_assets_all_d9d51e73507c9bac82b904f47546cfa8.bundle",
         "Token":  "DRONETECH_UTILITY_ALT_NAME",
@@ -2289,7 +2809,7 @@
         "Desc":  "Stunning. Deploys a cage on the target that deals 300% damage and pulls in nearby enemies.",
         "Cooldown":  "1",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/CommandTrap.png"
     },
     {
         "Asset":  "CommandFlamethrowerActivate",
@@ -2421,7 +2941,7 @@
         "Desc":  "Shocking. Fires chain lightning for 6x140% damage on up to 4 targets.",
         "Cooldown":  "0.6",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/CommandBombardment.png"
     },
     {
         "Asset":  "CommandHealSkillDef",
@@ -2479,7 +2999,7 @@
         "Desc":  "Stunning. Lifts the target into the air and throws it at a nearby enemy, dealing 300% damage on impact.",
         "Cooldown":  "1",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/CommandHaul.png"
     },
     {
         "Asset":  "StrikeCommandActivateSkillDef",
@@ -2557,7 +3077,7 @@
         "Desc":  "A customized transport drone will spawn with you at the start of each stage. Automatically repairs when downed.",
         "Cooldown":  "1",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/DroneHauler.png"
     },
     {
         "Asset":  "tok_DRONETECH_PASSIVE_NAME_m6977531259940143180",
@@ -2641,7 +3161,7 @@
         "Desc":  "Stunning. Invoke an Echo of Acolyte. During the Litany, your melee attacks hit an extra time, and all missing health is converted into recoverable health.",
         "Cooldown":  "0.25",
         "Stock":  "1",
-        "Icon":  null
+        "Icon":  "skills/TransformBackpack.png"
     },
     {
         "Asset":  "Sacrifice",
@@ -3008,5 +3528,549 @@
         "Cooldown":  "0",
         "Stock":  "0",
         "Icon":  "skills/EnforcerTearGasDetonate.png"
+    },
+    {
+        "Asset":  "ShadowSwordSwipe",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_PRIMARY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "5",
+        "Stock":  "1",
+        "Icon":  "skills/ShadowSwordSwipe.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "ReaperBossBodyAssailMalachite",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "4",
+        "Stock":  "1",
+        "Icon":  null
+    },
+    {
+        "Asset":  "FireBramblesMalachite",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "brambles",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "8",
+        "Stock":  "1",
+        "Icon":  null
+    },
+    {
+        "Asset":  "ShadowDownSlam",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SECONDARY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "12",
+        "Stock":  "1",
+        "Icon":  "skills/ShadowDownSlam.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "GhastlyPursuitDashLasorRestricted",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_UTILITY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/GhastlyPursuitDashLasorRestricted.png"
+    },
+    {
+        "Asset":  "ProvidenceSpecialArenaAttack",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SPECIAL_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "70",
+        "Stock":  "1",
+        "Icon":  "skills/ProvidenceSpecialArenaAttack.png"
+    },
+    {
+        "Asset":  "ProvidenceSpecialArenaAttackDesperation",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SPECIAL_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "40",
+        "Stock":  "1",
+        "Icon":  "skills/ProvidenceSpecialArenaAttackDesperation.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "DownSlamLasorRestricted",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SECONDARY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "15",
+        "Stock":  "1",
+        "Icon":  "skills/DownSlamLasorRestricted.png"
+    },
+    {
+        "Asset":  "Ult",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "120",
+        "Stock":  "1",
+        "Icon":  "skills/Ult.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "GhastlyPursuitDash",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_UTILITY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "10",
+        "Stock":  "1",
+        "Icon":  "skills/GhastlyPursuitDash.png"
+    },
+    {
+        "Asset":  "SummonLasorClones",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SPECIAL_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "60",
+        "Stock":  "1",
+        "Icon":  "skills/SummonLasorClones.png"
+    },
+    {
+        "Asset":  "DownSlam",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SECONDARY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "14",
+        "Stock":  "1",
+        "Icon":  "skills/DownSlam.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "SwordSwipe2",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_PRIMARY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "5",
+        "Stock":  "1",
+        "Icon":  "skills/SwordSwipe2.png"
+    },
+    {
+        "Asset":  "GhastlyPursuitShadowClone",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_UTILITY_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "8",
+        "Stock":  "1",
+        "Icon":  "skills/GhastlyPursuitShadowClone.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "DownBarrage",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SPECIAL_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "20",
+        "Stock":  "1",
+        "Icon":  "skills/DownBarrage.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "BurningLasor",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "PROVIDENCE_SHADOW_SPECIAL_NAME",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "30",
+        "Stock":  "1",
+        "Icon":  "skills/BurningLasor.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "Reap2Malachite",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  "6",
+        "Stock":  "1",
+        "Icon":  "skills/Reap2Malachite.png"
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
+    },
+    {
+        "Asset":  "tok_skillDescriptionToken:_0",
+        "Bundle":  "ror2-dlc4_static_assets_all_cb90d4dd96dc72913266f287114d79d1.bundle",
+        "Token":  "skillDescriptionToken:",
+        "Name":  {
+
+                 },
+        "Desc":  {
+
+                 },
+        "Cooldown":  {
+
+                     },
+        "Stock":  {
+
+                  },
+        "Icon":  null
     }
 ]

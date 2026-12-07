@@ -351,7 +351,7 @@ function Survivor(c){
       <div class="board"><div class="brow hdr"><div class="lab"></div>${["S","A","B","C","D"].map(g=>`<div class="cell">${chip(g)}${GLABEL[g]}</div>`).join("")}</div>${board}</div>${fixedHtml}` : SkillList(fixed)}
       ${Items(x)}
       ${x.plan ? `<h2 class="sec">Game plan</h2><div class="plan">${x.plan.map(([h,p]) => `<div class="pcard ticks"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>` : ""}
-      <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item picks combine Fextralife build pages, those threads and how the kit works. Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>
+      <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item picks combine how the kit works (wiki proc coefficients and interactions), survivor guide videos and those threads. Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>
     </main></div>`;
   const v = document.getElementById("view");
   v.querySelector(".board")?.addEventListener("click", e => {

@@ -1,3 +1,5 @@
 dist/
 tools/.work/
 *.bak
+research/*
+!research/SOURCES.md

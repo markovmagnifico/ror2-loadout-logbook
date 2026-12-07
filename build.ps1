@@ -24,9 +24,11 @@ foreach ($s in (Read-Json "$root\gamedata\skills_index.json")) {
   if (-not $skills.ContainsKey($k)) { continue }
   $skills[$k] += [ordered]@{ a = [string]$s.Asset; n = [string]$s.Name; d = [string]$s.Desc; cd = $s.Cooldown; st = $s.Stock; i = (To-DataUri $s.Icon 72 -Jpeg) }
 }
+$survBodies = 'COMMANDO','HUNTRESS','BANDIT2','TOOLBOT','ENGI','MAGE','MERC','TREEBOT','LOADER','CROCO','CAPTAIN','RAILGUNNER','VOIDSURVIVOR','SEEKER','FALSESON','CHEF','DRONETECH','DRIFTER','ENFORCER2','ACOLYTE'
 $bodies = [ordered]@{}
 foreach ($b in (Read-Json "$root\gamedata\bodies_index.json")) {
   $t = $b.Token -replace '_BODY_NAME$', ''
+  if ($t -notin $survBodies) { continue }
   $bodies[$t] = [ordered]@{ hp = $b.Health; lh = $b.LvlHealth; rg = $b.Regen; dmg = $b.Damage; ar = $b.Armor; sp = $b.Speed; img = (To-DataUri $b.Portrait 132) }
 }
 $items = [ordered]@{}

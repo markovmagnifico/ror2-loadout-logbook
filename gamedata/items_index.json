@@ -472,6 +472,28 @@
         "File":  "items/item_seed.png"
     },
     {
+        "Token":  "ITEM_SHIELDONLY_NAME",
+        "Name":  "Transcendence",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 3 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-shieldonly_static_assets_all_b78e4ea9367519e58b29039cdf2d241b.bundle",
+        "Asset":  "ShieldOnly",
+        "Prefix":  "ror2-base-shieldonly",
+        "File":  "items/item_shieldonly.png"
+    },
+    {
+        "Token":  "ITEM_SPRINTARMOR_NAME",
+        "Name":  "Rose Buckler",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-sprintarmor_static_assets_all_9494e122cbe8a6bc234362f399ccb70a.bundle",
+        "Asset":  "SprintArmor",
+        "Prefix":  "ror2-base-sprintarmor",
+        "File":  "items/item_sprintarmor.png"
+    },
+    {
         "Token":  "ITEM_SPRINTBONUS_NAME",
         "Name":  "Energy Drink",
         "Kind":  "item",
@@ -659,6 +681,17 @@
         "File":  "items/equipment_molotov.png"
     },
     {
+        "Token":  "ITEM_PRIMARYSKILLSHURIKEN_NAME",
+        "Name":  "Shuriken",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-primaryskillshuriken_static_assets_all_7be16642d70056ccdfac0b8636ac46d6.bundle",
+        "Asset":  "PrimarySkillShuriken",
+        "Prefix":  "ror2-dlc1-primaryskillshuriken",
+        "File":  "items/item_primaryskillshuriken.png"
+    },
+    {
         "Token":  "ITEM_STRENGTHENBURN_NAME",
         "Name":  "Ignition Tank",
         "Kind":  "item",
@@ -721,5 +754,27 @@
         "Bundle":  "ror2-dlc3-items-dronesdropdynamite_static_assets_all_bf49045623fffc15339137ba11a13133.bundle",
         "Asset":  "DroneDynamiteDisplay",
         "Prefix":  "ror2-dlc3-items-dronesdropdynamite"
+    },
+    {
+        "Token":  "ITEM_DUPLICATOR_NAME",
+        "Name":  "Substandard Duplicator",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 2 ; _itemTierDef: {m_FileID: 2, m_PathID: -7355716117118103885, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc3-items-duplicator_static_assets_all_b900ce6f5605763c642bddc580081893.bundle",
+        "Asset":  "Duplicator",
+        "Prefix":  "ror2-dlc3-items-duplicator",
+        "File":  "items/item_duplicator.png"
+    },
+    {
+        "Token":  "ITEM_SPEEDONPICKUP_NAME",
+        "Name":  "Collector\u0027s Compulsion",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 4, m_PathID: 4631328907080562019, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc3-items-speedonpickup_static_assets_all_28774babd78e6466dc03d441514264a4.bundle",
+        "Asset":  "SpeedOnPickup",
+        "Prefix":  "ror2-dlc3-items-speedonpickup",
+        "File":  "items/item_speedonpickup.png"
     }
 ]

@@ -16,7 +16,8 @@ Risk of Rain 2 and all of its art and text belong to Hopoo Games and Gearbox. Th
 | `src/sources_*.html` | Source lists shown on the home page |
 | `gamedata/*.json` | Facts extracted from the game: names, descriptions, cooldowns, base stats, item rarities |
 | `assets/` | Icons extracted from the game (skills, portraits, items) |
-| `tools/` | Extraction helpers, a screenshot helper and the item bundle list |
+| `tools/` | Extraction helpers, a screenshot helper, research helpers and the item bundle list |
+| `research/` | Local library of source material (gitignored); `research/SOURCES.md` lists everything used |
 
 ## Commands (PowerShell, from the repo root)
 

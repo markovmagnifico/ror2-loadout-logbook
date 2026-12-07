@@ -61,3 +61,9 @@ wardonlevel
 tphealingnova
 barrieronkill
 bleedonhitvoid
+items-speedonpickup
+items-duplicator
+primaryskillshuriken
+voidmegacrab
+sprintarmor
+shieldonly

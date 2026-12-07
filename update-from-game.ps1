@@ -36,6 +36,8 @@ function Invoke-Load($dir) {
 
 # 1. stage folders
 $surv = 'ror2-base-(commando|huntress|bandit2|toolbot|engi|mage|merc|treebot|loader|croco|captain)','ror2-dlc1-(railgunner|voidsurvivor)','ror2-dlc2-(chef|falseson|seeker)','ror2-dlc3-(dronetech|drifter)','ror2-dlc4-(acolyte|enforcer)'
+# some skills take their icon from the achievement icons or shared drone/DLC bundles
+$surv += 'ror2-base-achievements','ror2-dlc3-drones','ror2-dlc4'
 $stageSkills = (New-Stage "stage_skills" ('^(' + ($surv -join '|') + ')_(static_)?assets_all_'))[-1]
 $ids = Get-Content "$tools\item_bundles.txt" | Where-Object { $_ -and $_ -notmatch '^\s*#' } | ForEach-Object { [regex]::Escape($_.Trim()) }
 $stageItems = (New-Stage "stage_items" ('^ror2-(base|dlc\d)-(' + ($ids -join '|') + ')_(static_)?assets_all_'))[-1]
