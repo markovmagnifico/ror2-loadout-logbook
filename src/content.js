@@ -1,19 +1,8 @@
-// Per-survivor items, equipment, game plan and role tags.
-// g: S = core / take on sight, A = good, D = trap for this survivor.
+// Per-survivor role tags and game plan. Item grades live in items.js.
 // Sources: Fextralife build pages (Nov 2026), the 33 saved r/riskofrain threads, survivor kit mechanics.
 const CONTENT = {
 "Commando": {
   tags:["Ranged","All-rounder","Proc-heavy"],
-  items:[
-    {n:"Soldier's Syringe", g:"S", w:"Double Tap fires fast at full proc coefficient, so attack speed turns straight into item procs."},
-    {n:"Lens-Maker's Glasses", g:"S", w:"Lots of small hits make crit very consistent."},
-    {n:"Ukulele", g:"S", w:"Gives his single-target primary real crowd damage."},
-    {n:"Backup Magazine", g:"A", w:"Extra Phase Blast charges, his best burst."},
-    {n:"Hardlight Afterburner", g:"A", w:"More slides and dives keep you moving while you shoot."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Helps his weakest area: boss damage."},
-    {n:"Light Flux Pauldron", g:"D", w:"Halves attack speed, which is his main stat."} ],
-  equip:[ {n:"Gorag's Opus", g:"A", w:"An attack-speed burst for teleporter and boss windows."},
-          {n:"Ocular HUD", g:"A", w:"Guaranteed crits during burst windows."} ],
   plan:[ ["Role","Simple, reliable gunslinger. A great learning survivor, but one of the weaker Eclipse 8 picks."],
          ["Early game","Keep moving, chip with Double Tap and step in for Phase Blast. It does most of his early damage."],
          ["Scaling","He lives on on-hit items. Attack speed and proc chance multiply each other on Double Tap."],
@@ -21,15 +10,6 @@ const CONTENT = {
          ["Watch out","Average health and no built-in healing, so pick up Leeching Seed or Harvester's Scythe early."] ] },
 "Huntress": {
   tags:["Ranged","Mobile","Fragile"],
-  items:[
-    {n:"Lens-Maker's Glasses", g:"S", w:"Crit powers everything, and once you have lots of it Flurry pulls ahead."},
-    {n:"Soldier's Syringe", g:"S", w:"Faster arrows while sprinting, so more procs."},
-    {n:"Ukulele", g:"S", w:"Chains off every arrow and Glaive bounce for crowd damage."},
-    {n:"Backup Magazine", g:"A", w:"Two Laser Glaives per cooldown, her main AoE."},
-    {n:"Predatory Instincts", g:"A", w:"Turns crit into attack speed."},
-    {n:"Harvester's Scythe", g:"A", w:"Healing from crits, which matters on 90 HP."},
-    {n:"Bustling Fungus", g:"D", w:"Needs you to stand still, and she should never stand still."} ],
-  equip:[ {n:"Ocular HUD", g:"S", w:"100% crit for 8 seconds, ideal with Flurry and Ballista."} ],
   plan:[ ["Role","Fast ranged kiter. Her auto-aim means you can focus on movement."],
          ["Early game","Sprint constantly, since Strafe fires while you move. Throw Glaive into groups so it uses all its bounces."],
          ["Scaling","Stack crit. Once your crit chance is high, switch Strafe for Flurry."],
@@ -37,15 +17,6 @@ const CONTENT = {
          ["Watch out","Lowest health in the game (90). Stay out of melee and keep line of sight to your targets."] ] },
 "Bandit": {
   tags:["Burst","Stealth","Crit"],
-  items:[
-    {n:"Backup Magazine", g:"S", w:"More Dagger or Shiv charges means more Hemorrhage."},
-    {n:"Crowbar", g:"S", w:"Big opening hits secure the kills that reset Lights Out."},
-    {n:"Harvester's Scythe", g:"S", w:"Backstabs always crit, so this heals on every hit from behind."},
-    {n:"Lens-Maker's Glasses", g:"A", w:"Lets Dagger and Shiv apply Hemorrhage when you attack from the front."},
-    {n:"Tri-Tip Dagger", g:"A", w:"Burst's five pellets spread bleed fast."},
-    {n:"Shatterspleen", g:"A", w:"Turns his crits into bleed and chain explosions."},
-    {n:"Brittle Crown", g:"D", w:"You lose gold every time you're hit, which is costly for a fragile close-range flanker."} ],
-  equip:[ {n:"Ocular HUD", g:"A", w:"Every Dagger hit applies Hemorrhage, whatever the angle."} ],
   plan:[ ["Role","Hit-and-run assassin. Kills reset Lights Out, and Desperado stacks damage per kill."],
          ["Early game","Smoke Bomb behind targets for backstab crits, then finish them with your special."],
          ["Scaling","Crit and Hemorrhage build into a strong single-target engine."],
@@ -53,15 +24,6 @@ const CONTENT = {
          ["Watch out","Only 110 HP and he fights up close. Keep Smoke Bomb ready to escape."] ] },
 "MUL-T": {
   tags:["Tank","Flexible","Equipment"],
-  items:[
-    {n:"Soldier's Syringe", g:"S", w:"Faster Rebar and Nailgun, and attack speed powers every setup."},
-    {n:"Fuel Cell", g:"S", w:"Retool gives you two equipment slots, and this adds charges to both."},
-    {n:"Ukulele", g:"S", w:"Gives Rebar and Nailgun reliable chain damage."},
-    {n:"War Horn", g:"A", w:"Two equipment slots mean more frequent attack-speed bursts."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Rebar's big hits on bosses."},
-    {n:"Tougher Times", g:"A", w:"His huge hitbox takes lots of chip damage."} ],
-  equip:[ {n:"Preon Accumulator", g:"A", w:"A big burst to pair with a second, utility equipment."},
-          {n:"Disposable Missile Launcher", g:"A", w:"Reliable burst, and easy to carry as a second equipment."} ],
   plan:[ ["Role","Durable brawler (200 HP) with swappable primaries and, through Retool, two equipment slots."],
          ["Early game","Use Rebar at range and Transport Mode to cross gaps or get out of fights."],
          ["Scaling","Attack speed and on-hit items. Retool lets you run two equipment builds at once."],
@@ -69,15 +31,6 @@ const CONTENT = {
          ["Watch out","Big hitbox and slow without Transport Mode. Projectiles find you easily."] ] },
 "Engineer": {
   tags:["Turrets","Defensive","Item-doubler"],
-  items:[
-    {n:"Bustling Fungus", g:"S", w:"Stationary turrets inherit it and heal everything around them nonstop."},
-    {n:"Soldier's Syringe", g:"S", w:"Inherited by both turrets, so every stack counts three times."},
-    {n:"Lens-Maker's Glasses", g:"S", w:"Turret crits as well as yours."},
-    {n:"Ukulele", g:"A", w:"Gives single-target turret shots chain damage."},
-    {n:"Backup Magazine", g:"A", w:"More Spider Mine charges."},
-    {n:"Repulsion Armor Plate", g:"A", w:"Makes turrets very hard to kill."},
-    {n:"Paul's Goat Hoof", g:"D", w:"Stationary turrets get nothing from movement speed."} ],
-  equip:[ {n:"Disposable Missile Launcher", g:"A", w:"Burst damage the turrets can't provide."} ],
   plan:[ ["Role","Turret builder. Your turrets copy most of your items, so every item counts several times."],
          ["Early game","Place both turrets at the teleporter before you start it, then fight next to them."],
          ["Scaling","Favor items the turrets inherit, such as damage, attack speed, healing and Fungus, over personal mobility."],
@@ -85,15 +38,6 @@ const CONTENT = {
          ["Watch out","You're squishy away from the turrets, and flyers and moving fights weaken them."] ] },
 "Artificer": {
   tags:["Caster","Burst","Fragile"],
-  items:[
-    {n:"Alien Head", g:"S", w:"Her damage comes from cooldowns: Nano-Bomb, Snapfreeze and Ion Surge."},
-    {n:"Kjaro's Band", g:"S", w:"Charged Nano-Bomb and Ion Surge easily pass the band threshold."},
-    {n:"Runald's Band", g:"S", w:"Same trigger as Kjaro's, plus a slow."},
-    {n:"Backup Magazine", g:"A", w:"Two Nano-Bombs per cooldown."},
-    {n:"Hopoo Feather", g:"A", w:"Extra jumps add the horizontal mobility she lacks."},
-    {n:"Ukulele", g:"A", w:"Spreads her single-target bolts."},
-    {n:"Shaped Glass", g:"D", w:"Halving 110 HP leaves her far too fragile."} ],
-  equip:[ {n:"Preon Accumulator", g:"A", w:"Another big hit to go with her burst rotation."} ],
   plan:[ ["Role","Glass-cannon caster. Most of her damage comes from secondary and special cooldowns."],
          ["Early game","Hover with ENV Suit and fire bolts from above, then Snapfreeze anything that gets close."],
          ["Scaling","Cooldown reduction and band procs. Each Nano-Bomb should trigger your bands."],
@@ -101,15 +45,6 @@ const CONTENT = {
          ["Watch out","No horizontal dash. Ion Surge is your only escape, so don't waste it."] ] },
 "Mercenary": {
   tags:["Melee","Mobile","High skill"],
-  items:[
-    {n:"Lens-Maker's Glasses", g:"S", w:"Many fast hits make crit reliable."},
-    {n:"Harvester's Scythe", g:"S", w:"Steady healing from crits, the key sustain item for a melee survivor."},
-    {n:"Soldier's Syringe", g:"S", w:"More swings and Expose triggers. Too much can rush his combo timing."},
-    {n:"Hardlight Afterburner", g:"A", w:"More dashes means more invulnerability frames."},
-    {n:"Hopoo Feather", g:"A", w:"More air time for dodging and vertical Whirlwinds."},
-    {n:"Shatterspleen", g:"A", w:"Crit-based bleed and explosions across crowds."},
-    {n:"Bustling Fungus", g:"D", w:"Needs you to stand still, which he never does."} ],
-  equip:[ {n:"Gorag's Opus", g:"A", w:"A burst of attack speed for boss windows."} ],
   plan:[ ["Role","High-skill melee who chains dashes and invulnerability frames. Expose procs are his damage."],
          ["Early game","Chain your dashes into groups, and save Eviscerate or a dash to dodge big attacks."],
          ["Scaling","Crit and healing on hit. Mobility items add more dodge windows."],
@@ -117,15 +52,6 @@ const CONTENT = {
          ["Watch out","110 HP in melee range. Mistakes are punished hard, especially against flyers."] ] },
 "REX": {
   tags:["Health-cost","Sustain","Control"],
-  items:[
-    {n:"Leeching Seed", g:"S", w:"Inject and Drill hit many times, so you heal back the HP your skills cost."},
-    {n:"Harvester's Scythe", g:"S", w:"A second healing source from crits."},
-    {n:"Rejuvenation Rack", g:"S", w:"Doubles every heal, which makes his HP costs nearly free."},
-    {n:"Backup Magazine", g:"A", w:"Extra Drill charges, his self-damage-free secondary."},
-    {n:"Monster Tooth", g:"A", w:"Healing orbs in crowded fights."},
-    {n:"Shaped Glass", g:"D", w:"Halved HP makes every HP-cost skill dangerous."},
-    {n:"Corpsebloom", g:"D", w:"Spreads out your healing, which works against his burst-heal loop."} ],
-  equip:[ {n:"Super Massive Leech", g:"A", w:"Lifesteal so you can spend HP freely."} ],
   plan:[ ["Role","Plant robot who spends HP on skills and heals by dealing damage."],
          ["Early game","Inject's last syringe heals you. Use Weaken to soften enemies before you spend HP."],
          ["Scaling","Healing items turn his HP costs into an advantage."],
@@ -133,15 +59,6 @@ const CONTENT = {
          ["Watch out","Careless HP spending kills most REX runs. On Eclipse, use the skills that don't cost HP."] ] },
 "Loader": {
   tags:["Melee","Mobile","Tank"],
-  items:[
-    {n:"Crowbar", g:"S", w:"Her opening Charged Gauntlet punch gets the bonus against full-health enemies."},
-    {n:"Kjaro's Band", g:"S", w:"Gauntlets and Thunderslam pass the band threshold on almost every use."},
-    {n:"Runald's Band", g:"S", w:"Same trigger as Kjaro's, plus a slow."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Her punches are boss killers."},
-    {n:"Backup Magazine", g:"A", w:"An extra grapple charge for mobility."},
-    {n:"Energy Drink", g:"A", w:"Charged Gauntlet scales with speed, so sprint speed adds damage."},
-    {n:"Bustling Fungus", g:"D", w:"You're always grappling, never standing still."} ],
-  equip:[ {n:"Royal Capacitor", g:"A", w:"Another big hit to weave into her burst."} ],
   plan:[ ["Role","Top-tier grappling bruiser with barrier on every hit, huge burst and great mobility."],
          ["Early game","Grapple in and land a charged punch. Knuckleboom keeps your barrier topped up."],
          ["Scaling","Big-hit items like bands and Crowbar, plus movement speed for Charged Gauntlet."],
@@ -149,15 +66,6 @@ const CONTENT = {
          ["Watch out","Swinging takes practice. Open arenas with no grapple points slow you down."] ] },
 "Acrid": {
   tags:["Damage over time","Melee","Regen"],
-  items:[
-    {n:"Soldier's Syringe", g:"S", w:"Faster combos, and Blight stacks scale with attack speed."},
-    {n:"Tri-Tip Dagger", g:"S", w:"Bleed adds a second damage-over-time on top of Poison or Blight."},
-    {n:"Hardlight Afterburner", g:"A", w:"More leaps for engaging and escaping."},
-    {n:"Backup Magazine", g:"A", w:"Neurotoxin spam, strongest with Blight."},
-    {n:"Focus Crystal", g:"A", w:"He fights within its range anyway."},
-    {n:"Leeching Seed", g:"A", w:"Extra sustain on top of his Regenerate."},
-    {n:"Kjaro's Band", g:"D", w:"His hits rarely pass the band threshold."} ],
-  equip:[ {n:"Gorag's Opus", g:"A", w:"An attack-speed burst for combos and Blight stacking."} ],
   plan:[ ["Role","Damage-over-time brawler with strong regen. The Poison vs Blight passive defines the build."],
          ["Early game","Leap in, spread your poison and Epidemic, then back off while it ticks."],
          ["Scaling","Poison scales with enemy HP. Blight scales with your damage and attack speed."],
@@ -165,14 +73,6 @@ const CONTENT = {
          ["Watch out","Hit-and-run works better than standing in melee, and flyers are awkward to reach."] ] },
 "Captain": {
   tags:["Support","Shotgun","Utility"],
-  items:[
-    {n:"Ukulele", g:"S", w:"Every shotgun pellet can proc it."},
-    {n:"Tri-Tip Dagger", g:"S", w:"Eight pellets spread bleed very quickly."},
-    {n:"Lens-Maker's Glasses", g:"S", w:"Each pellet rolls crit separately."},
-    {n:"AtG Missile Mk. 1", g:"A", w:"More pellets means more missile chances."},
-    {n:"Sticky Bomb", g:"A", w:"Another per-pellet proc."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Boosts both the shotgun and Orbital Probe on bosses."} ],
-  equip:[ {n:"Disposable Missile Launcher", g:"A", w:"Burst damage to go with his pellet damage."} ],
   plan:[ ["Role","Support powerhouse. Beacons shape your whole run, and Microbots block projectiles for free."],
          ["Early game","Hacking Beacon makes chests free, so drop it near a cluster of them."],
          ["Scaling","Shotgun pellets proc everything, so stack on-hit items."],
@@ -180,15 +80,6 @@ const CONTENT = {
          ["Watch out","No movement skill. Beacons are limited per stage and don't work in Hidden Realms."] ] },
 "Railgunner": {
   tags:["Sniper","Burst","Precision"],
-  items:[
-    {n:"Lens-Maker's Glasses", g:"S", w:"Her passive turns crit chance into weak-point crit damage."},
-    {n:"Crowbar", g:"S", w:"Opening M99 shots hit full-health targets."},
-    {n:"Kjaro's Band", g:"S", w:"Every M99 shot passes the band threshold."},
-    {n:"Runald's Band", g:"A", w:"Same trigger as Kjaro's, plus a slow to keep enemies at range."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Makes the best boss killer even better."},
-    {n:"Alien Head", g:"A", w:"Faster Concussion Device and specials."},
-    {n:"Focus Crystal", g:"D", w:"Only boosts damage within 13 m, and she fights from range."} ],
-  equip:[ {n:"Ocular HUD", g:"A", w:"A crit window her passive turns into huge weak-point hits."} ],
   plan:[ ["Role","Precision sniper and the best boss killer in the game. Weak points are everything."],
          ["Early game","Smart rounds for small enemies, M99 for anything big. Hit Active Reload for the bonus damage."],
          ["Scaling","Crit chance becomes crit damage, so big-hit items scale extremely well."],
@@ -196,14 +87,6 @@ const CONTENT = {
          ["Watch out","Weak to close-range swarms. Concussion Device is your only real escape."] ] },
 "Void Fiend": {
   tags:["Two forms","Corruption","Ranged"],
-  items:[
-    {n:"Backup Magazine", g:"S", w:"Two Floods per cooldown, his biggest hit."},
-    {n:"Kjaro's Band", g:"S", w:"A charged Flood passes the band threshold."},
-    {n:"Lens-Maker's Glasses", g:"S", w:"Crits also build Corruption."},
-    {n:"Runald's Band", g:"A", w:"Same trigger as Kjaro's, plus a slow."},
-    {n:"Armor-Piercing Rounds", g:"A", w:"Boss damage for Drown and Flood."},
-    {n:"Tougher Times", g:"A", w:"Low HP and limited healing options."} ],
-  equip:[ {n:"Primordial Cube", g:"A", w:"Pulls enemies together for a charged Flood."} ],
   plan:[ ["Role","Fixed kit that flips into stronger corrupted skills when the Corruption meter fills."],
          ["Early game","Uncorrupted Drown for range. Suppress heals you by spending Corruption."],
          ["Scaling","Void items build Corruption faster. Learn when to stay corrupted and when to come back down."],
@@ -211,15 +94,6 @@ const CONTENT = {
          ["Watch out","Few sources of healing. Manage the meter instead of letting it decide for you."] ] },
 "Seeker": {
   tags:["Monk","Barrier","Self-revive"],
-  items:[
-    {n:"Backup Magazine", g:"S", w:"More Soul Spiral charges mean more burst and barrier."},
-    {n:"Alien Head", g:"S", w:"Faster Meditate, so Tranquility builds faster."},
-    {n:"Lens-Maker's Glasses", g:"S", w:"Spirit Punch and Spiral hit often."},
-    {n:"Medkit", g:"A", w:"Her base regen is very low (0.75/s)."},
-    {n:"Rose Buckler", g:"A", w:"Sojourn counts as sprinting, so it cuts the damage you take while flying."},
-    {n:"Ukulele", g:"A", w:"Spiral's many hits chain lightning everywhere."},
-    {n:"Shaped Glass", g:"D", w:"Halved HP makes Sojourn's health drain dangerous."} ],
-  equip:[ {n:"Foreign Fruit", g:"A", w:"A big heal to back up her low regen."} ],
   plan:[ ["Role","Top-tier monk who builds Tranquility. At 7 stacks she gets a revive (Saving Grace)."],
          ["Early game","Meditate whenever it's ready, because stacks are the whole game for her."],
          ["Scaling","Every skill improves per Tranquility stack. Soul Spiral's barrier keeps you alive."],
@@ -227,16 +101,6 @@ const CONTENT = {
          ["Watch out","Very low regen. Losing stacks means losing the revive."] ] },
 "False Son": {
   tags:["Tank","Melee","Health scaling"],
-  items:[
-    {n:"Infusion", g:"S", w:"His Growth scales with max HP, and Infusion grows it permanently."},
-    {n:"Stone Flux Pauldron", g:"S", w:"Doubles HP for Growth. The slower speed matters less on a teleporting brawler."},
-    {n:"Backup Magazine", g:"S", w:"More Lunar Spikes and Stakes, which also feed his passive."},
-    {n:"Bison Steak", g:"A", w:"Cheap flat HP for Growth."},
-    {n:"Luminous Shot", g:"A", w:"A popular pairing for spike builds."},
-    {n:"Kjaro's Band", g:"A", w:"Club slams and Laser Burst pass the band threshold."},
-    {n:"Soldier's Syringe", g:"A", w:"Guides call it a must-have, since his swings are slow."},
-    {n:"Transcendence", g:"D", w:"Removes all of his Growth while you hold it."} ],
-  equip:[ {n:"Jade Elephant", g:"A", w:"Armor burst while you're in melee."} ],
   plan:[ ["Role","Very tanky (180 HP) club brawler. More max HP means more Lunar Spikes and stronger lasers."],
          ["Early game","Spread Lunar Ruin with Stakes, then slam. Teleport in with Meridian's Will."],
          ["Scaling","Stack health. Growth turns HP into spike charges and Laser Burst charges."],
@@ -244,15 +108,6 @@ const CONTENT = {
          ["Watch out","Slow and melee-focused, so flyers are awkward without spikes."] ] },
 "CHEF": {
   tags:["Combo","Control","Sustain"],
-  items:[
-    {n:"Backup Magazine", g:"S", w:"More Ice Box charges, his key secondary."},
-    {n:"Kjaro's Band", g:"A", w:"Boosted Yes, CHEF! skills pass the band threshold."},
-    {n:"Focus Crystal", g:"A", w:"Most of his kit works at close range."},
-    {n:"Gasoline", g:"A", w:"Spreads fire through packed crowds, especially in Sear builds."},
-    {n:"Ignition Tank", g:"A", w:"Only for Sear and oil builds, where it strengthens burns."},
-    {n:"Lens-Maker's Glasses", g:"A", w:"Dice hits often."},
-    {n:"Shaped Glass", g:"D", w:"Too fragile for a survivor who brawls up close."} ],
-  equip:[ {n:"Molotov (6-Pack)", g:"A", w:"Area fire that suits his oil and burn tools."} ],
   plan:[ ["Role","Combo cook. Kill enemies carrying two of your debuffs and they drop healing meals."],
          ["Early game","Hit groups with Dice, then Ice Box. Mixing skills on the same target feeds CHEF's Kiss."],
          ["Scaling","Yes, CHEF! empowers your next skill. A boosted Ice Box freezes and executes."],
@@ -260,15 +115,6 @@ const CONTENT = {
          ["Watch out","On Eclipse, Roll's super jump can cause fatal fall damage."] ] },
 "Operator": {
   tags:["Drones","Ranged","Fragile"],
-  items:[
-    {n:"Spare Drone Parts", g:"S", w:"Buffs all your drones and adds Col. Droneman."},
-    {n:"Backup Magazine", g:"S", w:"More ADMIN-OVERRIDE charges."},
-    {n:"Box of Dynamite", g:"A", w:"Drones drop stunning dynamite and you get a bonus drone."},
-    {n:"Empathy Cores", g:"A", w:"More allied units to command."},
-    {n:"Crowbar", g:"A", w:"Fully charged H3-11 shots one-shot most small enemies, and Amp Core's damage and radius scale with it."},
-    {n:"Ukulele", g:"A", w:"Best with Amp Core, whose explosions chain it through crowds."},
-    {n:"Shaped Glass", g:"D", w:"Halving 90 HP is too much."} ],
-  equip:[ {n:"The Back-up", g:"S", w:"More drones, so more ADMIN-OVERRIDE charges. Players single it out."} ],
   plan:[ ["Role","Drone commander on 90 HP. Much of his damage comes from drones, so buy every drone you see."],
          ["Early game","Use Ascent Protocol to hop drone to drone and stay off the ground."],
          ["Scaling","Drone items and more drones scale both damage and ADMIN-OVERRIDE uptime."],
@@ -276,15 +122,6 @@ const CONTENT = {
          ["Watch out","Very fragile on the ground. Losing your drones loses your damage."] ] },
 "Drifter": {
   tags:["Utility","Brawler","Run control"],
-  items:[
-    {n:"Collector's Compulsion", g:"S", w:"Junk and temporary items count as pickups, so it stays active almost all the time."},
-    {n:"Backup Magazine", g:"S", w:"Players rate it highly with Cleanup."},
-    {n:"Luminous Shot", g:"A", w:"Junk keeps her secondary ready, so it's charged nearly constantly."},
-    {n:"Substandard Duplicator", g:"A", w:"Doubles the temporary items from Salvage. Only worth it on the default special."},
-    {n:"Shuriken", g:"A", w:"One of her few answers to flying enemies."},
-    {n:"Soldier's Syringe", g:"A", w:"More Blunt Force swings means more Junk."},
-    {n:"Newly Hatched Zoea", g:"D", w:"Corrupts yellow items, including the boss scrap her passive wants."} ],
-  equip:[ {n:"Gorag's Opus", g:"A", w:"A burst of swings, which means more Junk."} ],
   plan:[ ["Role","Scrapper who bags enemies and objects and turns Junk into items. Huge control over a run."],
          ["Early game","Swing Blunt Force to build Junk. Use Repossess to throw enemies off cliffs."],
          ["Scaling","Tinker rerolls and breaks down items. It's the reason players rate her so highly solo."],
@@ -292,14 +129,6 @@ const CONTENT = {
          ["Watch out","Weak against flyers and in the early melee game."] ] },
 "Enforcer": {
   tags:["Tank","Shield","Teleporter items"],
-  items:[
-    {n:"Warbanner", g:"S", w:"Rally Point counts as a teleporter event, so you get a banner on demand."},
-    {n:"Lepton Daisy", g:"S", w:"Healing pulses inside every Rally Point zone."},
-    {n:"Lysate Cell", g:"S", w:"Extra Rally Point charges. Players stack thousands of barrier with it."},
-    {n:"Topaz Brooch", g:"A", w:"Barrier on kill. The partner item for Surge Protection."},
-    {n:"Tri-Tip Dagger", g:"A", w:"Trenchbroom's stance pellets spread bleed."},
-    {n:"Needletick", g:"A", w:"The bleed item for Shrapnel Grenade."} ],
-  equip:[],
   plan:[ ["Role","Shield-and-shotgun tank with the highest base armor (30). Play flows in and out of Defensive Stance."],
          ["Early game","Steel Protection's parry is your damage while you're short on items. Reflect projectiles."],
          ["Scaling","Build Rally Point around teleporter items and barrier. Treat it like a second teleporter you carry."],
@@ -307,17 +136,6 @@ const CONTENT = {
          ["Watch out","Low mobility. Keep a Tackle charge or Ripcord ready to get out."] ] },
 "Acolyte": {
   tags:["Melee","Healing to speed","Transform"],
-  items:[
-    {n:"Leeching Seed", g:"S", w:"With N'kuhana's Favor, players reach 300%+ attack speed, and Sacrifice gets faster too."},
-    {n:"Noxious Thorn", g:"S", w:"Called \"insanely good\" with Soul Jar plus some bleed."},
-    {n:"Harvester's Scythe", g:"A", w:"Crit healing becomes more passive stacks."},
-    {n:"Aegis", g:"A", w:"Players pair it with Favor. One guide says it does nothing because she can't heal normally."},
-    {n:"Lysate Cell", g:"A", w:"Mentioned in Acolyte threads for extra special charges."},
-    {n:"Monster Tooth", g:"A", w:"Healing orbs in crowded fights feed the passive."},
-    {n:"Focus Crystal", g:"A", w:"Most of her damage is up close."},
-    {n:"Corpsebloom", g:"D", w:"Caps healing per second, which works against her passive."},
-    {n:"Bustling Fungus", g:"D", w:"Percentage healing is capped to almost nothing for her."} ],
-  equip:[ {n:"Super Massive Leech", g:"A", w:"Lifesteal feeds her passive."} ],
   plan:[ ["Role","Ritual melee fighter who can't heal normally. Sacrifice builds Convictions toward the Litany transformation."],
          ["Early game","Use Grace while learning her, then switch to Favor once you have healing items."],
          ["Scaling","Healing items turn into attack speed through Favor."],

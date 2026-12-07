@@ -1,0 +1,284 @@
+﻿57 Leaf Clover
+Aegis
+Alien Head
+Ancestral Incubator
+Armor-Piercing Rounds
+Artifact Key
+AtG Missile Mk. 1
+Aurelionite's Blessing
+Backup Magazine
+Bandolier
+Beads of Fealty
+Ben's Raincoat
+Benthic Bloom
+Berzerker's Pauldron
+Beyond the Limits
+Bison Steak
+Blast Shower
+Blessings of Terafirmae
+Bolstering Lantern
+Bottled Chaos
+Box of Dynamite
+Brainstalks
+Breaching Fin
+Brilliant Behemoth
+Brittle Crown
+Bundle of Fireworks
+Bustling Fungus
+Cautious Slug
+Ceremonial Dagger
+Chance Doll
+Charged Perforator
+Chronic Expansion
+Chronobauble
+Cleansing Rune (Consumed)
+Collector's Compulsion
+Corpse Lily
+Corpsebloom
+Coven of Gold
+Crowbar
+Death Mark
+Defense Nucleus
+Defensive Microbots
+Defiant Gouge
+Delicate Watch
+Delicate Watch (Broken)
+Deus Ex Machina
+Dio's Best Friend
+Dio's Best Friend (Consumed)
+Disabled
+Disposable Missile Launcher
+Dormant Spirit
+Dream Crucible
+Dream Crucible (Consumed)
+Earthbound Vessel
+Eccentric Vase
+Eclipse Lite
+Effigy of Grief
+Egocentrism
+Electric Boomerang
+Elegy of Extinction
+Elusive Antlers
+Empathy Cores
+Empty Bottle
+Encrusted Key
+Encrypted Cerebellum
+Energy Drink
+EQUIPMENT_SOULCORRUPTOR_NAME
+Essence of Heresy
+Eulogy Zero
+Executive Card
+Exposed Cerebellum
+Faraday Spur
+Faulty Conductor
+Focus Crystal
+Focused Convergence
+Foreign Fruit
+Forgive Me Please
+Frost Relic
+Fuel Array
+Fuel Cell
+Functional Coupler
+Gasoline
+Genesis Loop
+Gesture of the Drowned
+G-Force Accelerator
+Ghor's Tome
+Glowing Meteorite
+Gnarled Woodsprite
+Gold Flask
+Goobo Jr.
+Gorag's Opus
+Growth Nectar
+H3AD-5T v2
+Halcyon Seed
+Happiest Mask
+Hardlight Afterburner
+Harvester's Scythe
+Hearty Stew
+Helfire Tincture
+Her Biting Embrace
+Heresy Set
+Hex of Acceleration
+Hex of Blindness
+Hex of Famine
+Hex of Greed
+Hex of Haunting
+Hex of Leaping
+Hex of Loss
+Hex of Mimicry
+Hex of Misfortune
+Hex of Ossification
+Hex of Pain
+Hex of Patience
+Hex of Rain
+Hex of Strife
+Hiker's Boots
+His Reassurance
+His Spiteful Boon
+Hooks of Heresy
+Hopoo Feather
+Hunter's Harpoon
+Ifrit's Distinction
+Ignition Tank
+Infernal Mark
+Infusion
+Interstellar Desk Plant
+Irradiant Pearl
+Item Scrap, Green
+Item Scrap, Red
+Item Scrap, White
+Item Scrap, Yellow
+Jade Elephant
+Jar of Souls
+Junk
+Kinetic Dampener
+Kjaro and Runald's Bands
+Kjaro's Band
+Laser Scope
+Leeching Seed
+Lens-Maker's Glasses
+Lepton Daisy
+Light Flux Pauldron
+Little Disciple
+Longstanding Solitude
+Lost Seer's Lenses
+Luminous Shot
+Lysate Cell
+Medkit
+Mercurial Rachis
+Milky Chrysalis
+Mired Urn
+Mocha
+Molotov (6-Pack)
+Molten Perforator
+Monster Tooth
+Mycelium Cap
+Needletick
+Networked Suffering
+Neutronium Weight
+Newly Hatched Zoea
+Nightmare Demon
+N'kuhana's Opinion
+N'kuhana's Rebirth
+N'kuhana's Retort
+Noxious Thorn
+Ocular Battery
+Ocular HUD
+Oddly-shaped Opal
+Of One Mind
+Old Guillotine
+Old War Stealthkit
+Ominous Loan Note
+Orphaned Core
+Overloading Excavator
+Paul's Goat Hoof
+Peace Flower
+Pearl
+Personal Shield Generator
+Planula
+Plasma Shrimp
+Pluripotent Larva
+Pluripotent Larva (Consumed)
+Pocket I.C.B.M.
+Polylute
+Power Elixir
+Prayer Beads
+Predatory Instincts
+Preon Accumulator
+Primordial Cube
+Prison Matrix
+Purity
+Queen's Gland
+Quick Fix
+Radar Scanner
+Razorwire
+Reaper's Remorse
+Recycler
+Red Whip
+Regenerating Scrap
+Regenerating Scrap (Consumed)
+Rejuvenation Rack
+Remote Caffeinator
+Repulsion Armor Plate
+Resonance Disc
+Ritual Helmet
+Roll of Pennies
+Rose Buckler
+Royal Capacitor
+Runald's Band
+Runic Lens
+Rusted Key
+Safer Spaces
+Sale Star
+Sale Star (Consumed)
+Sanguine Chalice
+Sautéed Worms
+Sawmerang
+Seared Steak
+Seed of Insight
+Seed of Life
+Seed of Life (Consumed)
+Sentient Meat Hook
+Sentry Key
+Shaped Glass
+Shared Design
+Shattering Justice
+Shatterspleen
+Shipping Request Form
+Shredded Page
+Shuriken
+Silence Between Two Strikes
+Singularity Band
+Skull Token
+Soldier's Syringe
+Sonorous Whispers
+Soulbound Catalyst
+Spare Drone Parts
+Spectral Circlet
+Spinel Tonic
+Squid Polyp
+Stained Scimitar
+Sticky Bomb
+Stone Flux Pauldron
+Strange Scrap, Green
+Strange Scrap, Red
+Strange Scrap, White
+Strides of Heresy
+Stun Grenade
+Substandard Duplicator
+Super Massive Leech
+Symbiotic Scorpion
+Tentabauble
+The Back-up
+The Crowdfunder
+Titanic Knurl
+Tonic Affliction
+Topaz Brooch
+Totem of Avarice
+Totem of Sacrifice
+Tougher Times
+Transcendence
+Tri-Tip Dagger
+Trophy Hunter's Tricorn
+Trophy Hunter's Tricorn (Consumed)
+Ukulele
+Ultimate Meal
+Unstable Tesla Coil
+Unstable Transmitter
+Unstable Transmitter (Consumed)
+Vengeful Spirit
+Vile Censer
+Visions of Heresy
+Voidsent Flame
+Volcanic Egg
+Wake of Vultures
+War Bonds
+War Horn
+Warbanner
+Warped Echo
+Wax Quail
+Weeping Fungus
+Whispering Fragment
+Wicked Ring
+Will-o'-the-wisp

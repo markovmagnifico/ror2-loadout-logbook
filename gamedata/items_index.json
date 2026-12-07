@@ -110,6 +110,17 @@
         "File":  "items/item_bleedonhitandexplode.png"
     },
     {
+        "Token":  "ITEM_BONUSGOLDPACKONKILL_NAME",
+        "Name":  "Ghor\u0027s Tome",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-bonusgoldpackonkill_static_assets_all_11b24fb260151f2823c7dcadb88e7eb3.bundle",
+        "Asset":  "BonusGoldPackOnKill",
+        "Prefix":  "ror2-base-bonusgoldpackonkill",
+        "File":  "items/item_bonusgoldpackonkill.png"
+    },
+    {
         "Token":  "ITEM_BOSSDAMAGEBONUS_NAME",
         "Name":  "Armor-Piercing Rounds",
         "Kind":  "item",
@@ -176,6 +187,28 @@
         "File":  "items/item_crowbar.png"
     },
     {
+        "Token":  "ITEM_DAGGER_NAME",
+        "Name":  "Ceremonial Dagger",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 2 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-dagger_static_assets_all_0cdb595d041379bc88e6dcb4abf6d992.bundle",
+        "Asset":  "Dagger",
+        "Prefix":  "ror2-base-dagger",
+        "File":  "items/item_dagger.png"
+    },
+    {
+        "Token":  "ITEM_DEATHMARK_NAME",
+        "Name":  "Death Mark",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-deathmark_static_assets_all_2e071a3b63df717f1d82788f5dc05f11.bundle",
+        "Asset":  "DeathMark",
+        "Prefix":  "ror2-base-deathmark",
+        "File":  "items/item_deathmark.png"
+    },
+    {
         "Token":  "EQUIPMENT_DRONEBACKUP_NAME",
         "Name":  "The Back-up",
         "Kind":  "equipment",
@@ -207,6 +240,39 @@
         "Asset":  "IceRing",
         "Prefix":  "ror2-base-elementalrings",
         "File":  "items/item_icering.png"
+    },
+    {
+        "Token":  "EQUIPMENT_AFFIXWHITE_NAME",
+        "Name":  "Her Biting Embrace",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-base-eliteice_static_assets_all_284def02d63dec16d55ecaeb8cc1c7ba.bundle",
+        "Asset":  "EliteIceEquipment",
+        "Prefix":  "ror2-base-eliteice",
+        "File":  "items/equipment_affixwhite.png"
+    },
+    {
+        "Token":  "EQUIPMENT_AFFIXLUNAR_NAME",
+        "Name":  "Shared Design",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 1 ; isBoss: 0",
+        "Bundle":  "ror2-base-elitelunar_static_assets_all_e93a4face8d2f967538f602121614740.bundle",
+        "Asset":  "EliteLunarEquipment",
+        "Prefix":  "ror2-base-elitelunar",
+        "File":  "items/equipment_affixlunar.png"
+    },
+    {
+        "Token":  "EQUIPMENT_AFFIXPOISON_NAME",
+        "Name":  "N\u0027kuhana\u0027s Retort",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-base-elitepoison_static_assets_all_c2e5cc27935553fc1d0b19fed3f1ed95.bundle",
+        "Asset":  "ElitePoisonEquipment",
+        "Prefix":  "ror2-base-elitepoison",
+        "File":  "items/equipment_affixpoison.png"
     },
     {
         "Token":  "ITEM_ENERGIZEDONEQUIPMENTUSE_NAME",
@@ -374,6 +440,16 @@
         "File":  "items/equipment_lightning.png"
     },
     {
+        "Token":  "ITEM_LIGHTNINGSTRIKEONHIT_NAME",
+        "Name":  "Charged Perforator",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 4 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-lightningstrikeonhit_static_assets_all_f1b186ca9f309494410aef366b8c1e40.bundle",
+        "Asset":  "LightningStrikeOnHit",
+        "Prefix":  "ror2-base-lightningstrikeonhit"
+    },
+    {
         "Token":  "ITEM_LUNARDAGGER_NAME",
         "Name":  "Shaped Glass",
         "Kind":  "item",
@@ -383,6 +459,46 @@
         "Asset":  "LunarDagger",
         "Prefix":  "ror2-base-lunardagger",
         "File":  "items/item_lunardagger.png"
+    },
+    {
+        "Token":  "ITEM_LUNARSECONDARYREPLACEMENT_NAME",
+        "Name":  "Hooks of Heresy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 3 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
+        "Asset":  "LunarSecondaryReplacement",
+        "Prefix":  "ror2-base-lunarskillreplacements"
+    },
+    {
+        "Token":  "ITEM_LUNARSPECIALREPLACEMENT_NAME",
+        "Name":  "Essence of Heresy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 3 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
+        "Asset":  "LunarSpecialReplacement",
+        "Prefix":  "ror2-base-lunarskillreplacements"
+    },
+    {
+        "Token":  "ITEM_LUNARUTILITYREPLACEMENT_NAME",
+        "Name":  "Strides of Heresy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 3 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
+        "Asset":  "LunarUtilityReplacement",
+        "Prefix":  "ror2-base-lunarskillreplacements"
+    },
+    {
+        "Token":  "ITEM_LUNARPRIMARYREPLACEMENT_NAME",
+        "Name":  "Visions of Heresy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 3 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
+        "Asset":  "LunarPrimaryReplacement",
+        "Prefix":  "ror2-base-lunarskillreplacements"
     },
     {
         "Token":  "ITEM_MEDKIT_NAME",
@@ -538,6 +654,17 @@
         "File":  "items/equipment_teamwarcry.png"
     },
     {
+        "Token":  "ITEM_THORNS_NAME",
+        "Name":  "Razorwire",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 1 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-base-thorns_static_assets_all_0621814cafe4a841ed54bcace4845809.bundle",
+        "Asset":  "Thorns",
+        "Prefix":  "ror2-base-thorns",
+        "File":  "items/item_thorns.png"
+    },
+    {
         "Token":  "ITEM_TOOTH_NAME",
         "Name":  "Monster Tooth",
         "Kind":  "item",
@@ -591,6 +718,26 @@
         "Asset":  "BleedOnHitVoid",
         "Prefix":  "ror2-dlc1-bleedonhitvoid",
         "File":  "items/item_bleedonhitvoid.png"
+    },
+    {
+        "Token":  "EQUIPMENT_BOSSHUNTER_NAME",
+        "Name":  "Trophy Hunter\u0027s Tricorn",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-dlc1-bosshunter_static_assets_all_ae6cfc2309a507c23072c5f21a5f113a.bundle",
+        "Asset":  "BossHunter",
+        "Prefix":  "ror2-dlc1-bosshunter"
+    },
+    {
+        "Token":  "EQUIPMENT_BOSSHUNTERCONSUMED_NAME",
+        "Name":  "Trophy Hunter\u0027s Tricorn (Consumed)",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-dlc1-bosshunter_static_assets_all_ae6cfc2309a507c23072c5f21a5f113a.bundle",
+        "Asset":  "BossHunterConsumed",
+        "Prefix":  "ror2-dlc1-bosshunter"
     },
     {
         "Token":  "ITEM_DRONEWEAPONSDISPLAY2_NAME",
@@ -648,6 +795,37 @@
         "File":  "items/item_equipmentmagazinevoid.png"
     },
     {
+        "Token":  "ITEM_EXPLODEONDEATHVOID_NAME",
+        "Name":  "Voidsent Flame",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 7 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-explodeondeathvoid_static_assets_all_9140b3af1b12860030a3f5ce78b2030d.bundle",
+        "Asset":  "ExplodeOnDeathVoid",
+        "Prefix":  "ror2-dlc1-explodeondeathvoid",
+        "File":  "items/item_explodeondeathvoid.png"
+    },
+    {
+        "Token":  "ITEM_FRAGILEDAMAGEBONUSCONSUMED_NAME",
+        "Name":  "Delicate Watch (Broken)",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-fragiledamagebonus_static_assets_all_f4d14137e79c390a6ba3c5f1c427d274.bundle",
+        "Asset":  "FragileDamageBonusConsumed",
+        "Prefix":  "ror2-dlc1-fragiledamagebonus"
+    },
+    {
+        "Token":  "ITEM_FRAGILEDAMAGEBONUS_NAME",
+        "Name":  "Delicate Watch",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 0 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-fragiledamagebonus_static_assets_all_f4d14137e79c390a6ba3c5f1c427d274.bundle",
+        "Asset":  "FragileDamageBonus",
+        "Prefix":  "ror2-dlc1-fragiledamagebonus"
+    },
+    {
         "Token":  "ITEM_HALFATTACKSPEEDHALFCOOLDOWNS_NAME",
         "Name":  "Light Flux Pauldron",
         "Kind":  "item",
@@ -668,6 +846,26 @@
         "Asset":  "HalfSpeedDoubleHealth",
         "Prefix":  "ror2-dlc1-halfspeeddoublehealth",
         "File":  "items/item_halfspeeddoublehealth.png"
+    },
+    {
+        "Token":  "ITEM_HEALINGPOTIONCONSUMED_NAME",
+        "Name":  "Empty Bottle",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-healingpotion_static_assets_all_0c23e44bdb68db6b5f8ebf980d1887a9.bundle",
+        "Asset":  "HealingPotionConsumed",
+        "Prefix":  "ror2-dlc1-healingpotion"
+    },
+    {
+        "Token":  "ITEM_HEALINGPOTION_NAME",
+        "Name":  "Power Elixir",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 0 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc1-healingpotion_static_assets_all_0c23e44bdb68db6b5f8ebf980d1887a9.bundle",
+        "Asset":  "HealingPotion",
+        "Prefix":  "ror2-dlc1-healingpotion"
     },
     {
         "Token":  "EQUIPMENT_MOLOTOV_NAME",
@@ -703,6 +901,37 @@
         "File":  "items/item_strengthenburn.png"
     },
     {
+        "Token":  "EQUIPMENT_AFFIXAURELIONITE_NAME",
+        "Name":  "Aurelionite\u0027s Blessing",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-dlc2-elites-eliteaurelionite_static_assets_all_0ad1e83e5ac8795d1fe947218773c45c.bundle",
+        "Asset":  "EliteAurelioniteEquipment",
+        "Prefix":  "ror2-dlc2-elites-eliteaurelionite",
+        "File":  "items/equipment_affixaurelionite.png"
+    },
+    {
+        "Token":  "EQUIPMENT_HEALANDREVIVE_NAME",
+        "Name":  "Seed of Life",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-dlc2-healandrevive_static_assets_all_18e3f2a213abad825de0bb4faa67f70c.bundle",
+        "Asset":  "HealAndRevive",
+        "Prefix":  "ror2-dlc2-healandrevive"
+    },
+    {
+        "Token":  "EQUIPMENT_HEALANDREVIVECONSUMED_NAME",
+        "Name":  "Seed of Life (Consumed)",
+        "Kind":  "equipment",
+        "Icon":  "0",
+        "Tier":  "colorIndex: 5 ; isLunar: 0 ; isBoss: 0",
+        "Bundle":  "ror2-dlc2-healandrevive_static_assets_all_18e3f2a213abad825de0bb4faa67f70c.bundle",
+        "Asset":  "HealAndReviveConsumed",
+        "Prefix":  "ror2-dlc2-healandrevive"
+    },
+    {
         "Token":  "ITEM_INCREASEPRIMARYDAMAGE_NAME",
         "Name":  "Luminous Shot",
         "Kind":  "item",
@@ -712,6 +941,17 @@
         "Asset":  "IncreasePrimaryDamage",
         "Prefix":  "ror2-dlc2-items-increaseprimarydamage",
         "File":  "items/item_increaseprimarydamage.png"
+    },
+    {
+        "Token":  "ITEM_STUNANDPIERCE_NAME",
+        "Name":  "Electric Boomerang",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 2 ; _itemTierDef: {m_FileID: 2, m_PathID: -7355716117118103885, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc2-items-stunandpierce_static_assets_all_6f5599d61c243ee659041dd860d12b3e.bundle",
+        "Asset":  "StunAndPierce",
+        "Prefix":  "ror2-dlc2-items-stunandpierce",
+        "File":  "items/item_stunandpierce.png"
     },
     {
         "Token":  "ITEM_TRIGGERENEMYDEBUFFS_NAME",
@@ -776,5 +1016,175 @@
         "Asset":  "SpeedOnPickup",
         "Prefix":  "ror2-dlc3-items-speedonpickup",
         "File":  "items/item_speedonpickup.png"
+    },
+    {
+        "Token":  "pickupToken:",
+        "Name":  null,
+        "Kind":  "item",
+        "Icon":  "8140692094070337503",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageDieCooldown",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_CLARITY_NAME",
+        "Name":  "Clarity",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageClarityConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_SUMMONFERALTODDLERS_NAME",
+        "Name":  "Fanatic Summons",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageSummonFeralToddlersConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_SUMMONFERALTODDLERS_NAME",
+        "Name":  "Fanatic Summons",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageSummonFeralToddlers",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_DIE_NAME",
+        "Name":  "Reincarnation",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageDieConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_UPGRADEITEM_NAME",
+        "Name":  "Dark Alchemy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageUpgradeItemConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_WARPGATE_NAME",
+        "Name":  "Warp Gate",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageWarpGate",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_UPGRADEITEM_NAME",
+        "Name":  "Dark Alchemy",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageUpgradeItem",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_TEAMINVISIBILITY_NAME",
+        "Name":  "Shadow Cloak",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageTeamInvisibility",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_DIE_NAME",
+        "Name":  "Reincarnation",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageDie",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_PURIFY_NAME",
+        "Name":  "Purify",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PagePurify",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_PURIFY_NAME",
+        "Name":  "Purify",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PagePurifyConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_CLARITY_NAME",
+        "Name":  "Clarity",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 12 ; _itemTierDef: {m_FileID: 11, m_PathID: -257688786684421336, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageClarity",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "KEYITEM_CURSEDBOOK_NAME",
+        "Name":  "The N\u0027tormat",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "CursedBook",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_WARPGATE_NAME",
+        "Name":  "Warp Gate",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageWarpGateConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "CURSEDBOOK_SPELL_TEAMINVISIBILITY_NAME",
+        "Name":  "Shadow Cloak",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 5 ; _itemTierDef: {m_FileID: 0, m_PathID: 0, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
+        "Asset":  "PageTeamInvisibilityConsumed",
+        "Prefix":  "ror2-dlc4-cursedbook"
+    },
+    {
+        "Token":  "ITEM_HEXMOUNTAIN_NAME",
+        "Name":  "Hex of Strife",
+        "Kind":  "item",
+        "Icon":  "0",
+        "Tier":  "deprecatedTier: 13 ; _itemTierDef: {m_FileID: 2, m_PathID: 5302869477755457078, m_TargetClassID: 0}",
+        "Bundle":  "ror2-dlc4-hexmountain_static_assets_all_459165b634eaa6963b7c6183e0999d9a.bundle",
+        "Asset":  "HexMountain",
+        "Prefix":  "ror2-dlc4-hexmountain"
     }
 ]

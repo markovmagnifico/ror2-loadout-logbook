@@ -3,3 +3,4 @@ tools/.work/
 *.bak
 research/*
 !research/SOURCES.md
+!research/synth/

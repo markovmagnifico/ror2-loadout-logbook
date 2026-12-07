@@ -1,4 +1,4 @@
-# Item/equipment bundle ids to extract (the part after ror2-base- / ror2-dlcN- in StreamingAssets\aa bundle names).
+﻿# Item/equipment bundle ids to extract (the part after ror2-base- / ror2-dlcN- in StreamingAssets\aa bundle names).
 # Add an id here when content.js starts using a new item, then run update-from-game.ps1.
 secondaryskillmagazine
 syringe
@@ -67,3 +67,21 @@ primaryskillshuriken
 voidmegacrab
 sprintarmor
 shieldonly
+bonusgoldpackonkill
+dagger
+deathmark
+eliteice
+elitelunar
+elitepoison
+lightningstrikeonhit
+lunarskillreplacements
+thorns
+bosshunter
+explodeondeathvoid
+fragiledamagebonus
+healingpotion
+elites-eliteaurelionite
+healandrevive
+items-stunandpierce
+cursedbook
+hexmountain

@@ -31,16 +31,26 @@ foreach ($b in (Read-Json "$root\gamedata\bodies_index.json")) {
   if ($t -notin $survBodies) { continue }
   $bodies[$t] = [ordered]@{ hp = $b.Health; lh = $b.LvlHealth; rg = $b.Regen; dmg = $b.Damage; ar = $b.Armor; sp = $b.Speed; img = (To-DataUri $b.Portrait 132) }
 }
+# full item/equipment catalogue (gamedata\catalog.json from tools\catalog_run.ps1); older items_index.json icons fill gaps
+$oldIcons = @{}; foreach ($it in (Read-Json "$root\gamedata\items_index.json")) { if ($it.Name -and $it.File) { $oldIcons[$it.Name] = $it.File } }
+$tierCat = @{ 0 = 'white'; 1 = 'green'; 2 = 'red'; 3 = 'lunar'; 4 = 'boss'; 6 = 'void'; 7 = 'void'; 8 = 'void'; 9 = 'void'; 10 = 'food'; 11 = 'cursed'; 12 = 'page'; 13 = 'hex' }
 $items = [ordered]@{}
-foreach ($it in (Read-Json "$root\gamedata\items_index.json")) {
-  if (-not $it.Name) { continue }
-  $tier = [regex]::Match([string]$it.Tier, 'deprecatedTier: (\d+)').Groups[1].Value
-  $items[$it.Name] = [ordered]@{ t = $(if ($tier) { [int]$tier } else { -1 }); k = $it.Kind; i = (To-DataUri $it.File 64) }
-}
-$game = "const GAME = " + ([ordered]@{ skills = $skills; bodies = $bodies; items = $items } | ConvertTo-Json -Depth 6 -Compress) + ";"
+foreach ($it in (Read-Json "$root\gamedata\catalog.json")) {
+  if (-not $it.Name -or $it.Hidden -eq '1' -or $it.Prefix -match 'junk' -or $it.Name -match '\((Consumed|Broken)\)|^(Item|Strange) Scrap|^Scrap' -or $it.Name -cmatch '^[A-Z0-9_]+$' -or $it.Asset -match 'Consumed$') { continue }
+  if ($it.Kind -eq 'equipment') {
+    if ($it.Pickup -match '^Become an aspect') { $cat = 'aspect' } elseif ($it.Asset -eq 'QuestVolatileBattery') { continue } elseif ($it.IsLunar -eq '1') { $cat = 'lunareq' } else { $cat = 'equip' }
+  } else {
+    $tier = if ("$($it.TierFromDef)" -match '^\d+$') { [int]"$($it.TierFromDef)" } elseif ("$($it.DeprecatedTier)" -match '^\d+$') { [int]"$($it.DeprecatedTier)" } else { 5 }
+    if (-not $tierCat.ContainsKey($tier)) { continue }; $cat = $tierCat[$tier]
+  }
+  $nm = ([string]$it.Name).Trim(); if (-not $nm -or $items.Contains($nm) -or $nm -in 'Artifact Key','Defensive Microbots','Encrypted Cerebellum','Exposed Cerebellum','Shredded Page') { continue }
+  $file = if ($it.File) { $it.File } else { $oldIcons[$it.Name] }
+  $items[$nm] = [ordered]@{ c = $cat; k = $it.Kind; p = [string]$it.Pickup; d = [string]$it.Desc; cd = $(if ($it.Kind -eq 'equipment') { $it.Cooldown }); i = (To-DataUri $file 56) }
+}$game = "const GAME = " + ([ordered]@{ skills = $skills; bodies = $bodies; items = $items } | ConvertTo-Json -Depth 6 -Compress) + ";"
 $t = [IO.File]::ReadAllText("$src\template.html", $utf8)
 $t = $t.Replace("/*__DATA__*/", [IO.File]::ReadAllText("$src\data.js", $utf8))
 $t = $t.Replace("/*__CONTENT__*/", [IO.File]::ReadAllText("$src\content.js", $utf8))
+$t = $t.Replace("/*__ITEMS__*/", $(if (Test-Path "$src\items.js") { [IO.File]::ReadAllText("$src\items.js", $utf8) } else { "const ITEMDATA = {base:{},surv:{}};" }))
 $t = $t.Replace("/*__GAME__*/", $game)
 $t = $t.Replace("<!--__SOURCES_GENERAL__-->", [IO.File]::ReadAllText("$src\sources_general.html", $utf8))
 $t = $t.Replace("<!--__SOURCES_REDDIT__-->", [IO.File]::ReadAllText("$src\sources_reddit.html", $utf8))

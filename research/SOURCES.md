@@ -93,3 +93,9 @@ Captain, Artificer, Commando, Huntress, Bandit, MUL-T, Mercenary, Loader, Acrid.
 - [In-Depth Items Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=1706313270)
 - [Artificer: Items Tier List](https://steamcommunity.com/sharedfiles/filedetails/?id=2964000208)
 - [Item guide for void fiend](https://steamcommunity.com/sharedfiles/filedetails/?id=2775783244)
+## Item research pass (2026-12-06)
+Four research agents wrote the item tables in `research/synth/` (`baseline.md`, `survivors_base1.md`, `survivors_base2.md`, `survivors_dlc.md`); each file's header lists the exact sources per row id. `tools/synth_parse.ps1` + `tools/synth_to_items.ps1` turned them into `src/items.js`, which is now edited by hand. Videos added in this pass:
+
+| Date | Title | Channel | URL |
+|---|---|---|---|
+

@@ -180,6 +180,54 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .pcard h4{margin:0 0 var(--s2);font:600 12px var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .pcard p{margin:0;color:#c3cdd8;font-size:13.5px}
 .foot{margin-top:var(--s6);color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s3)}
+/* nav tabs + items pages */
+a.it{text-decoration:none;color:inherit} a.it:hover b{color:var(--gold)}
+.mv{font:600 11px var(--body);letter-spacing:.02em;padding:1px 5px;border:1px solid currentColor;white-space:nowrap}
+.mv.up{color:#7ee07e} .mv.down{color:var(--gD)} .icol h3 .mv{border:none;padding:0;font-size:13px}
+.it .ln{display:block;font-size:11.5px;color:var(--gold);opacity:.85;margin-top:2px}
+details.full{margin-top:var(--s4)} details.full>summary{cursor:pointer;color:var(--muted);font:600 13px var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:var(--s2) 0}
+details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:var(--s2)}
+.srcnote{color:var(--faint);font-size:12px;margin-top:var(--s3)}
+.ipage .lbl{font:600 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:var(--s2) 0 4px}
+.ipage .ingame{background:var(--panel);border:1px solid var(--line);padding:var(--s3);font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:2px}
+.tabs a{padding:6px 12px;font:600 12px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--text)} .tabs a.on{color:var(--text);border-bottom-color:var(--gold)}
+.ipage .keybox{grid-template-columns:1fr;gap:var(--s2);align-content:start}
+.ipage select{background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);padding:6px var(--s2);font:14px var(--body);margin-bottom:var(--s2)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s2)}
+.fchip{background:transparent;border:1px solid var(--line-2);color:var(--faint);padding:4px 10px;font:600 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.fchip.on{color:var(--text);background:var(--panel-2)}
+.fchip.on.r0{border-color:var(--r0)} .fchip.on.r1{border-color:var(--r1)} .fchip.on.r2{border-color:var(--r2)} .fchip.on.r3{border-color:var(--r3)} .fchip.on.r4{border-color:var(--r4)} .fchip.on.rv{border-color:var(--rv)} .fchip.on.re{border-color:var(--re)}
+.whonote{color:var(--muted);font-size:13.5px;margin:var(--s4) 0 0} .whonote a{color:var(--gold)}
+.tboard{border:1px solid var(--line);background:var(--panel)}
+.trow{display:grid;grid-template-columns:128px minmax(0,1fr);border-top:1px solid var(--line)} .trow:first-child{border-top:none}
+.tlab{display:flex;align-items:center;gap:var(--s2);padding:var(--s3);background:var(--panel-2);font:600 12px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tlab .ung{color:var(--faint)}
+.tcell{display:flex;flex-wrap:wrap;gap:6px;padding:var(--s2) var(--s3)}
+.ti{position:relative;display:block;text-decoration:none;color:inherit}
+.ti .ico{background:#0d141e;border-width:2px}
+.ti:hover .ico,.ti:focus-visible .ico{filter:brightness(1.25)}
+.ti .tn{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;background:#05080c;border:1px solid var(--line-2);padding:2px 6px;font:600 12px var(--cond);z-index:5;display:none;pointer-events:none}
+.ti:hover .tn,.ti:focus-visible .tn{display:block}
+.ti .arw{position:absolute;right:-3px;top:-5px;font-style:normal;font-size:11px;line-height:1;padding:1px 2px;background:#05080c}
+.ti.up .arw{color:#7ee07e} .ti.down .arw{color:var(--gD)}
+.ti.core .ico{box-shadow:0 0 0 2px var(--gold)}
+.ihead{display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:start;margin-bottom:var(--s4)}
+.ibig .ico{border-width:3px;background:#0d141e}
+.ibig.r0 .ico{border-color:var(--r0)} .ibig.r1 .ico{border-color:var(--r1)} .ibig.r2 .ico{border-color:var(--r2)} .ibig.r3 .ico{border-color:var(--r3)} .ibig.r4 .ico{border-color:var(--r4)} .ibig.rv .ico{border-color:var(--rv)} .ibig.re .ico{border-color:var(--re)}
+.ti.r0 .ico{border-color:var(--r0)} .ti.r1 .ico{border-color:var(--r1)} .ti.r2 .ico{border-color:var(--r2)} .ti.r3 .ico{border-color:var(--r3)} .ti.r4 .ico{border-color:var(--r4)} .ti.rv .ico{border-color:var(--rv)} .ti.re .ico{border-color:var(--re)}
+.ihead h1{margin:0 0 var(--s2)} .bline{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s2)} .pk{color:var(--muted);margin:0}
+.ipage .ingame{max-width:820px}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.sg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
+.sg:hover{border-color:var(--muted)} .sg.O{opacity:.45}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--s3)}
+.wrow{display:grid;grid-template-columns:40px 1fr;gap:var(--s3);padding:var(--s3);background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit}
+.wrow:hover{border-color:var(--muted)}
+.wrow b{display:flex;align-items:center;gap:6px;font:600 16px var(--cond);flex-wrap:wrap} .wrow b small{font:12px var(--body);color:var(--faint)}
+.wrow span{display:block;font-size:13px;color:#aab6c4;line-height:1.4;margin-top:2px} .wrow em{display:block;font-size:11px;color:var(--faint);font-style:normal;margin-top:4px;letter-spacing:.04em}
+@media (max-width:720px){ .trow{grid-template-columns:1fr} .tlab{padding:var(--s2) var(--s3)} .ihead{grid-template-columns:72px 1fr;gap:var(--s3)} .ibig .ico{width:72px!important;height:72px!important} .tabs a{padding:6px 8px} .wlist{grid-template-columns:1fr} }
 @media (max-width:1150px){ .legend>span{font-size:0;gap:0} .legend{gap:6px} }
 @media (max-width:900px){ .legend>span{display:none} }
 @media (max-width:1000px){ .intro{grid-template-columns:1fr} .surv{padding:var(--s5)} .brow{grid-template-columns:96px repeat(5,minmax(0,1fr))} .card{padding:5px;gap:6px} .card .ico{width:32px!important;height:32px!important} .card b{font-size:14px} .brow.hdr>.cell{padding:var(--s2);gap:6px;font-size:11px;letter-spacing:.06em} .detail{padding-left:var(--s4)} .iboard{grid-template-columns:1fr} .head{grid-template-columns:96px 1fr} .head .port{width:96px;height:96px} .head .conf{grid-column:1 / -1;justify-self:start} }
@@ -245,6 +293,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <script>
 /*__DATA__*/
 /*__CONTENT__*/
+/*__ITEMS__*/
 /*__GAME__*/
 
 /* ---------- lookups ---------- */
@@ -287,7 +336,7 @@ const legendHtml = () => ["S","A","B","C","D"].map(g=>`<span>${chip(g)}${GLABEL[
 
 /* ---------- home: matrix ---------- */
 function Home(){
-  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("s")}
     <input type="search" id="q" placeholder="Filter survivors or skills" aria-label="Filter">
     <div class="legend">${legendHtml()}</div>`;
   const rows = GROUPS.map(([g,test]) => {
@@ -315,6 +364,7 @@ function Home(){
   document.title = "Risk of Rain 2 · Loadout Logbook";
   window.scrollTo(0, homeScroll);
 }
+const RAR = {white:"r0",green:"r1",red:"r2",lunar:"r3",boss:"r4",void:"rv",equip:"re",lunareq:"r3",aspect:"re",food:"r0",cursed:"r3",page:"rv",hex:"r3"};
 function Row(c){
   const by = {}; COLS.forEach(k => by[k] = []);
   c.slots.forEach(s => by[colOf(s.slot)].push(s));
@@ -336,7 +386,7 @@ function Filter(){
 function Survivor(c){
   document.title = c.name + " · Loadout Logbook";
   const i = SURV.indexOf(c), prev = SURV[(i - 1 + SURV.length) % SURV.length], next = SURV[(i + 1) % SURV.length];
-  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("s")}
     <div class="crumbs"><a href="#/">All survivors</a><span>/</span><span style="color:var(--text)">${esc(c.name)}</span></div>
     <div class="legend">${legendHtml()}<a class="navbtn" href="#/${prev.slug}" title="Previous (←)">← ${esc(prev.name)}</a><a class="navbtn" href="#/${next.slug}" title="Next (→)">${esc(next.name)} →</a></div>`;
   const b = c.body, x = c.x;
@@ -364,9 +414,9 @@ function Survivor(c){
       ${stats}
       ${choice.length ? `<h2 class="sec">Skills <small>Click a skill for the in-game text and community take</small></h2>
       <div class="board"><div class="brow hdr"><div class="lab"></div>${["S","A","B","C","D"].map(g=>`<div class="cell">${chip(g)}${GLABEL[g]}</div>`).join("")}</div>${board}</div>${fixedHtml}` : SkillList(fixed)}
-      ${Items(x)}
+      ${Items(c)}
       ${x.plan ? `<h2 class="sec">Game plan</h2><div class="plan">${x.plan.map(([h,p]) => `<div class="pcard ticks"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>` : ""}
-      <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item picks combine how the kit works (wiki proc coefficients and interactions), survivor guide videos and those threads. Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>
+      <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item grades come from 2024–2026 item tier-list videos, survivor guide videos, the wiki and those threads; picks marked inferred are reasoned from the kit (proc coefficients, mechanics). Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>
     </main></div>`;
   const v = document.getElementById("view");
   v.querySelector(".board")?.addEventListener("click", e => {
@@ -375,6 +425,7 @@ function Survivor(c){
     row.querySelectorAll(".detail").forEach(x => x.classList.remove("show")); row.querySelectorAll(".card").forEach(x => x.classList.remove("open"));
     if (!was) { d.classList.add("show"); card.classList.add("open"); }
   });
+  v.querySelector("[data-who]")?.addEventListener("click", e => { IST.who = e.currentTarget.dataset.who; });
   window.scrollTo(0, 0);
   const rail = v.querySelector(".rail"), on = rail.querySelector("a.on"); rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24; rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + 20;
 }
@@ -393,15 +444,112 @@ function SkillList(fixed){
     <div class="board">${fixed.map((s,r) => `<div class="brow" style="grid-template-columns:128px 1fr"><div class="lab">${esc(s.slot)}</div><div class="cell">${Detail(s.opts[0], "f"+r).replace('class="detail"','class="detail show" style="padding-left:var(--s3);border:none;background:none"')}</div></div>`).join("")}</div>`;
 }
 function Item(it, eq){
-  const d = GAME.items[it.n] || {}, r = eq ? "re" : ({0:"r0",1:"r1",2:"r2",3:"r3",4:"r4"})[d.t] || (d.t >= 6 ? "rv" : "r0");
+  const d = GAME.items[it.n] || {}, r = RAR[d.c] || (eq ? "re" : "r0");
   return `<div class="it ${r}"><span class="ico">${d.i ? `<img src="${d.i}" alt="">` : ab(it.n)}</span><div><b>${eq ? chip(it.g) : ""}${esc(it.n)}</b><span class="w">${esc(it.w)}</span></div></div>`;
 }
-function Items(x){
-  if (!x.items) return "";
-  const col = (g, title) => { const l = x.items.filter(i => i.g === g); return `<div class="icol"><h3>${chip(g)}${title}</h3>${l.length ? l.map(i => Item(i)).join("") : '<div class="empty">No notable traps for this survivor.</div>'}</div>`; };
-  return `<h2 class="sec">Items <small>Frame color = in-game rarity</small></h2>
-    <div class="iboard">${col("S","Core")}${col("A","Good")}${col("D","Trap")}</div>
-    ${x.equip && x.equip.length ? `<div class="equip"><div class="kicker">Equipment</div>${x.equip.map(e => Item(e, true)).join("")}</div>` : ""}`;
+function Items(c){
+  const adj = ADJ[c.name]; if (!adj) return "";
+  const rows = Object.entries(adj).map(([n, a]) => ({ it: ITEM_BY[n], a })).filter(r => r.it);
+  const kind = r => { const b = r.it.base; if (r.a.d === "d") return "down"; if (b && ORDER[r.a.g] < ORDER[b]) return "up"; return ORDER[r.a.g] <= ORDER.A ? "core" : "same"; };
+  const card = r => { const k = kind(r); return `<a class="it ${RAR[r.it.c]}" href="#/item/${r.it.slug}">${itemIcon(r.it, 44)}<div><b>${chip(r.a.g)}${esc(r.it.n)}${k==="up"||k==="down" ? `<span class="mv ${k}">${k==="up"?"▲":"▼"} from ${r.it.base}</span>` : ""}</b><span class="w">${esc(r.a.w)}</span>${r.a.l ? `<span class="ln">With ${esc(r.a.l)}</span>` : ""}</div></a>`; };
+  const col = (title, list, empty) => `<div class="icol"><h3>${title}</h3>${list.length ? list.sort((a,b)=>ORDER[a.a.g]-ORDER[b.a.g]).map(card).join("") : `<div class="empty">${empty}</div>`}</div>`;
+  const isEq = r => ECATS.some(([k]) => k === r.it.c);
+  const items = rows.filter(r => !isEq(r)), eqs = rows.filter(isEq);
+  const core = items.filter(r => kind(r) === "core"), up = items.filter(r => kind(r) === "up"), down = items.filter(r => ["down","same"].includes(kind(r)));
+  const std = ITEMS.filter(it => ["white","green","red","boss","lunar","void"].includes(it.c));
+  return `<h2 class="sec">Items <small>Graded for ${esc(c.name)}'s kit · frame color = rarity</small></h2>
+    <div class="iboard">${col(`${chip("S")}Core`, core, "No survivor-specific core picks.")}${col(`<span class="mv up">▲</span>Better than usual`, up, "Nothing stands out.")}${col(`<span class="mv down">▼</span>Worse than usual`, down, "No notable traps.")}</div>
+    ${eqs.length ? `<div class="equip"><div class="kicker">Equipment</div>${eqs.sort((a,b)=>ORDER[a.a.g]-ORDER[b.a.g]).map(card).join("")}</div>` : ""}
+    <details class="full"><summary>Full item tier list for ${esc(c.name)} (${std.length} items)</summary>${TierBoard(std, c.name, "").replace(/^<h2.*?<\/h2>/, "")}
+      <p class="whonote">▲▼ = moved from its general grade for ${esc(c.name)}, gold outline = core pick, everything else uses the general grade. <a href="#/items" data-who="${esc(c.name)}">Open on the Items page</a></p></details>
+    <p class="srcnote">Sourced picks come from survivor guides, tier-list videos, the wiki and r/riskofrain threads; inferred ones are reasoned from the kit (proc coefficients, mechanics). Hover an item on the Items page for details.</p>`;
+}
+
+/* ---------- items: data ---------- */
+// ITEMDATA.base[name] = [grade, why, confidence]; ITEMDATA.surv[survivor] = [[name, grade, why, basis "s"|"i", loadout note, direction u/d/c], ...]
+const CATS = [["white","White"],["green","Green"],["red","Red"],["boss","Boss"],["lunar","Lunar"],["void","Void"],["food","Meals"],["cursed","Hallowed"],["hex","Hexes"],["page","Pages"]];
+const ECATS = [["equip","Equipment"],["lunareq","Lunar"],["aspect","Elite aspects"]];
+const CORDER = ["white","green","red","boss","lunar","void","food","cursed","hex","page","equip","lunareq","aspect"];
+const CAT_ON = new Set(["white","green","red","boss","lunar","void","equip","lunareq"]);
+const CATNAME = Object.fromEntries([...CATS, ...ECATS.map(([k,v]) => [k, k==="lunareq" ? "Lunar equipment" : k==="aspect" ? "Elite aspect" : v])]);
+const ITEMS = Object.entries(GAME.items).map(([n, d]) => ({ n, ...d, slug: slug(n), base: (ITEMDATA.base[n] || [])[0] || null, why: (ITEMDATA.base[n] || [])[1] || "", conf: (ITEMDATA.base[n] || [])[2] || "" }));
+const ITEM_BY = Object.fromEntries(ITEMS.map(i => [i.n, i]));
+const ADJ = {};   // ADJ[survivor][item] = {g, w, b, l}
+for (const [s, rows] of Object.entries(ITEMDATA.surv)) { ADJ[s] = {}; for (const [n, g, w, b, l, d] of rows) if (ITEM_BY[n]) ADJ[s][n] = { g, w, b, l, d }; }
+const gradeFor = (it, s) => (s && ADJ[s] && ADJ[s][it.n] ? ADJ[s][it.n].g : it.base);
+const arrow = (it, s) => { const a = s && ADJ[s] && ADJ[s][it.n]; if (!a || !it.base || a.g === it.base) return ""; return ORDER[a.g] < ORDER[it.base] ? "up" : "down"; };
+function itemIcon(it, size){ return `<span class="ico" style="width:${size}px;height:${size}px">${it.i ? `<img src="${it.i}" alt="" loading="lazy">` : ab(it.n)}</span>`; }
+function navTabs(on){ return `<nav class="tabs"><a href="#/" class="${on==="s"?"on":""}">Survivors</a><a href="#/items" class="${on==="i"?"on":""}">Items</a></nav>`; }
+
+/* ---------- items page ---------- */
+const IST = { who: "", q: "", cats: new Set(CAT_ON) };
+function ItemsPage(){
+  document.title = "Items · Loadout Logbook";
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("i")}
+    <input type="search" id="iq" placeholder="Filter items" aria-label="Filter items" value="${esc(IST.q)}">
+    <div class="legend">${legendHtml()}</div>`;
+  const chips = list => list.map(([k,v]) => `<button class="fchip ${RAR[k]} ${IST.cats.has(k)?"on":""}" data-cat="${k}">${v}</button>`).join("");
+  document.getElementById("view").innerHTML = `<div class="home ipage">
+    <section class="intro"><div><div class="kicker">Risk of Rain 2</div><h1>Items</h1>
+      <p>Every item graded S to D. Pick a survivor to see the list re-graded for their kit: arrows mark items that move up or down for them. Click any item for its in-game text and which survivors want it.</p></div>
+      <div class="keybox"><label class="lbl" for="who">Tier list for</label>
+        <select id="who"><option value="">Everyone (general)</option>${SURV.map(c => `<option ${IST.who===c.name?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+        <div class="lbl">Items</div><div class="fchips">${chips(CATS)}</div>
+        <div class="lbl">Equipment</div><div class="fchips">${chips(ECATS)}</div></div>
+    </section>
+    <div id="iboards"></div></div>`;
+  const v = document.getElementById("view");
+  v.querySelector("#who").addEventListener("change", e => { IST.who = e.target.value; Boards(); });
+  v.querySelectorAll(".fchip").forEach(b => b.addEventListener("click", () => { const k = b.dataset.cat; IST.cats.has(k) ? IST.cats.delete(k) : IST.cats.add(k); b.classList.toggle("on"); Boards(); }));
+  document.getElementById("iq").addEventListener("input", e => { IST.q = e.target.value.trim().toLowerCase(); Boards(); });
+  Boards(); window.scrollTo(0, 0);
+}
+function TierBoard(list, who, title){
+  if (!list.length) return "";
+  const rows = ["S","A","B","C","D",null].map(g => {
+    const l = list.filter(it => gradeFor(it, who) === g || (g === null && !gradeFor(it, who))).sort((a,b) => CORDER.indexOf(a.c) - CORDER.indexOf(b.c) || a.n.localeCompare(b.n));
+    if (!l.length) return "";
+    return `<div class="trow"><div class="tlab">${g ? chip(g) + `<span>${GLABEL[g]}</span>` : `<span class="ung">Not graded</span>`}</div><div class="tcell">${l.map(it => {
+      const a = arrow(it, who), adj = who && ADJ[who] && ADJ[who][it.n];
+      const tip = [it.n, adj ? `${who}: ${adj.w}` : it.why].filter(Boolean).join(" · ");
+      return `<a class="ti ${RAR[it.c]} ${a} ${adj && !a ? "core" : ""}" href="#/item/${it.slug}" title="${esc(tip)}">${itemIcon(it, 48)}${a ? `<i class="arw">${a==="up"?"▲":"▼"}</i>` : ""}<span class="tn">${esc(it.n)}</span></a>`; }).join("")}</div></div>`;
+  }).join("");
+  return `<h2 class="sec">${title}<small>${list.length} shown</small></h2><div class="tboard">${rows}</div>`;
+}
+function Boards(){
+  const who = IST.who, q = IST.q;
+  const pick = cats => ITEMS.filter(it => cats.some(([k]) => k === it.c) && IST.cats.has(it.c) && (!q || it.n.toLowerCase().includes(q) || (it.p || "").toLowerCase().includes(q)));
+  const items = pick(CATS), eq = pick(ECATS);
+  const adj = who && ADJ[who] ? Object.keys(ADJ[who]).length : 0;
+  document.getElementById("iboards").innerHTML =
+    (who ? `<p class="whonote">${esc(who)}: ${adj} items re-graded for this survivor. ▲ better on them than usual, ▼ worse, gold outline = core pick. <a href="#/${slug(who)}">Open ${esc(who)}'s page</a></p>` : "") +
+    (TierBoard(items, who, "Items") || `<p class="whonote">No items match.</p>`) + TierBoard(eq, who, "Equipment");
+}
+
+/* ---------- single item page ---------- */
+function ItemPage(it){
+  document.title = it.n + " · Loadout Logbook";
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("i")}
+    <div class="crumbs"><a href="#/items">All items</a><span>/</span><span style="color:var(--text)">${esc(it.n)}</span></div>
+    <div class="legend">${legendHtml()}</div>`;
+  const per = SURV.map(c => ({ c, a: ADJ[c.name] && ADJ[c.name][it.n] })).filter(x => x.a);
+  const up = per.filter(x => !it.base || ORDER[x.a.g] < ORDER[it.base] || (x.a.g === it.base && x.a.g === "S"));
+  const down = per.filter(x => it.base && ORDER[x.a.g] > ORDER[it.base]);
+  const same = per.filter(x => !up.includes(x) && !down.includes(x));
+  const who = list => list.map(({c, a}) => `<a class="wrow" href="#/${c.slug}">${portrait(c, 40)}<div><b>${chip(a.g)}${esc(c.name)}${a.l ? `<small>with ${esc(a.l)}</small>` : ""}</b><span>${esc(a.w)}</span><em>${a.b === "s" ? "Sourced" : "Inferred from the kit"}</em></div></a>`).join("");
+  const strip = SURV.map(c => { const g = gradeFor(it, c.name); return `<a class="sg ${g || "O"}" href="#/${c.slug}" title="${esc(c.name)}: ${g || "not graded"}">${portrait(c, 34)}${g ? chip(g) : chip("O")}</a>`; }).join("");
+  document.getElementById("view").innerHTML = `<div class="home ipage"><div class="ihead">
+      <span class="ibig ${RAR[it.c]}">${itemIcon(it, 112)}</span>
+      <div><div class="kicker">${esc(CATNAME[it.c] || "")}${it.k === "equipment" && +it.cd > 0 ? ` · Cooldown ${+it.cd}s` : ""}</div><h1>${esc(it.n)}</h1>
+        ${it.base ? `<p class="bline">${chip(it.base)}<b>${GLABEL[it.base]}</b> in general${it.why ? ` · ${esc(it.why)}` : ""}</p>` : `<p class="bline">Not graded yet.</p>`}
+        ${it.p ? `<p class="pk">${esc(it.p)}</p>` : ""}</div></div>
+    ${it.d ? `<div class="lbl">In-game</div><div class="ingame">${esc(it.d)}</div>` : ""}
+    <h2 class="sec">By survivor <small>Grade for each survivor's kit</small></h2><div class="strip">${strip}</div>
+    ${up.length ? `<h2 class="sec">Better on</h2><div class="wlist">${who(up)}</div>` : ""}
+    ${down.length ? `<h2 class="sec">Worse on</h2><div class="wlist">${who(down)}</div>` : ""}
+    ${same.length ? `<h2 class="sec">Also noted for</h2><div class="wlist">${who(same)}</div>` : ""}
+  </div>`;
+  window.scrollTo(0, 0);
 }
 
 /* ---------- router ---------- */
@@ -410,8 +558,9 @@ function Route(){
   if (onHome) homeScroll = window.scrollY;
   const s = location.hash.replace(/^#\/?/, "");
   const c = SURV.find(x => x.slug === s);
-  onHome = !c;
-  if (c) Survivor(c); else Home();
+  const im = s.startsWith("item/") && ITEMS.find(x => x.slug === s.slice(5));
+  onHome = !c && !im && s !== "items";
+  if (c) Survivor(c); else if (s === "items") ItemsPage(); else if (im) ItemPage(im); else Home();
 }
 window.addEventListener("hashchange", Route);
 document.addEventListener("keydown", e => {

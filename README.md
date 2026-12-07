@@ -12,7 +12,9 @@ Risk of Rain 2 and all of its art and text belong to Hopoo Games and Gearbox. Th
 |---|---|
 | `src/template.html` | Page markup, CSS tokens/components and render code |
 | `src/data.js` | Skill grades and commentary (`DATA`) |
-| `src/content.js` | Per-survivor items, equipment and game plans (`CONTENT`) |
+| `src/content.js` | Per-survivor role tags and game plans (`CONTENT`) |
+| `src/items.js` | Item grades (`ITEMDATA`): a general grade per item plus per-survivor adjustments |
+| `gamedata/catalog.json` | Every item and equipment from the game files (`tools/catalog_run.ps1`) |
 | `src/sources_*.html` | Source lists shown on the home page |
 | `gamedata/*.json` | Facts extracted from the game: names, descriptions, cooldowns, base stats, item rarities |
 | `assets/` | Icons extracted from the game (skills, portraits, items) |
@@ -33,7 +35,9 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 ## Editing
 
 - Change a grade or comment: edit `src/data.js`. Grades are `best`, `good`, `sit`, `weak`, `avoid` (S–D) or `only`.
-- Change items or game plans: edit `src/content.js`. Item names must match the in-game English name.
+- Change game plans or tags: edit `src/content.js`.
+- Change item grades: edit `src/items.js`. `base[name] = [grade, why, confidence]`; `surv[survivor] = [[item, grade, why, "s"|"i" (sourced/inferred), loadout note, "u"|"d"|"c" (better/worse/core)], ...]`. Names must match the in-game English name. The file was generated once from `research/synth/*.md` by `tools/synth_parse.ps1` + `tools/synth_to_items.ps1`; re-running those overwrites hand edits.
+- Refresh the full item catalogue after a patch: `tools/catalog_run.ps1` (slow, ~10 min), then `build.ps1`.
 - Add an item that has no icon yet: add its bundle id to `tools/item_bundles.txt` and run `update-from-game.ps1`.
 
 `update-from-game.ps1` needs a local install of the game and [AssetRipper](https://github.com/AssetRipper/AssetRipper) (paths are parameters). It only reads the game files.
