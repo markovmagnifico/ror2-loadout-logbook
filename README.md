@@ -26,6 +26,7 @@ Risk of Rain 2 and all of its art and text belong to Hopoo Games and Gearbox. Th
 ```powershell
 .\build.ps1                 # -> dist\index.html
 .\deploy.ps1                # build + publish to GitHub Pages (gh-pages branch)
+.\check-patch.ps1          # has the game been patched since the site's data was extracted?
 .\update-from-game.ps1      # after a game patch: re-extract game data + icons, then build
 .\tools\shot.ps1 -Hash "#/huntress" -Name huntress   # headless screenshot for checking layout
 ```

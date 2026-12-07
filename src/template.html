@@ -191,6 +191,11 @@ details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:va
 .nsrc{color:var(--faint);font-size:12.5px;margin:0 0 var(--s2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ti.thin .ico{opacity:.62} .ti.thin:hover .ico{opacity:1}
 .srcnote{color:var(--faint);font-size:12px;margin-top:var(--s3)}
+.ihits{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 var(--s4);padding:10px 12px;border:1px solid var(--line);background:var(--panel)}
+.ihits .slotlab{margin:0 6px 0 0}
+.ih{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px}
+.ih:hover{border-color:var(--gold)}
+.ih .chip{width:20px;height:20px;font-size:12px}
 .ipage .lbl{font:600 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:var(--s2) 0 4px}
 .ipage .ingame{background:var(--panel);border:1px solid var(--line);padding:var(--s3);font-size:14px;line-height:1.5}
 .tabs{display:flex;gap:2px}
@@ -341,7 +346,7 @@ const legendHtml = () => ["S","A","B","C","D"].map(g=>`<span>${chip(g)}${GLABEL[
 /* ---------- home: matrix ---------- */
 function Home(){
   document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("s")}
-    <input type="search" id="q" placeholder="Filter survivors or skills" aria-label="Filter">
+    <input type="search" id="q" placeholder="Search survivors, skills or items" aria-label="Search">
     <div class="legend">${legendHtml()}</div>`;
   const rows = GROUPS.map(([g,test]) => {
     const list = SURV.filter(test); if (!list.length) return "";
@@ -357,6 +362,7 @@ function Home(){
         <span class="flag new" style="justify-self:start">New</span><span>Added in the Oct 2026 update; opinion still settling</span>
       </div>
     </section>
+    <div id="ihits" class="ihits" hidden></div>
     <table class="matrix"><thead><tr><th>Survivor</th>${COLS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody id="tb">${rows}</tbody></table>
     <div class="sources"><h3>Sources</h3>${document.getElementById("sources-general").innerHTML}
       <details><summary>r/riskofrain threads used (33)</summary>${document.getElementById("sources-reddit").innerHTML}</details>
@@ -384,6 +390,9 @@ function Filter(){
     r.classList.toggle("hidden", !ok);
   });
   document.querySelectorAll("#tb tr.grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && !n.classList.contains("grp")) { if (!n.classList.contains("hidden")) any = true; n = n.nextElementSibling; } g.classList.toggle("hidden", !any); });
+  const box = document.getElementById("ihits"), hits = q.length < 2 ? [] : ITEMS.filter(it => it.n.toLowerCase().includes(q)).slice(0, 14);
+  box.hidden = !hits.length;
+  box.innerHTML = hits.length ? `<span class="slotlab">Items</span>` + hits.map(it => `<a class="ih" href="#/item/${it.slug}">${itemIcon(it, 32)}<span>${esc(it.n)}</span>${it.base ? chip(it.base) : ""}</a>`).join("") : "";
 }
 
 /* ---------- survivor page ---------- */
