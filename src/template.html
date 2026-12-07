@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk of Rain 2 · Loadout Logbook</title>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#0a0e14; --rail:#0c121a; --panel:#111924; --panel-2:#16202e; --panel-3:#1b2738;
+  --line:#223045; --line-2:#33465f; --text:#dfe6ee; --muted:#8c9bad; --faint:#5d6d81;
+  --gold:#e8c15a; --gold-dim:rgba(232,193,90,.12);
+  --gS:#e8c15a; --gA:#9fc3e6; --gB:#8c9bad; --gC:#d08d5f; --gD:#d9615a;
+  --r0:#d9dde3; --r1:#6cc36a; --r2:#e0574f; --r3:#6aa6e0; --r4:#e8c15a; --rv:#c46ae0; --re:#ff9a3c;
+  --cond:"Bahnschrift SemiCondensed","Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
+  --body:"Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas",monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+}
+*{box-sizing:border-box}
+/* scrollbars */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2a3a50;border:2px solid var(--bg);border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+::-webkit-scrollbar-corner{background:var(--bg)}
+.rail::-webkit-scrollbar{width:6px}
+.rail::-webkit-scrollbar-track{background:var(--rail)}
+.rail::-webkit-scrollbar-thumb{border:0;background:#26344a}
+@supports not selector(::-webkit-scrollbar){ html{scrollbar-color:#2a3a50 var(--bg)} .rail{scrollbar-width:thin;scrollbar-color:#26344a var(--rail)} }html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--body)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block}
+.hidden{display:none!important}
+
+/* ---------- shared primitives ---------- */
+.kicker{font:600 11px var(--cond);letter-spacing:.26em;text-transform:uppercase;color:var(--faint)}
+.chip{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;font:700 13px var(--cond);border:1px solid currentColor;line-height:1}
+.chip.S{color:var(--gS)} .chip.A{color:var(--gA)} .chip.B{color:var(--gB)} .chip.C{color:var(--gC)} .chip.D{color:var(--gD)} .chip.O{color:var(--faint);border-style:dashed}
+.flag{font:600 10px var(--cond);letter-spacing:.14em;text-transform:uppercase;padding:1px 5px;border:1px solid}
+.flag.split{color:#e0a85a;border-color:#6b5230} .flag.new{color:#8fd0ff;border-color:#2c5774}
+.ico{flex:none;background:linear-gradient(150deg,#2b3d57,#162231);border:1px solid var(--line-2);display:grid;place-items:center;font:700 12px var(--cond);color:#cfd9e4;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.ticks{position:relative}
+.ticks::before,.ticks::after{content:"";position:absolute;width:8px;height:8px;border-color:var(--line-2);border-style:solid;pointer-events:none}
+.ticks::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.ticks::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+.dot.established{background:#5fbf7f} .dot.moderate{background:var(--gold)} .dot.early{background:var(--gC)}
+h2.sec{font:700 18px var(--cond);letter-spacing:.16em;text-transform:uppercase;margin:var(--s7) 0 var(--s3);display:flex;align-items:center;gap:var(--s3)}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+h2.sec small{font:600 11px var(--body);letter-spacing:0;text-transform:none;color:var(--faint);order:3}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,14,20,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .in{display:flex;align-items:center;gap:var(--s4);padding:var(--s2) var(--s5);min-height:52px}
+.brand{font:700 16px var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--gold)}
+.bar input[type=search]{background:var(--panel);border:1px solid var(--line-2);color:var(--text);padding:6px var(--s3);width:220px;font:13px var(--body)}
+.tog{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}
+.legend{margin-left:auto;display:flex;gap:var(--s3);align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.legend>span{display:flex;align-items:center;gap:5px}
+.crumbs{display:flex;align-items:center;gap:var(--s3);font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{text-decoration:none;color:var(--muted)} .crumbs a:hover{color:var(--text)}
+.navbtn{background:var(--panel);border:1px solid var(--line-2);padding:4px 10px;cursor:pointer;font:600 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.navbtn:hover{color:var(--text);border-color:var(--muted)}
+
+/* ---------- home ---------- */
+.home{padding:var(--s5) var(--s5) 96px;max-width:1500px;margin:0 auto}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s5);margin-bottom:var(--s5)}
+.intro h1{font:700 40px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:var(--s2) 0 var(--s3)}
+.intro p{margin:0 0 var(--s2);color:#c3cdd8;max-width:72ch}
+.keybox{background:var(--panel);border:1px solid var(--line);padding:var(--s3) var(--s4);display:grid;grid-template-columns:auto 1fr;gap:6px var(--s3);font-size:12.5px;color:var(--muted);align-items:center}
+.keybox b{color:var(--text);font-weight:600}
+table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+.matrix th{position:sticky;top:52px;z-index:5;background:var(--panel-2);text-align:left;font:600 11px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line-2)}
+.matrix td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);vertical-align:top}
+.matrix tr.grp td{background:var(--bg);font:600 11px var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);padding:var(--s4) var(--s3) var(--s2)}
+.matrix tr.row{cursor:pointer}
+.matrix tr.row:hover td{background:var(--panel-2)}
+.who{display:flex;gap:var(--s3);align-items:center;min-width:190px}
+.who .ico{width:44px;height:44px}
+.who b{font:600 17px var(--cond);letter-spacing:.03em;display:flex;align-items:center;gap:6px}
+.who small{display:block;color:var(--faint);font-size:11.5px}
+.mo{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px;line-height:1.25}
+.matrix td:last-child{min-width:190px}
+.mo .ico{width:22px;height:22px;font-size:8px}
+.mo .chip{width:18px;height:18px;font-size:11px}
+.mo.S .nm{font-weight:600;color:var(--text)}
+.mo.C .nm,.mo.B .nm{color:var(--muted)}
+.mo.D .nm{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--gD)}
+.mo.O .nm{color:var(--faint)}
+.mo .flag{padding:0 3px;font-size:9px}
+.slotlab{font:600 10px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.sources{margin-top:var(--s7);background:var(--panel);border:1px solid var(--line);padding:var(--s4) var(--s5);color:var(--muted);font-size:13px}
+.sources h3{margin:0 0 var(--s2);font:700 14px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.sources li{margin:3px 0} .sources summary{cursor:pointer;color:var(--text);margin-top:var(--s3)}
+
+/* ---------- survivor page ---------- */
+.page{display:grid;grid-template-columns:76px 1fr}
+.rail{position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--s3) 0}
+.rail a{display:block;width:48px;height:48px;border:1px solid var(--line-2);opacity:.6;text-decoration:none;flex:none}
+.rail a:hover{opacity:1}
+.rail a.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.rail a .ico{width:100%;height:100%;border:none}
+.surv{padding:var(--s6) var(--s7) 120px;max-width:1300px}
+.head{display:grid;grid-template-columns:132px 1fr auto;gap:var(--s5);align-items:end;padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+.head .port{width:132px;height:132px}
+.head h1{font:700 56px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:var(--s2) 0}
+.head p{margin:0;color:#c3cdd8;max-width:68ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3)}
+.tags span{font:600 11px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);padding:2px 8px}
+.conf{font:600 11px var(--cond);letter-spacing:.14em;text-transform:uppercase;padding:var(--s1) var(--s2);border:1px solid var(--line-2);color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);background:var(--panel);margin:var(--s4) 0 0}
+.stats div{padding:var(--s2) var(--s4);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:none}
+.stats b{display:block;font:700 20px var(--cond);letter-spacing:.02em}
+.stats b small{font:500 12px var(--cond);color:var(--faint);margin-left:4px}
+.stats span{font:600 10px var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.runthis{margin-top:var(--s5);background:linear-gradient(180deg,var(--gold-dim),var(--panel) 70%);border:1px solid rgba(232,193,90,.45);padding:var(--s3) var(--s4)}
+.runthis>.kicker{color:var(--gold)}
+.picks{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s2)}
+.pick{display:flex;flex-direction:column;gap:4px}
+.pick .slotlab{margin:0}
+.pick .opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pick .o{display:flex;align-items:center;gap:6px;font:600 15px var(--cond);letter-spacing:.02em}
+.pick .o .ico{width:30px;height:30px}
+.pick .or{color:var(--faint);font:600 11px var(--cond);text-transform:uppercase;letter-spacing:.1em}
+.runthis .note{margin-top:var(--s2);font-size:12.5px;color:var(--muted)}
+.fixed{margin-top:var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);background:var(--panel);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);color:var(--muted);font-size:13px}
+.fixed .f{display:flex;align-items:center;gap:var(--s2);cursor:pointer}
+.fixed .f .ico{width:28px;height:28px}
+.fixed .f b{color:var(--text);font:600 14px var(--cond);letter-spacing:.02em}
+/* tier board */
+.board{border:1px solid var(--line);background:var(--panel)}
+.brow{display:grid;grid-template-columns:128px repeat(5,1fr);border-top:1px solid var(--line)}
+.brow:first-child{border-top:none}
+.brow>.cell{padding:var(--s2);border-left:1px solid var(--line);min-height:68px;display:flex;flex-direction:column;gap:6px}
+.brow>.lab{padding:var(--s3);display:flex;flex-direction:column;justify-content:center;gap:4px;font:600 12px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brow>.lab small{font:12px/1.35 var(--body);letter-spacing:0;text-transform:none;color:var(--faint)}
+.brow.hdr>.cell{min-height:0;flex-direction:row;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);font:600 12px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.brow.hdr .chip{width:26px;height:26px;font-size:15px}
+.cell.S{background:rgba(232,193,90,.045)} .cell.D{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(217,97,90,.035) 10px 20px)}
+.card{display:flex;align-items:center;gap:var(--s2);background:var(--panel-2);border:1px solid var(--line);padding:6px;cursor:pointer;text-align:left;width:100%}
+.card:hover,.card.open{border-color:var(--muted);background:var(--panel-3)}
+.card.open{border-color:var(--gold)}
+.card .ico{width:40px;height:40px}
+.card b{display:block;font:600 15px/1.15 var(--cond);letter-spacing:.02em}
+.card .fls{display:flex;gap:4px;margin-top:3px}
+.cell.D .card{opacity:.6} .cell.D .card:hover,.cell.D .card.open{opacity:1}
+.detail{grid-column:1 / -1;display:none;border-top:1px dashed var(--line-2);background:var(--panel-2);padding:var(--s4) var(--s5) var(--s5) 140px}
+.detail.show{display:grid;grid-template-columns:72px 1fr;gap:var(--s4)}
+.detail .ico{width:72px;height:72px}
+.detail h4{margin:0;display:flex;align-items:center;gap:var(--s2);font:600 22px var(--cond);letter-spacing:.02em}
+.detail .meta{font:12.5px var(--mono);color:var(--muted);margin:var(--s1) 0 var(--s3)}
+.detail .lbl{font:600 10px var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin:var(--s3) 0 2px}
+.detail .ingame{color:#c3cdd8;border-left:2px solid var(--line-2);padding-left:var(--s3);max-width:80ch}
+.detail .take{margin:0;max-width:80ch}
+/* items */
+.iboard{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.icol{background:var(--panel);border:1px solid var(--line);padding:var(--s3)}
+.icol h3{margin:0 0 var(--s3);display:flex;align-items:center;gap:var(--s2);font:700 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.icol .empty{color:var(--faint);font-size:13px}
+.it{display:grid;grid-template-columns:44px 1fr;gap:var(--s3);margin-bottom:var(--s3);align-items:start}
+.it .ico{width:44px;height:44px;background:#0d141e;border-width:2px}
+.it b{font:600 15px var(--cond);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.it span.w{display:block;font-size:12.5px;color:#aab6c4;line-height:1.4}
+.r0 .ico{border-color:var(--r0)} .r1 .ico{border-color:var(--r1)} .r2 .ico{border-color:var(--r2)} .r3 .ico{border-color:var(--r3)} .r4 .ico{border-color:var(--r4)} .rv .ico{border-color:var(--rv)} .re .ico{border-color:var(--re)}
+.equip{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s3);align-items:flex-start}
+.equip>.kicker{width:100%}
+.equip .it{background:var(--panel);border:1px solid var(--line);padding:var(--s2) var(--s3);margin:0;max-width:440px;grid-template-columns:44px 1fr}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s3)}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:var(--s4)}
+.pcard h4{margin:0 0 var(--s2);font:600 12px var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.pcard p{margin:0;color:#c3cdd8;font-size:13.5px}
+.foot{margin-top:var(--s6);color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s3)}
+@media (max-width:1000px){ .intro{grid-template-columns:1fr} .surv{padding:var(--s5)} .brow{grid-template-columns:96px repeat(5,1fr)} .detail{padding-left:var(--s4)} .iboard{grid-template-columns:1fr} .head{grid-template-columns:96px 1fr} .head .port{width:96px;height:96px} .head .conf{grid-column:1 / -1;justify-self:start} }
+</style>
+</head>
+<body>
+<header class="bar"><div class="in" id="bar"></div></header>
+<div id="view"></div>
+
+<template id="sources-general"><!--__SOURCES_GENERAL__--></template>
+<template id="sources-reddit"><!--__SOURCES_REDDIT__--></template>
+<script>
+/*__DATA__*/
+/*__CONTENT__*/
+/*__GAME__*/
+
+/* ---------- lookups ---------- */
+const G = { best:"S", good:"A", sit:"B", weak:"C", avoid:"D", only:"O" };
+const GLABEL = { S:"Take this", A:"Strong", B:"Situational", C:"Weak", D:"Skip", O:"Only option" };
+const ORDER = { S:0, A:1, B:2, C:3, D:4, O:5 };
+const CONF = { established:"Established consensus", moderate:"Moderate consensus", early:"Early consensus" };
+const KEY = { "Commando":"commando","Huntress":"huntress","Bandit":"bandit2","MUL-T":"toolbot","Engineer":"engi","Artificer":"mage","Mercenary":"merc","REX":"treebot","Loader":"loader","Acrid":"croco","Captain":"captain","Railgunner":"railgunner","Void Fiend":"voidsurvivor","Seeker":"seeker","False Son":"falseson","CHEF":"chef","Operator":"dronetech","Drifter":"drifter","Enforcer":"enforcer","Acolyte":"acolyte" };
+const BODY = { commando:"COMMANDO",huntress:"HUNTRESS",bandit2:"BANDIT2",toolbot:"TOOLBOT",engi:"ENGI",mage:"MAGE",merc:"MERC",treebot:"TREEBOT",loader:"LOADER",croco:"CROCO",captain:"CAPTAIN",railgunner:"RAILGUNNER",voidsurvivor:"VOIDSURVIVOR",seeker:"SEEKER",falseson:"FALSESON",chef:"CHEF",dronetech:"DRONETECH",drifter:"DRIFTER",enforcer:"ENFORCER2",acolyte:"ACOLYTE" };
+const ASSET = { "Drown / Corrupted Drown":"FireHandBeam","Flood / Corrupted Flood":"ChargeMegaBlaster","Trespass / Corrupted Trespass":"VoidBlinkUp","Suppress / Corrupted Suppress":"CrushCorruption","Void Corruption":"VoidSurvivorPassive" };
+const GROUPS = [["Base game",d=>d.dlc==="Base game"],["Survivors of the Void",d=>d.dlc==="Survivors of the Void"],["Seekers of the Storm",d=>d.dlc==="Seekers of the Storm"],["Alloyed Collective",d=>d.dlc==="Alloyed Collective"],["Hallowed Concepts",d=>d.dlc.startsWith("Hallowed")]];
+const COLS = ["Passive","Primary","Secondary","Utility","Special","Other"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const norm = s => String(s ?? "").replace(/\s*\(.*?\)\s*/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const ab = s => String(s ?? "").replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const colOf = s => COLS.slice(0,5).find(c=>s.startsWith(c)) || "Other";
+const cleanGlitch = s => String(s||"").replace(/[【】「」『』]/g,"").replace(/\?/g,"");
+
+// attach game data to each option once
+for (const c of DATA) {
+  c.key = KEY[c.name]; c.slug = slug(c.name);
+  c.x = CONTENT[c.name] || {};
+  c.body = GAME.bodies[BODY[c.key]] || null;
+  const pool = GAME.skills[c.key] || [];
+  for (const s of c.slots) for (const o of s.opts) {
+    o.g = G[o.v];
+    let m = null;
+    if (ASSET[o.n]) m = pool.find(k => k.a === ASSET[o.n]);
+    if (!m) { const cands = pool.filter(k => norm(k.n) === norm(o.n)); m = cands.find(k => k.i && k.d) || cands.find(k => k.i) || cands[0] || null; }
+    o.game = m;
+  }
+}
+const SURV = DATA;
+function icon(o, size){ const src = o.game && o.game.i; return `<span class="ico" style="width:${size}px;height:${size}px">${src ? `<img src="${src}" alt="">` : ab(o.n)}</span>`; }
+function portrait(c, size){ const src = c.body && c.body.img; return `<span class="ico" style="width:${size}px;height:${size}px">${src ? `<img src="${src}" alt="">` : ab(c.name)}</span>`; }
+function flags(o){ const f = o.f || []; return (f.includes("contested")?'<span class="flag split">Split</span>':"") + (f.includes("new")?'<span class="flag new">New</span>':""); }
+const chip = g => `<span class="chip ${g}">${g==="O"?"–":g}</span>`;
+const legendHtml = () => ["S","A","B","C","D"].map(g=>`<span>${chip(g)}${GLABEL[g]}</span>`).join("");
+
+/* ---------- home: matrix ---------- */
+function Home(){
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>
+    <input type="search" id="q" placeholder="Filter survivors or skills" aria-label="Filter">
+    <div class="legend">${legendHtml()}</div>`;
+  const rows = GROUPS.map(([g,test]) => {
+    const list = SURV.filter(test); if (!list.length) return "";
+    return `<tr class="grp" data-g><td colspan="7">${g}</td></tr>` + list.map(Row).join("");
+  }).join("");
+  document.getElementById("view").innerHTML = `<div class="home">
+    <section class="intro">
+      <div><div class="kicker">Risk of Rain 2 · ${SURV.length} survivors</div><h1>Loadout Logbook</h1>
+        <p>Every survivor's loadout options, graded from <b>S</b> (take this) to <b>D</b> (skip), plus item picks and a game plan. Click a survivor to open their page.</p>
+        <p>Consensus top three: <b>Seeker, False Son and Loader</b>, with Railgunner close behind on Eclipse 8. REX and Commando are the most-cited strugglers on Eclipse 8.</p></div>
+      <div class="keybox">
+        ${["S","A","B","C","D"].map(g=>`${chip(g)}<span><b>${GLABEL[g]}</b> · ${({S:"clear consensus pick",A:"solid, roughly even with alternatives",B:"depends on build or difficulty",C:"usually outclassed",D:"broadly considered not worth it"})[g]}</span>`).join("")}
+        <span class="flag split" style="justify-self:start">Split</span><span>Players and guides actively disagree</span>
+        <span class="flag new" style="justify-self:start">New</span><span>Added in the Oct 2026 update; opinion still settling</span>
+      </div>
+    </section>
+    <table class="matrix"><thead><tr><th>Survivor</th>${COLS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody id="tb">${rows}</tbody></table>
+    <div class="sources"><h3>Sources</h3>${document.getElementById("sources-general").innerHTML}
+      <details><summary>r/riskofrain threads used (33)</summary>${document.getElementById("sources-reddit").innerHTML}</details>
+      <p>Heretic isn't listed because she can't be picked from the character menu.</p></div>
+  </div>`;
+  const tb = document.getElementById("tb");
+  tb.addEventListener("click", e => { const r = e.target.closest("tr.row"); if (r) location.hash = "#/" + r.dataset.s; });
+  ["q"].forEach(id => document.getElementById(id).addEventListener("input", Filter));
+  window.scrollTo(0, 0);
+}
+function Row(c){
+  const by = {}; COLS.forEach(k => by[k] = []);
+  c.slots.forEach(s => by[colOf(s.slot)].push(s));
+  const cell = k => by[k].map(s => (k==="Other"?`<div class="slotlab">${esc(s.slot)}</div>`:"") +
+    [...s.opts].sort((a,b)=>ORDER[a.g]-ORDER[b.g]).map(o => `<div class="mo ${o.g}">${icon(o,22)}${chip(o.g)}<span class="nm">${esc(o.n)}</span>${flags(o)}</div>`).join("")).join("");
+  return `<tr class="row" data-s="${c.slug}"><td><div class="who">${portrait(c,44)}<div><b>${esc(c.name)}</b><small>${esc(c.dlc.replace(/\s*\(.*\)/,""))}</small></div></div></td>${COLS.map(k=>`<td>${cell(k)}</td>`).join("")}</tr>`;
+}
+function Filter(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  document.querySelectorAll("#tb tr.row").forEach(r => {
+    const c = SURV.find(x => x.slug === r.dataset.s), opts = c.slots.flatMap(s => s.opts);
+    const ok = (!q || c.name.toLowerCase().includes(q) || opts.some(o => o.n.toLowerCase().includes(q)));
+    r.classList.toggle("hidden", !ok);
+  });
+  document.querySelectorAll("#tb tr.grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && !n.classList.contains("grp")) { if (!n.classList.contains("hidden")) any = true; n = n.nextElementSibling; } g.classList.toggle("hidden", !any); });
+}
+
+/* ---------- survivor page ---------- */
+function Survivor(c){
+  const i = SURV.indexOf(c), prev = SURV[(i - 1 + SURV.length) % SURV.length], next = SURV[(i + 1) % SURV.length];
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>
+    <div class="crumbs"><a href="#/">All survivors</a><span>/</span><span style="color:var(--text)">${esc(c.name)}</span></div>
+    <div class="legend">${legendHtml()}<a class="navbtn" href="#/${prev.slug}" title="Previous (←)">← ${esc(prev.name)}</a><a class="navbtn" href="#/${next.slug}" title="Next (→)">${esc(next.name)} →</a></div>`;
+  const b = c.body, x = c.x;
+  const choice = c.slots.filter(s => s.opts.length > 1), fixed = c.slots.filter(s => s.opts.length === 1);
+  const stats = b ? `<div class="stats">
+      <div><span>Health</span><b>${b.hp}<small>+${b.lh}/lvl</small></b></div>
+      <div><span>Regen</span><b>${b.rg}<small>/s</small></b></div>
+      <div><span>Damage</span><b>${b.dmg}</b></div>
+      <div><span>Armor</span><b>${b.ar}</b></div>
+      <div><span>Speed</span><b>${b.sp}<small>m/s</small></b></div></div>` : "";
+  let rid = 0;
+  const board = choice.map(s => {
+    const r = rid++;
+    const cells = ["S","A","B","C","D"].map(g => `<div class="cell ${g}">${s.opts.map((o,oi) => o.g === g ? Card(o, `${r}-${oi}`) : "").join("")}</div>`).join("");
+    const det = s.opts.map((o,oi) => Detail(o, `${r}-${oi}`)).join("");
+    return `<div class="brow"><div class="lab">${esc(s.slot)}${s.note ? `<small>${esc(s.note)}</small>` : ""}</div>${cells}${det}</div>`;
+  }).join("");
+  const fixedHtml = fixed.length && choice.length ?`<div class="fixed"><span class="slotlab" style="align-self:center;margin:0;color:var(--faint)">Fixed slots</span>${fixed.map(s => { const o = s.opts[0]; return `<span class="f" data-fx="${esc(o.n)}" title="${esc(o.game && o.game.d || o.s)}">${icon(o,28)}<span><span class="slotlab" style="display:block;margin:0">${esc(s.slot)}</span><b>${esc(o.n)}</b></span></span>`; }).join("")}</div>` : "";
+  document.getElementById("view").innerHTML = `<div class="page">
+    <nav class="rail">${SURV.map(s => `<a href="#/${s.slug}" class="${s===c?"on":""}" title="${esc(s.name)}">${portrait(s,46)}</a>`).join("")}</nav>
+    <main class="surv">
+      <div class="head"><span class="port ticks">${portrait(c,132)}</span>
+        <div><div class="kicker">Survivor ${String(i+1).padStart(2,"0")} · ${esc(c.dlc)}</div><h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
+          ${x.tags ? `<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>` : ""}</div></div>
+      ${stats}
+      ${choice.length ? `<h2 class="sec">Skills <small>Click a skill for the in-game text and community take</small></h2>
+      <div class="board"><div class="brow hdr"><div class="lab"></div>${["S","A","B","C","D"].map(g=>`<div class="cell">${chip(g)}${GLABEL[g]}</div>`).join("")}</div>${board}</div>${fixedHtml}` : SkillList(fixed)}
+      ${Items(x)}
+      ${x.plan ? `<h2 class="sec">Game plan</h2><div class="plan">${x.plan.map(([h,p]) => `<div class="pcard ticks"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>` : ""}
+      <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item picks combine Fextralife build pages, those threads and how the kit works. Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>
+    </main></div>`;
+  const v = document.getElementById("view");
+  v.querySelector(".board")?.addEventListener("click", e => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const row = card.closest(".brow"), d = document.getElementById("d" + card.dataset.d), was = d.classList.contains("show");
+    row.querySelectorAll(".detail").forEach(x => x.classList.remove("show")); row.querySelectorAll(".card").forEach(x => x.classList.remove("open"));
+    if (!was) { d.classList.add("show"); card.classList.add("open"); }
+  });
+  window.scrollTo(0, 0);
+  const rail = v.querySelector(".rail"), on = rail.querySelector("a.on"); rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24;
+}
+function Card(o, id){ return `<button class="card" data-d="${id}">${icon(o,40)}<span><b>${esc(o.n)}</b>${(o.f||[]).length ? `<span class="fls">${flags(o)}</span>` : ""}</span></button>`; }
+function Meta(o){ const k = o.game; if (!k) return ""; const p = []; if (k.cd && +k.cd > 0 && !(+k.cd <= 1 && /drone/i.test(o.n))) p.push(`Cooldown ${+k.cd}s`); if (k.st && +k.st > 1) p.push(`${k.st} charges`); return p.join(" · "); }
+function Detail(o, id){
+  const k = o.game, desc = k && k.d ? (o.n.includes("Corrupted") ? cleanGlitch(k.d) : k.d) : "";
+  return `<div class="detail" id="d${id}">${icon(o,72)}<div>
+    <h4>${chip(o.g)}${esc(o.n)}${flags(o)}</h4>
+    <div class="meta">${esc([Meta(o), o.s].filter(Boolean).join("  ·  "))}</div>
+    ${desc ? `<div class="lbl">In-game</div><div class="ingame">${esc(desc)}</div>` : ""}
+    ${o.t ? `<div class="lbl">Community take</div><p class="take">${esc(o.t)}</p>` : ""}</div></div>`;
+}
+function SkillList(fixed){
+  return `<h2 class="sec">Skills <small>Void Fiend has no alternates: each skill flips to a corrupted version at full Corruption</small></h2>
+    <div class="board">${fixed.map((s,r) => `<div class="brow" style="grid-template-columns:128px 1fr"><div class="lab">${esc(s.slot)}</div><div class="cell">${Detail(s.opts[0], "f"+r).replace('class="detail"','class="detail show" style="padding-left:var(--s3);border:none;background:none"')}</div></div>`).join("")}</div>`;
+}
+function Item(it, eq){
+  const d = GAME.items[it.n] || {}, r = eq ? "re" : ({0:"r0",1:"r1",2:"r2",3:"r3",4:"r4"})[d.t] || (d.t >= 6 ? "rv" : "r0");
+  return `<div class="it ${r}"><span class="ico">${d.i ? `<img src="${d.i}" alt="">` : ab(it.n)}</span><div><b>${eq ? chip(it.g) : ""}${esc(it.n)}${it.s ? '<span class="flag split">Split</span>' : ""}</b><span class="w">${esc(it.w)}</span></div></div>`;
+}
+function Items(x){
+  if (!x.items) return "";
+  const col = (g, title) => { const l = x.items.filter(i => i.g === g); return `<div class="icol"><h3>${chip(g)}${title}</h3>${l.length ? l.map(i => Item(i)).join("") : '<div class="empty">No notable traps for this survivor.</div>'}</div>`; };
+  return `<h2 class="sec">Items <small>Frame color = in-game rarity</small></h2>
+    <div class="iboard">${col("S","Core")}${col("A","Good")}${col("D","Trap")}</div>
+    ${x.equip && x.equip.length ? `<div class="equip"><div class="kicker">Equipment</div>${x.equip.map(e => Item(e, true)).join("")}</div>` : ""}`;
+}
+
+/* ---------- router ---------- */
+function Route(){
+  const s = location.hash.replace(/^#\/?/, "");
+  const c = SURV.find(x => x.slug === s);
+  if (c) Survivor(c); else Home();
+}
+window.addEventListener("hashchange", Route);
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input")) return;
+  const s = location.hash.replace(/^#\/?/, ""), i = SURV.findIndex(x => x.slug === s);
+  if (i < 0) return;
+  if (e.key === "ArrowRight") location.hash = "#/" + SURV[(i+1) % SURV.length].slug;
+  if (e.key === "ArrowLeft") location.hash = "#/" + SURV[(i-1+SURV.length) % SURV.length].slug;
+  if (e.key === "Escape") location.hash = "#/";
+});
+Route();
+</script>
+</body>
+</html>

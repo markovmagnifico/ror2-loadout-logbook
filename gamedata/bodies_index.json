@@ -1,0 +1,290 @@
+﻿[
+    {
+        "Token":  "BANDIT2_BODY_NAME",
+        "Name":  "Bandit",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/BANDIT2.png"
+    },
+    {
+        "Token":  "CAPTAIN_BODY_NAME",
+        "Name":  "Captain",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/CAPTAIN.png"
+    },
+    {
+        "Token":  "COMMANDO_BODY_NAME",
+        "Name":  "Commando",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/COMMANDO.png"
+    },
+    {
+        "Token":  "CROCO_BODY_NAME",
+        "Name":  "Acrid",
+        "Health":  "160",
+        "LvlHealth":  "48",
+        "Regen":  "2.5",
+        "Damage":  "15",
+        "Armor":  "20",
+        "Speed":  "7",
+        "Portrait":  "portraits/CROCO.png"
+    },
+    {
+        "Token":  "ENGITURRET_BODY_NAME",
+        "Name":  "Engineer Turret",
+        "Health":  "130",
+        "LvlHealth":  "39",
+        "Regen":  "0.6",
+        "Damage":  "16",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/ENGITURRET.png"
+    },
+    {
+        "Token":  "ENGI_BODY_NAME",
+        "Name":  "Engineer",
+        "Health":  "130",
+        "LvlHealth":  "39",
+        "Regen":  "1",
+        "Damage":  "14",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/ENGI.png"
+    },
+    {
+        "Token":  "ENGITURRET_BODY_NAME",
+        "Name":  "Engineer Turret",
+        "Health":  "130",
+        "LvlHealth":  "39",
+        "Regen":  "0.6",
+        "Damage":  "16",
+        "Armor":  "0",
+        "Speed":  "0",
+        "Portrait":  "portraits/ENGITURRET.png"
+    },
+    {
+        "Token":  "HUNTRESS_BODY_NAME",
+        "Name":  "Huntress",
+        "Health":  "90",
+        "LvlHealth":  "27",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/HUNTRESS.png"
+    },
+    {
+        "Token":  "LOADER_BODY_NAME",
+        "Name":  "Loader",
+        "Health":  "160",
+        "LvlHealth":  "48",
+        "Regen":  "2.5",
+        "Damage":  "12",
+        "Armor":  "20",
+        "Speed":  "7",
+        "Portrait":  "portraits/LOADER.png"
+    },
+    {
+        "Token":  "MAGE_BODY_NAME",
+        "Name":  "Artificer",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/MAGE.png"
+    },
+    {
+        "Token":  "MERC_BODY_NAME",
+        "Name":  "Mercenary",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "20",
+        "Speed":  "7",
+        "Portrait":  "portraits/MERC.png"
+    },
+    {
+        "Token":  "TOOLBOT_BODY_NAME",
+        "Name":  "MUL-T",
+        "Health":  "200",
+        "LvlHealth":  "60",
+        "Regen":  "1",
+        "Damage":  "11",
+        "Armor":  "12",
+        "Speed":  "7",
+        "Portrait":  "portraits/TOOLBOT.png"
+    },
+    {
+        "Token":  "FLOWERTURRET_BODY_NAME",
+        "Name":  "Offshoot",
+        "Health":  "390",
+        "LvlHealth":  "117",
+        "Regen":  "0.6",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "0",
+        "Portrait":  "portraits/FLOWERTURRET.png"
+    },
+    {
+        "Token":  "TREEBOT_BODY_NAME",
+        "Name":  "REX",
+        "Health":  "130",
+        "LvlHealth":  "39",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "20",
+        "Speed":  "7",
+        "Portrait":  "portraits/TREEBOT.png"
+    },
+    {
+        "Token":  "RAILGUNNER_BODY_NAME",
+        "Name":  "Railgunner",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/RAILGUNNER.png"
+    },
+    {
+        "Token":  "VOIDSURVIVOR_BODY_NAME",
+        "Name":  "「V??oid Fiend』",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/VOIDSURVIVOR.png"
+    },
+    {
+        "Token":  "CHEF_BODY_NAME",
+        "Name":  "CHEF",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/CHEF.png"
+    },
+    {
+        "Token":  "FALSESON_BODY_NAME",
+        "Name":  "False Son",
+        "Health":  "180",
+        "LvlHealth":  "54",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/FALSESON.png"
+    },
+    {
+        "Token":  "SEEKER_BODY_NAME",
+        "Name":  "Seeker",
+        "Health":  "110",
+        "LvlHealth":  "33",
+        "Regen":  "0.75",
+        "Damage":  "11",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/SEEKER.png"
+    },
+    {
+        "Token":  "DRIFTER_BODY_NAME",
+        "Name":  "Drifter",
+        "Health":  "170",
+        "LvlHealth":  "52",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "20",
+        "Speed":  "7",
+        "Portrait":  "portraits/DRIFTER.png"
+    },
+    {
+        "Token":  "DRONETECH_BODY_NAME",
+        "Name":  "Operator",
+        "Health":  "90",
+        "LvlHealth":  "27",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/DRONETECH.png"
+    },
+    {
+        "Token":  "DRONETECHSHIELD_BODY_NAME",
+        "Name":  "Drone Firewall",
+        "Health":  "1",
+        "LvlHealth":  "0",
+        "Regen":  "0",
+        "Damage":  "0",
+        "Armor":  "0",
+        "Speed":  "0",
+        "Portrait":  "portraits/DRONETECHSHIELD.png"
+    },
+    {
+        "Token":  "EXTRACTED_SOUL_BODY_NAME",
+        "Name":  "Extracted Soul",
+        "Health":  "100",
+        "LvlHealth":  "30",
+        "Regen":  "0",
+        "Damage":  "0",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/EXTRACTED_SOUL.png"
+    },
+    {
+        "Token":  "ACOLYTE_BODY_NAME",
+        "Name":  "Acolyte",
+        "Health":  "140",
+        "LvlHealth":  "42",
+        "Regen":  "0",
+        "Damage":  "12",
+        "Armor":  "0",
+        "Speed":  "7",
+        "Portrait":  "portraits/ACOLYTE.png"
+    },
+    {
+        "Token":  "REAPER_BODY_NAME",
+        "Name":  "Anima Harvester",
+        "Health":  "400",
+        "LvlHealth":  {
+
+                      },
+        "Regen":  "0",
+        "Damage":  "12",
+        "Armor":  "100",
+        "Speed":  "12",
+        "Portrait":  "portraits/REAPER.png"
+    },
+    {
+        "Token":  "ENFORCER2_BODY_NAME",
+        "Name":  "Enforcer",
+        "Health":  "130",
+        "LvlHealth":  "39",
+        "Regen":  "1",
+        "Damage":  "12",
+        "Armor":  "30",
+        "Speed":  "7",
+        "Portrait":  "portraits/ENFORCER2.png"
+    }
+]
