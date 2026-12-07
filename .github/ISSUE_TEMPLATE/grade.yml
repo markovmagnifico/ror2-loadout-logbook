@@ -1,0 +1,27 @@
+name: Grade change
+description: Suggest a different grade for a skill or item
+title: "[Grade] "
+labels: ["grade"]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: Skill or item
+      description: Name as shown on the site, plus the survivor if it's a skill or a survivor-specific item grade.
+      placeholder: "Engineer: Laser Cutter"
+    validations:
+      required: true
+  - type: dropdown
+    id: grade
+    attributes:
+      label: What would you grade it?
+      options: ["S - Take this", "A - Strong", "B - Situational", "C - Weak", "D - Skip", "Contested / it depends"]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What it does well or badly, and in which runs (difficulty, build, solo or co-op). Links to guides, videos or patch notes help a lot.
+    validations:
+      required: true

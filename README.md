@@ -1,5 +1,7 @@
 # RoR2 Loadout Logbook
 
+**Live site: https://markovmagnifico.github.io/ror2-loadout-logbook/**
+
 A fan-made, single-page guide to every Risk of Rain 2 survivor: each loadout slot's options graded S–D from community consensus, plus item picks and a short game plan.
 
 The built page is one self-contained HTML file (all icons embedded) and works offline.
@@ -61,3 +63,9 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 | `tools/shot.ps1` | Headless Edge screenshot (`-Phone` for narrow) |
 
 Two untiered leftovers in the game files (Ominous Loan Note, Ocular Battery) are skipped by the build; the Loan Note points at the placeholder `texNullIcon`. `tools/def_icons.ps1` shows which sprite a def references when an icon goes missing.
+
+## License
+
+Code and commentary: MIT (see `LICENSE`). Risk of Rain 2 art, icons, names and in-game text belong to Hopoo Games and Gearbox Software and are not covered by the license.
+
+Spotted a wrong grade or a bug? [Open an issue](https://github.com/markovmagnifico/ror2-loadout-logbook/issues/new/choose).

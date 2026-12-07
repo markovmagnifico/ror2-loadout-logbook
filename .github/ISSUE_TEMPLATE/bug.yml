@@ -1,0 +1,24 @@
+name: Bug or wrong info
+description: Something on the site is broken, missing or factually wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page or link
+      placeholder: "https://markovmagnifico.github.io/ror2-loadout-logbook/#/engineer"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: What you expected and what you saw. For wrong numbers or text, what the game says.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: "Chrome on Android"

@@ -55,6 +55,8 @@ $t = $t.Replace("/*__ITEMS__*/", $(if (Test-Path "$src\items.js") { [IO.File]::R
 $t = $t.Replace("/*__GAME__*/", $game)
 $t = $t.Replace("<!--__SOURCES_GENERAL__-->", [IO.File]::ReadAllText("$src\sources_general.html", $utf8))
 $t = $t.Replace("<!--__SOURCES_REDDIT__-->", [IO.File]::ReadAllText("$src\sources_reddit.html", $utf8))
+$gb = if (Test-Path "$root\gamedata\game_build.txt") { ((Get-Content "$root\gamedata\game_build.txt" -Raw).Trim() -split "`t")[0] } else { "unknown" }
+$t = $t.Replace("__BUILT__", (Get-Date -Format "d MMM yyyy")).Replace("__GAMEBUILD__", $gb)
 New-Item -ItemType Directory -Force (Split-Path $Out) | Out-Null
 [IO.File]::WriteAllText($Out, $t, $utf8)
 "built $Out  (" + [math]::Round((Get-Item $Out).Length / 1MB, 2) + " MB)"

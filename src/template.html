@@ -191,6 +191,19 @@ details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:va
 .nsrc{color:var(--faint);font-size:12.5px;margin:0 0 var(--s2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ti.thin .ico{opacity:.62} .ti.thin:hover .ico{opacity:1}
 .srcnote{color:var(--faint);font-size:12px;margin-top:var(--s3)}
+.foot{border-top:1px solid var(--line);margin-top:48px;color:var(--faint);font-size:12px}
+.foot .in{max-width:1500px;margin:0 auto;padding:16px 24px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.foot .fl{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--muted)}.foot a:hover{color:var(--gold)}
+.about{max-width:880px;margin:0 auto;padding:40px 24px}
+.about h1{margin:4px 0 12px}.about p{color:var(--muted);line-height:1.6}.about .lead{color:var(--text);font-size:16px}
+.about a{color:var(--gold)}
+.agrid{display:grid;gap:0;border:1px solid var(--line);background:var(--panel)}
+.ar{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--muted)}
+.ar:first-child{border-top:none}.ar b{color:var(--text)}.ak{color:var(--text);font-weight:600}
+kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:3px;font:600 12px var(--body,inherit);color:var(--text);text-align:center}
+.notice{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line-2);border-left:3px solid var(--gold);background:var(--panel);color:var(--muted)}
+@media (max-width:600px){ .ar{grid-template-columns:1fr;gap:4px} }
 .ihits{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 var(--s4);padding:10px 12px;border:1px solid var(--line);background:var(--panel)}
 .ihits .slotlab{margin:0 6px 0 0}
 .ih{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px}
@@ -295,6 +308,11 @@ details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:va
 <body>
 <header class="bar"><div class="in" id="bar"></div></header>
 <div id="view"></div>
+<footer class="foot"><div class="in">
+  <span>Unofficial fan project. Risk of Rain 2 and its art belong to Hopoo Games and Gearbox.</span>
+  <span class="fl"><a href="#/about">About &amp; how to read this</a><a href="https://github.com/markovmagnifico/ror2-loadout-logbook/issues/new/choose" target="_blank" rel="noopener">Report an issue</a><a href="https://github.com/markovmagnifico/ror2-loadout-logbook" target="_blank" rel="noopener">GitHub</a></span>
+  <span class="fd">Updated __BUILT__ · game build __GAMEBUILD__</span>
+</div></footer>
 
 <template id="sources-general"><!--__SOURCES_GENERAL__--></template>
 <template id="sources-reddit"><!--__SOURCES_REDDIT__--></template>
@@ -494,7 +512,35 @@ for (const [s, rows] of Object.entries(ITEMDATA.surv)) { ADJ[s] = {}; for (const
 const gradeFor = (it, s) => (s && ADJ[s] && ADJ[s][it.n] ? ADJ[s][it.n].g : it.base);
 const arrow = (it, s) => { const a = s && ADJ[s] && ADJ[s][it.n]; if (!a || !it.base || a.g === it.base) return ""; return ORDER[a.g] < ORDER[it.base] ? "up" : "down"; };
 function itemIcon(it, size){ return `<span class="ico" style="width:${size}px;height:${size}px">${it.i ? `<img src="${it.i}" alt="" loading="lazy">` : ab(it.n)}</span>`; }
-function navTabs(on){ return `<nav class="tabs"><a href="#/" class="${on==="s"?"on":""}">Survivors</a><a href="#/items" class="${on==="i"?"on":""}">Items</a></nav>`; }
+function navTabs(on){ return `<nav class="tabs"><a href="#/" class="${on==="s"?"on":""}">Survivors</a><a href="#/items" class="${on==="i"?"on":""}">Items</a><a href="#/about" class="${on==="a"?"on":""}">About</a></nav>`; }
+const REPO = "https://github.com/markovmagnifico/ror2-loadout-logbook";
+function About(){
+  document.title = "About · Loadout Logbook";
+  document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("a")}`;
+  const row = (k, v) => `<div class="ar"><div class="ak">${k}</div><div>${v}</div></div>`;
+  document.getElementById("view").innerHTML = `<div class="about">
+    <div class="kicker">Risk of Rain 2</div><h1>About</h1>
+    <p class="lead">A fan-made guide to what to run on every survivor: each loadout slot graded, an item tier list for each kit, and a short game plan. Grades are community consensus as of ${esc(SKILLS_REVIEWED)}, not developer data, and every run is different. Use them as a starting point.</p>
+    <h2 class="sec">How to read it</h2>
+    <div class="agrid">
+      ${["S","A","B","C","D"].map(g => row(chip(g), `<b>${GLABEL[g]}</b> · ${({S:"clear consensus pick",A:"solid, roughly even with alternatives",B:"depends on build or difficulty",C:"usually outclassed",D:"broadly considered not worth it"})[g]}`)).join("")}
+      ${row(`<span class="flag new">New</span>`, "Added in the October 2026 update; opinion is still settling.")}
+      ${row(`<span class="ctd">Contested</span>`, "Players or rankers disagree by two or more tiers. Read the note before trusting the grade.")}
+      ${row("Skill grades", "Compare the options <b>within one slot</b>: an S skill is the pick for that slot, not necessarily stronger than an S skill on another survivor.")}
+      ${row("Faded item icons", "The item&rsquo;s general grade rests on a single ranking (or none), so treat it as one opinion. Item pages say how many rankings back each grade.")}
+      ${row("▲ ▼ on items", "When a survivor is picked on the Items page, arrows mark items that are better or worse than usual for that kit.")}
+    </div>
+    <h2 class="sec">Where the grades come from</h2>
+    <p>Survivor guides and loadout videos, item tier-list videos (2022–2026), the Risk of Rain 2 wiki and r/riskofrain threads. General item grades are the median of independent rankings. Some survivor item picks are inferred from the kit (proc coefficients, mechanics) and are labelled as such. Every source is listed at the bottom of the <a href="#/">home page</a>.</p>
+    <h2 class="sec">Disagree with a grade? Found a bug?</h2>
+    <p>Open an issue on GitHub: <a href="${REPO}/issues/new?template=grade.yml" target="_blank" rel="noopener">suggest a grade change</a> or <a href="${REPO}/issues/new?template=bug.yml" target="_blank" rel="noopener">report a bug</a>. A short reason, or a link to a guide or patch note, helps most.</p>
+    <h2 class="sec">Keyboard</h2>
+    <div class="agrid">${row("<kbd>/</kbd>", "Search")}${row("<kbd>←</kbd> <kbd>→</kbd>", "Previous / next survivor")}${row("<kbd>Esc</kbd>", "Clear search, or back to the home page")}</div>
+    <h2 class="sec">Credits</h2>
+    <p>Risk of Rain 2, its art, icons and in-game text belong to Hopoo Games and Gearbox Software; this is an unofficial fan project. Thanks to the guide makers and tier-list creators listed in the sources. Code and commentary are MIT licensed: <a href="${REPO}" target="_blank" rel="noopener">source on GitHub</a>.</p>
+  </div>`;
+  window.scrollTo(0, 0);
+}
 
 /* ---------- items page ---------- */
 const IST = { who: "", q: "", cats: new Set(CAT_ON) };
@@ -574,12 +620,14 @@ function Route(){
   const s = location.hash.replace(/^#\/?/, "");
   const c = SURV.find(x => x.slug === s);
   const im = s.startsWith("item/") && ITEMS.find(x => x.slug === s.slice(5));
-  onHome = !c && !im && s !== "items";
-  if (c) Survivor(c); else if (s === "items") ItemsPage(); else if (im) ItemPage(im); else Home();
+  onHome = !c && !im && s !== "items" && s !== "about";
+  if (c) Survivor(c); else if (s === "items") ItemsPage(); else if (s === "about") About(); else if (im) ItemPage(im); else { Home(); if (s) { const n = document.createElement("div"); n.className = "notice"; n.innerHTML = "That link doesn&rsquo;t match a page here (it may have been renamed), so you&rsquo;re on the home page."; document.querySelector(".home").prepend(n); } }
 }
 window.addEventListener("hashchange", Route);
 document.addEventListener("keydown", e => {
-  if (e.target.matches("input")) return;
+  if (e.key === "Escape" && e.target.matches("input[type=search]") && e.target.value) { e.target.value = ""; e.target.dispatchEvent(new Event("input")); return; }
+  if (e.target.matches("input, select, textarea")) return;
+  if (e.key === "/") { const q = document.querySelector("#q, #iq"); if (q) { e.preventDefault(); q.focus(); q.select(); } else { location.hash = "#/"; setTimeout(() => { const h = document.getElementById("q"); if (h) h.focus(); }, 0); e.preventDefault(); } return; }
   const s = location.hash.replace(/^#\/?/, ""), i = SURV.findIndex(x => x.slug === s);
   if (i < 0) return;
   if (e.key === "ArrowRight") location.hash = "#/" + SURV[(i+1) % SURV.length].slug;
