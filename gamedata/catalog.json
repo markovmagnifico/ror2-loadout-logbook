@@ -2795,7 +2795,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-lightningstrikeonhit_static_assets_all_f1b186ca9f309494410aef366b8c1e40.bundle",
-        "Prefix":  "ror2-base-lightningstrikeonhit"
+        "Prefix":  "ror2-base-lightningstrikeonhit",
+        "File":  "items/item_lightningstrikeonhit.png"
     },
     {
         "Kind":  "item",
@@ -2919,7 +2920,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
-        "Prefix":  "ror2-base-lunarskillreplacements"
+        "Prefix":  "ror2-base-lunarskillreplacements",
+        "File":  "items/item_lunarsecondaryreplacement.png"
     },
     {
         "Kind":  "item",
@@ -2949,7 +2951,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
-        "Prefix":  "ror2-base-lunarskillreplacements"
+        "Prefix":  "ror2-base-lunarskillreplacements",
+        "File":  "items/item_lunarspecialreplacement.png"
     },
     {
         "Kind":  "item",
@@ -2979,7 +2982,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
-        "Prefix":  "ror2-base-lunarskillreplacements"
+        "Prefix":  "ror2-base-lunarskillreplacements",
+        "File":  "items/item_lunarutilityreplacement.png"
     },
     {
         "Kind":  "item",
@@ -3009,7 +3013,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-lunarskillreplacements_static_assets_all_800840ad1fe7e0ad2a9ec323beb6f29f.bundle",
-        "Prefix":  "ror2-base-lunarskillreplacements"
+        "Prefix":  "ror2-base-lunarskillreplacements",
+        "File":  "items/item_lunarprimaryreplacement.png"
     },
     {
         "Kind":  "item",
@@ -3756,7 +3761,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-base-roboballbuddy_static_assets_all_cdc087bfae443d0aa9e63d95fd2b31ee.bundle",
-        "Prefix":  "ror2-base-roboballbuddy"
+        "Prefix":  "ror2-base-roboballbuddy",
+        "File":  "items/item_roboballbuddy.png"
     },
     {
         "Kind":  "equipment",
@@ -5025,7 +5031,8 @@
         "ColorIndex":  "5",
         "Tags":  "",
         "Bundle":  "ror2-dlc1-bosshunter_static_assets_all_ae6cfc2309a507c23072c5f21a5f113a.bundle",
-        "Prefix":  "ror2-dlc1-bosshunter"
+        "Prefix":  "ror2-dlc1-bosshunter",
+        "File":  "items/equipment_bosshunter.png"
     },
     {
         "Kind":  "equipment",
@@ -5627,7 +5634,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-dlc1-fragiledamagebonus_static_assets_all_f4d14137e79c390a6ba3c5f1c427d274.bundle",
-        "Prefix":  "ror2-dlc1-fragiledamagebonus"
+        "Prefix":  "ror2-dlc1-fragiledamagebonus",
+        "File":  "items/item_fragiledamagebonus.png"
     },
     {
         "Kind":  "item",
@@ -5875,7 +5883,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-dlc1-healingpotion_static_assets_all_0c23e44bdb68db6b5f8ebf980d1887a9.bundle",
-        "Prefix":  "ror2-dlc1-healingpotion"
+        "Prefix":  "ror2-dlc1-healingpotion",
+        "File":  "items/item_healingpotion.png"
     },
     {
         "Kind":  "item",
@@ -6745,7 +6754,8 @@
         "ColorIndex":  "5",
         "Tags":  "",
         "Bundle":  "ror2-dlc2-healandrevive_static_assets_all_18e3f2a213abad825de0bb4faa67f70c.bundle",
-        "Prefix":  "ror2-dlc2-healandrevive"
+        "Prefix":  "ror2-dlc2-healandrevive",
+        "File":  "items/equipment_healandrevive.png"
     },
     {
         "Kind":  "equipment",
@@ -8793,7 +8803,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_summonferaltoddlers.png"
     },
     {
         "Kind":  "item",
@@ -8885,7 +8896,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_warpgate.png"
     },
     {
         "Kind":  "item",
@@ -8917,7 +8929,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_upgradeitem.png"
     },
     {
         "Kind":  "item",
@@ -8949,7 +8962,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_teaminvisibility.png"
     },
     {
         "Kind":  "item",
@@ -8981,7 +8995,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_die.png"
     },
     {
         "Kind":  "item",
@@ -9013,7 +9028,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_purify.png"
     },
     {
         "Kind":  "item",
@@ -9075,7 +9091,8 @@
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
         "Prefix":  "ror2-dlc4-cursedbook",
         "TierName":  "PageTierDef",
-        "TierFromDef":  12
+        "TierFromDef":  12,
+        "File":  "items/cursedbook_spell_clarity.png"
     },
     {
         "Kind":  "item",
@@ -9109,7 +9126,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-dlc4-cursedbook_static_assets_all_a8376275c8ca0b51460a1d19b25f8eeb.bundle",
-        "Prefix":  "ror2-dlc4-cursedbook"
+        "Prefix":  "ror2-dlc4-cursedbook",
+        "File":  "items/keyitem_cursedbook.png"
     },
     {
         "Kind":  "item",
@@ -9499,7 +9517,8 @@
         "Bundle":  "ror2-dlc4-hexmountain_static_assets_all_459165b634eaa6963b7c6183e0999d9a.bundle",
         "Prefix":  "ror2-dlc4-hexmountain",
         "TierName":  "HexDef",
-        "TierFromDef":  13
+        "TierFromDef":  13,
+        "File":  "items/item_hexmountain.png"
     },
     {
         "Kind":  "item",

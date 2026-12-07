@@ -40,6 +40,7 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 - General grades are the median of independent rankings: `research/synth/rankings_extra.tsv` holds hand-read placements from tier-list videos (add a line per item when you watch a new one; `tools/tier_by_chapter.ps1` and `tools/tier_calls.ps1` help read them off transcripts). Then run `tools/rank_matrix.ps1` (writes `research/synth/rankings.tsv`), `tools/apply_medians.ps1` (sets grades, ranking counts and contested flags in `src/items.js`) and `tools/reconcile_survivors.ps1` (keeps survivor adjustments consistent).
 - `tools/synth_parse.ps1` + `tools/synth_to_items.ps1` generated `src/items.js` from the first research pass; re-running them overwrites hand edits.
 - Refresh the full item catalogue after a patch: `tools/catalog_run.ps1` (slow, ~10 min), then `build.ps1`.
+- Icons whose sprite has an unusual name (Heresy items, pages, etc.) are mapped by hand in `tools/named_icons.ps1`; add a line there and run it.
 - Add an item that has no icon yet: add its bundle id to `tools/item_bundles.txt` and run `update-from-game.ps1`.
 
 `update-from-game.ps1` needs a local install of the game and [AssetRipper](https://github.com/AssetRipper/AssetRipper) (paths are parameters). It only reads the game files.
