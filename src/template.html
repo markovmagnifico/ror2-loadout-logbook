@@ -268,7 +268,7 @@ for (const c of DATA) {
 const SURV = DATA;
 function icon(o, size){ const src = o.game && o.game.i; return `<span class="ico" style="width:${size}px;height:${size}px">${src ? `<img src="${src}" alt="">` : ab(o.n)}</span>`; }
 function portrait(c, size){ const src = c.body && c.body.img; return `<span class="ico" style="width:${size}px;height:${size}px">${src ? `<img src="${src}" alt="">` : ab(c.name)}</span>`; }
-function flags(o){ const f = o.f || []; return (f.includes("contested")?'<span class="flag split">Split</span>':"") + (f.includes("new")?'<span class="flag new">New</span>':""); }
+function flags(o){ const f = o.f || []; return f.includes("new")?'<span class="flag new">New</span>':""; }
 const chip = g => `<span class="chip ${g}">${g==="O"?"–":g}</span>`;
 const legendHtml = () => ["S","A","B","C","D"].map(g=>`<span>${chip(g)}${GLABEL[g]}</span>`).join("");
 
@@ -283,12 +283,11 @@ function Home(){
   }).join("");
   document.getElementById("view").innerHTML = `<div class="home">
     <section class="intro">
-      <div><div class="kicker">Risk of Rain 2 · ${SURV.length} survivors</div><h1>Loadout Logbook</h1>
+      <div><div class="kicker">Risk of Rain 2</div><h1>Loadout Logbook</h1>
         <p>Every survivor's loadout options, graded from <b>S</b> (take this) to <b>D</b> (skip), plus item picks and a game plan. Click a survivor to open their page.</p>
         <p>Consensus top three: <b>Seeker, False Son and Loader</b>, with Railgunner close behind on Eclipse 8. REX and Commando are the most-cited strugglers on Eclipse 8.</p></div>
       <div class="keybox">
         ${["S","A","B","C","D"].map(g=>`${chip(g)}<span><b>${GLABEL[g]}</b> · ${({S:"clear consensus pick",A:"solid, roughly even with alternatives",B:"depends on build or difficulty",C:"usually outclassed",D:"broadly considered not worth it"})[g]}</span>`).join("")}
-        <span class="flag split" style="justify-self:start">Split</span><span>Players and guides actively disagree</span>
         <span class="flag new" style="justify-self:start">New</span><span>Added in the Oct 2026 update; opinion still settling</span>
       </div>
     </section>
@@ -364,7 +363,7 @@ function Survivor(c){
   window.scrollTo(0, 0);
   const rail = v.querySelector(".rail"), on = rail.querySelector("a.on"); rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24; rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + 20;
 }
-function Card(o, id){ return `<button class="card" data-d="${id}">${icon(o,40)}<span><b>${esc(o.n)}</b>${(o.f||[]).length ? `<span class="fls">${flags(o)}</span>` : ""}</span></button>`; }
+function Card(o, id){ return `<button class="card" data-d="${id}">${icon(o,40)}<span><b>${esc(o.n)}</b>${flags(o) ? `<span class="fls">${flags(o)}</span>` : ""}</span></button>`; }
 function Meta(o){ const k = o.game; if (!k) return ""; const p = []; if (k.cd && +k.cd > 0 && !(+k.cd <= 1 && /drone/i.test(o.n))) p.push(`Cooldown ${+k.cd}s`); if (k.st && +k.st > 1) p.push(`${k.st} charges`); return p.join(" · "); }
 function Detail(o, id){
   const k = o.game, desc = k && k.d ? (o.n.includes("Corrupted") ? cleanGlitch(k.d) : k.d) : "";
@@ -380,7 +379,7 @@ function SkillList(fixed){
 }
 function Item(it, eq){
   const d = GAME.items[it.n] || {}, r = eq ? "re" : ({0:"r0",1:"r1",2:"r2",3:"r3",4:"r4"})[d.t] || (d.t >= 6 ? "rv" : "r0");
-  return `<div class="it ${r}"><span class="ico">${d.i ? `<img src="${d.i}" alt="">` : ab(it.n)}</span><div><b>${eq ? chip(it.g) : ""}${esc(it.n)}${it.s ? '<span class="flag split">Split</span>' : ""}</b><span class="w">${esc(it.w)}</span></div></div>`;
+  return `<div class="it ${r}"><span class="ico">${d.i ? `<img src="${d.i}" alt="">` : ab(it.n)}</span><div><b>${eq ? chip(it.g) : ""}${esc(it.n)}</b><span class="w">${esc(it.w)}</span></div></div>`;
 }
 function Items(x){
   if (!x.items) return "";
