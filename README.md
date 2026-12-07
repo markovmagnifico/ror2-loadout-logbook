@@ -60,6 +60,7 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 | `tools/extract_threads.ps1` | Text out of saved Reddit pages |
 | `tools/synth_parse.ps1`, `synth_to_items.ps1` | One-off generator for the first `items.js` (overwrites hand edits) |
 | `tools/rank_matrix.ps1`, `apply_medians.ps1`, `reconcile_survivors.ps1` | Ranking pipeline for item grades |
+| `tools/make_preview.ps1` + `preview.html` | Renders `assets/preview.png`, the link-preview image (deploy publishes it) |
 | `tools/shot.ps1` | Headless Edge screenshot (`-Phone` for narrow) |
 
 Two untiered leftovers in the game files (Ominous Loan Note, Ocular Battery) are skipped by the build; the Loan Note points at the placeholder `texNullIcon`. `tools/def_icons.ps1` shows which sprite a def references when an icon goes missing.

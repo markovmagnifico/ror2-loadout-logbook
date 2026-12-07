@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>preview</title>
+<!-- Source for assets/preview.png (the link-preview image). Render with tools/make_preview.ps1. -->
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:radial-gradient(900px 500px at 85% 20%,#16233a 0%,#0a0e14 60%);font-family:Bahnschrift,"Segoe UI",sans-serif;color:#dfe6ee;padding:104px 70px;box-sizing:border-box}
+.k{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:30px;color:#8c9bad}
+h1{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:96px;line-height:1;margin:10px 0 64px}
+h1 span{color:#e8c15a}
+.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;background:#16202e;border:2px solid #2a3a52;display:block}
+</style></head><body>
+<div class="k">Risk of Rain 2</div>
+<h1>Loadout <span>Logbook</span></h1>
+<div class="strip" id="s"></div>
+<script>
+document.getElementById("s").innerHTML = ["COMMANDO","HUNTRESS","BANDIT2","TOOLBOT","ENGI","MAGE","MERC","TREEBOT","LOADER","CROCO","CAPTAIN","RAILGUNNER","VOIDSURVIVOR","SEEKER","FALSESON","CHEF","DRONETECH","DRIFTER","ENFORCER2","ACOLYTE"].map(r => `<img src="../assets/portraits/${r}.png" alt="">`).join("");
+</script>
+</body></html>

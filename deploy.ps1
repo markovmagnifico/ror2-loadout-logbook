@@ -15,6 +15,7 @@ try {
   $pub = Join-Path ([IO.Path]::GetTempPath()) ("ror2-pages-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
   New-Item -ItemType Directory -Force $pub | Out-Null
   Copy-Item "$root\dist\index.html" "$pub\index.html"
+  Copy-Item "$root\assets\preview.png" "$pub\preview.png"
   New-Item -ItemType File "$pub\.nojekyll" | Out-Null
   Push-Location $pub
   try {
