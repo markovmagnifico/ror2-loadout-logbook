@@ -301,6 +301,7 @@ details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:va
 
 /* ---------- lookups ---------- */
 const G = { best:"S", good:"A", sit:"B", weak:"C", avoid:"D", only:"O" };
+const SKILLS_REVIEWED = "December 2026";   // per survivor: add reviewed:"Month YYYY" in data.js
 const GLABEL = { S:"Take this", A:"Strong", B:"Situational", C:"Weak", D:"Skip", O:"Only option" };
 const ORDER = { S:0, A:1, B:2, C:3, D:4, O:5 };
 const CONF = { established:"Established consensus", moderate:"Moderate consensus", early:"Early consensus" };
@@ -417,6 +418,7 @@ function Survivor(c){
       ${stats}
       ${choice.length ? `<h2 class="sec">Skills <small>Click a skill for the in-game text and community take</small></h2>
       <div class="board"><div class="brow hdr"><div class="lab"></div>${["S","A","B","C","D"].map(g=>`<div class="cell">${chip(g)}${GLABEL[g]}</div>`).join("")}</div>${board}</div>${fixedHtml}` : SkillList(fixed)}
+      <p class="srcnote">Skill grades last reviewed ${esc(c.reviewed || SKILLS_REVIEWED)}. Patches can change them; check the date against the latest update.</p>
       ${Items(c)}
       ${x.plan ? `<h2 class="sec">Game plan</h2><div class="plan">${x.plan.map(([h,p]) => `<div class="pcard ticks"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("")}</div>` : ""}
       <p class="foot">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item grades come from 2024–2026 item tier-list videos, survivor guide videos, the wiki and those threads; picks marked inferred are reasoned from the kit (proc coefficients, mechanics). Names, descriptions, cooldowns, stats and icons come from the game files. Unofficial fan project; Risk of Rain 2 belongs to Hopoo Games and Gearbox.</p>

@@ -76,8 +76,8 @@ const DATA = [
   summary:"Turret builder. Turrets inherit your items, so every item counts twice.",
   build:"Laser Cutter or Bouncing Grenades · Spider Mines · Thermal Harpoons · TR12 Gauss Turrets",
   slots:[
-  { slot:"Primary", opts:[
-    { n:"Laser Cutter", v:"good", f:["new","contested"], s:"270–630%/s laser, heals turrets/drones, proc 0.7", t:"Well received: some call it a \"strict upgrade\" over grenades, and it pairs nicely with Bubble Shield. Bonus: it also heals robot teammates (MUL-T, REX, CHEF)." },
+  { slot:"Primary", note:"Players split hard on this one.", opts:[
+    { n:"Laser Cutter", v:"good", f:["new","contested"], s:"270–630%/s laser, heals turrets/drones, proc 0.7", t:"Players are genuinely split. Fans say it outclasses grenades: steady damage, and it heals your turrets, drones and robot teammates (MUL-T, REX, CHEF). Critics find it clunky, because it slows you while firing and the ramp-up feels laggy." },
     { n:"Bouncing Grenades", v:"good", f:["contested"], s:"Charge up to 8×100%, proc 1.0", t:"Defenders point out you can charge it while sprinting, which keeps you mobile. The laser roots you and needs ramp-up time." } ]},
   { slot:"Secondary", opts:[
     { n:"Spider Mines", v:"best", s:"600% seeking mine, 4 charges, 8s CD", t:"Widely preferred. They seek enemies instantly, reach flyers, and can be placed on allies. Guides say they \"vastly outperform\" Pressure Mines." },
@@ -177,7 +177,7 @@ const DATA = [
     { n:"Frenzied Leap", v:"good", s:"550%, −2s CD per enemy hit, 10s CD", t:"Hits harder, and in crowds the cooldown refunds keep it up constantly. Preference." } ]},
   { slot:"Special", opts:[
     { n:"Epidemic", v:"good", s:"Spreads to up to 20 targets, 10s CD", t:"The standard pick: strong early AoE, and it still spreads procs late." },
-    { n:"Cloying Breath", v:"sit", f:["new","contested"], s:"240%/s cloud for 6.5s, applies Poison/Blight", t:"Players call its damage \"kinda broken\" and say it finally makes Blight viable, but it's unreliable and works against Acrid's hit-and-run style. Some Blight players were let down." } ]}
+    { n:"Cloying Breath", v:"sit", f:["new"], s:"240%/s cloud for 6.5s, applies Poison/Blight, proc 0.4", t:"Built for Blight: with Blight selected it out-damages Epidemic on single targets. With Poison, Epidemic's range and spread win. The short range also pulls Acrid into melee." } ]}
   ]},
 
 { name:"Captain", dlc:"Base game", conf:"established",
@@ -227,16 +227,16 @@ const DATA = [
 
 { name:"Seeker", dlc:"Seekers of the Storm", conf:"moderate",
   summary:"Monk/healer who builds Tranquility stacks. At 7 stacks she gains a team revive (Saving Grace).",
-  build:"Spirit Punch · Soul Spiral · Sojourn or Reprieve · Meditate",
+  build:"Spirit Punch · Soul Spiral · Sojourn (Reprieve on Eclipse) · Meditate",
   slots:[
   { slot:"Passive", opts:[ { n:"Inner Strength", v:"only", s:"Abilities improve per Tranquility (max 7)", t:"" } ]},
   { slot:"Primary", opts:[ { n:"Spirit Punch", v:"only", s:"250% per fist, 3rd hit 350% explosion, slows", t:"" } ]},
   { slot:"Secondary", opts:[
     { n:"Soul Spiral", v:"best", s:"150% orbiting orbs, barrier per hit, 3 charges", t:"Guides and Reddit agree: \"insane burst damage and procs,\" plus the fastest barrier generation in the game. Players are surprised when anyone still runs Unseen Hand." },
     { n:"Unseen Hand", v:"weak", s:"750% stun, heals 2.6% of damage, 6s CD", t:"Ranged burst and healing, but it has 0.8s of end lag that doesn't scale with attack speed. Rarely chosen." } ]},
-  { slot:"Utility", note:"Genuinely split.", opts:[
-    { n:"Sojourn", v:"good", f:["contested"], s:"Invulnerable ride; explosion scales with time inside; drains HP", t:"True invulnerability (even void fog/blood shrines) plus explosion damage that scales without limit. With Transcendence it becomes \"creative mode.\" Often called stronger pre-Eclipse." },
-    { n:"Reprieve", v:"good", f:["contested"], s:"Barrier 20% max HP, then a 200%/s cyclone", t:"\"Insane mobility with no self-damage.\" It crosses a map in one cast, fits her brawler style, and is popular on E8. It can also skip Mithrix's final phase." } ]},
+  { slot:"Utility", note:"Sojourn for most runs; Reprieve on Eclipse.", opts:[
+    { n:"Sojourn", v:"best", s:"Invulnerable ride; explosion scales with time inside; drains HP", t:"The stronger utility for most runs: you're invulnerable while flying (even in void fog or at blood shrines), it stuns, and the explosion scales with time inside. The HP drain is the cost, and it hurts most on Eclipse before you have armor." },
+    { n:"Reprieve", v:"good", s:"Barrier 20% max HP, then a 200%/s cyclone", t:"No self-damage and much faster; the cyclone pulls enemies in and heals allies. Less damage and harder to steer than Sojourn, but a fine pick on Eclipse where Sojourn's drain hurts." } ]},
   { slot:"Special", opts:[
     { n:"Meditate", v:"best", s:"Up to ~1700% blast in 70m at max stacks + heal/barrier, 14s CD", t:"Called \"literally the best skill in the entire game\": fastest Tranquility, a huge nuke, and the self-revive. Near-universal pick." },
     { n:"Palm Blast", v:"weak", s:"400–700%, heals allies, 12s CD", t:"\"Fine,\" but losing Meditate's self-revive is considered too high a price. Only consider it if the button-prompt minigame keeps costing you stacks." } ]}
@@ -266,8 +266,8 @@ const DATA = [
   { slot:"Passive", opts:[ { n:"CHEF's Kiss", v:"only", s:"Kills with 2+ CHEF debuffs drop healing food", t:"" } ]},
   { slot:"Primary", opts:[ { n:"Dice", v:"only", s:"200% returning cleavers, 3 charges", t:"Hold to suspend cleavers for continuous damage." } ]},
   { slot:"Secondary", opts:[
-    { n:"Ice Box", v:"good", s:"3×150 Frost, 2 charges; boosted = 1500% freeze in 15m", t:"Current guides say it \"steals the spotlight\" thanks to execute effects, especially when boosted by Yes, CHEF!" },
-    { n:"Sear", v:"sit", s:"~550% ignite beam (30m), 6s CD", t:"Older guides' main damage tool, especially in a Glaze → Sear combo. Still solid, but now usually behind Ice Box." } ]},
+    { n:"Ice Box", v:"best", s:"3×150 Frost, 2 charges; boosted = 1500% freeze in 15m", t:"The pick: frozen enemies below 30% HP die instantly, which works on Mithrix and False Son, and the boosted version is CHEF's biggest hit at 1500%." },
+    { n:"Sear", v:"sit", s:"~550% ignite beam (30m), 6s CD", t:"Much better since the rework and still solid, especially paired with Glaze, but Ice Box's execute wins in most runs." } ]},
   { slot:"Utility", opts:[
     { n:"Oil Spill", v:"good", s:"200% slam + oil, reactivate ×4, 10s CD", t:"Recommended alongside Ice Box/Yes CHEF. Safer than Roll on Eclipse, where Roll's super jump can cause lethal fall damage." },
     { n:"Roll", v:"good", s:"300–600% charged roll + super jump, 8s CD", t:"Great mobility, and you can use most skills mid-roll. Yes, CHEF! resets it." } ]},
@@ -278,7 +278,7 @@ const DATA = [
 
 { name:"Operator", dlc:"Alloyed Collective", conf:"moderate",
   summary:"Drone commander with low HP (90). Starts each stage with custom drones, and much of the damage comes from them. The common advice: buy every drone you see and stay airborne.",
-  build:"H3-11 OCR · ADMIN-OVERRIDE · Ascent Protocol · Ejection Core or Amp Core · Drones: Healing + Transport",
+  build:"H3-11 OCR · ADMIN-OVERRIDE · Ascent Protocol · Amp Core · Drones: Healing + Transport",
   slots:[
   { slot:"Primary", opts:[ { n:"H3-11 OCR Custom", v:"only", s:"150–600% ricochet pistol", t:"Ricochets pair well with Lost Seer's Lenses." } ]},
   { slot:"Secondary", opts:[
@@ -286,10 +286,10 @@ const DATA = [
     { n:"CMD-SWARM", v:"sit", f:["contested"], s:"Drones ram marked enemies for 450%; crits Ignite", t:"Guides say it needs crit and call it worse, but a few players like that it \"eats less mindshare\" and recommend it for non-looping Monsoon." } ]},
   { slot:"Utility", opts:[
     { n:"Ascent Protocol", v:"best", s:"Drone lifts you, 7s CD; relaunch mid-air", t:"Essential. Players \"monkey bar\" from drone to drone and barely touch the ground, which is how you survive on 90 HP." },
-    { n:"FIREWALL", v:"sit", s:"Shield that blocks damage, then releases 200–600%", t:"A situational answer to telegraphed boss attacks. A few call it underrated, and since Oct 2026 it blocks outside explosions (e.g. Voidling's laser)." } ]},
-  { slot:"Special", note:"Guides lean Amp Core; Reddit/E8 players lean Ejection Core.", opts:[
-    { n:"Ejection Core", v:"good", f:["contested"], s:"300% launch, Nano Bug, 8s CD", t:"An E8 tier list calls it \"a very fun staple,\" and players recommend the default special for non-looping runs. It also gives you a drone to jump to." },
-    { n:"Amp Core", v:"good", f:["contested"], s:"Absorbs damage, explodes for 300–2000%", t:"More average damage and AoE per guides. Shoot it yourself to charge it instantly." } ]},
+    { n:"FIREWALL", v:"weak", s:"Shield that blocks damage, then releases 200–600%", t:"Blocks telegraphed attacks like Stone Titan lasers and, since Oct 2026, outside explosions such as Voidling's beam. Fun, but it gives up Ascent Protocol's mobility, which matters far more." } ]},
+  { slot:"Special", note:"Most pick Amp Core; some Eclipse 8 players prefer Ejection Core.", opts:[
+    { n:"Ejection Core", v:"good", f:["contested"], s:"300% launch, Nano Bug, 8s CD", t:"Knocks enemies up and Nano Bugs them for extra skill damage, and it doubles as a bounce that saves you from fall damage. Some Eclipse 8 players prefer it, but most rate it below Amp Core." },
+    { n:"Amp Core", v:"best", s:"Absorbs damage, explodes for 300–2000%", t:"More average damage and better AoE: it's burst and crowd clear in one. Shoot it yourself to charge it instantly." } ]},
   { slot:"Drones (×2)", note:"Choose which custom drones spawn with you.", opts:[
     { n:"Healing Drone Mk 2 (DOC)", v:"good", s:"Grants barrier", t:"Recommended: covers his low HP." },
     { n:"Transport Drone Mk 2 (CHIRP)", v:"good", s:"Tanky; can carry chests", t:"Recommended alongside DOC for utility and tankiness." },
@@ -298,13 +298,13 @@ const DATA = [
 
 { name:"Drifter", dlc:"Alloyed Collective", conf:"moderate",
   summary:"Scrapper who bags enemies/objects and turns Junk into temporary items. Good HP and huge control over a run, but weak against flyers and in early melee.",
-  build:"Blunt Force · Junk Cube or Cleanup · Repossess · Tinker (solo) or Salvage (co-op)",
+  build:"Blunt Force · Cleanup · Repossess · Tinker (solo) or Salvage (co-op)",
   slots:[
   { slot:"Passive", opts:[ { n:"Trash to Treasure", v:"only", s:"Carried scrap grants stat buffs", t:"" } ]},
   { slot:"Primary", opts:[ { n:"Blunt Force", v:"only", s:"170%, 3rd hit 350% stun, 40% chance to make Junk", t:"It becomes Bludgeon while you hold something in your bag." } ]},
   { slot:"Secondary", opts:[
-    { n:"Junk Cube", v:"good", f:["contested"], s:"400% launchable cube ×3, 800% explosion", t:"Reddit loves it: \"peak gameplay,\" a platform to jump off, better boss damage, and strong scrap generation when you bag it and bludgeon with it. One guide says a junk-on-hit nerf dropped it below Cleanup." },
-    { n:"Cleanup", v:"good", f:["contested"], s:"4×100% volley + random bag item, 6s CD", t:"Cheaper to bypass its cooldown (2 Junk vs 4), better ranged AoE, and \"really good\" with Backup Mags. The latest guides rank it first." } ]},
+    { n:"Junk Cube", v:"good", s:"400% launchable cube ×3, 800% explosion", t:"Great fun, a platform to jump off, and strong boss damage when the launches land. Since it stopped generating Junk on hit, it's behind Cleanup." },
+    { n:"Cleanup", v:"best", s:"4×100% volley + random bag item, 6s CD", t:"The stronger secondary now: a cheap cooldown bypass (2 Junk vs 4), ranged AoE, and a random bonus projectile every throw. Very good with Backup Mags." } ]},
   { slot:"Utility", opts:[
     { n:"Repossess", v:"best", s:"Bag monsters or interactables, 7s CD", t:"Mandatory, and players say it's \"too fun to give up.\" It's central to her kit: throw Halcyonites off cliffs, move objects into teleporter range." },
     { n:"Tornado Slam", v:"avoid", s:"220%/hit spin + 600% slam, 8s CD", t:"Called a \"bottom-tier beyblade\" even after its Dec 2025 buff, and players consistently say they hate it. Giving up Repossess guts the character." } ]},
@@ -315,7 +315,7 @@ const DATA = [
 
 { name:"Enforcer", dlc:"Hallowed Concepts (Oct 2026)", conf:"early",
   summary:"Shield-and-shotgun tank with the highest base armor (30). Play revolves around flowing in and out of Defensive Stance.",
-  build:"Trenchbroom or Shrapnel · Steel Protection · Shield Tackle or Ripcord · Rally Point (with teleporter items) or Crash Point",
+  build:"Trenchbroom or Shrapnel · Steel Protection · Shield Tackle · Crash Point (Rally Point with turrets and teleporter items)",
   slots:[
   { slot:"Passive", opts:[ { n:"Big Man", v:"only", s:"Fall-speed landing blast up to 3000%", t:"Doesn't prevent fall damage." } ]},
   { slot:"Primary", note:"Players split roughly evenly.", opts:[
@@ -323,10 +323,10 @@ const DATA = [
     { n:"Shrapnel Grenade", v:"good", f:["contested"], s:"500% arcing grenade; stance: 3×300% cluster", t:"Hits flyers, and some call it \"way better,\" but it's harder to use. Better early damage. Pairs with Needletick/Crowbar rather than Tri-Tip." } ]},
   { slot:"Secondary", opts:[
     { n:"Steel Protection", v:"best", s:"Stance; exit bash 300% + parry reflects at 6×", t:"Preferred by guides and players alike, and the parry is called \"GOATed.\"" },
-    { n:"Surge Protection", v:"sit", s:"Wider shield, barrier from blocks; explosion scales with barrier consumed", t:"Many first impressions were \"complete ass,\" but the wiki notes its explosion isn't actually capped at 1800%. Players say it's good with Rally Point and Topaz Brooch." } ]},
-  { slot:"Utility", note:"One of the most argued-about choices of the new DLC.", opts:[
-    { n:"Shield Tackle", v:"good", f:["contested"], s:"600%/s charge, stuns, blocks frontal hits, 2 charges", t:"Reliable instant repositioning, a frontal block and big stun pressure. The safe pick, and best with alt primary + Crash Point." },
-    { n:"Ripcord", v:"good", f:["contested"], s:"Sticky grenade; detonate to pull + taunt, −10 armor, 300%", t:"A 1.5k-upvote thread calls it Railgunner's mines with damage: rocket jumps, armor shred, a Death Mark debuff and taunt. Critics hate its momentum lock and erratic bounces. Turn on the \"hold input\" setting." } ]},
+    { n:"Surge Protection", v:"weak", s:"Wider shield, barrier from blocks; explosion scales with barrier consumed", t:"The shield looks bigger but covers less, it can't parry, it slows you down, and the time limit can drop your guard mid-fight. Only worth it in a barrier build with Rally Point and Topaz Brooch." } ]},
+  { slot:"Utility", note:"Shield Tackle is the standard; Ripcord rewards practice.", opts:[
+    { n:"Shield Tackle", v:"best", s:"600%/s charge, stuns, blocks frontal hits, 2 charges", t:"Reliable repositioning that blocks from the front while you charge and stuns what it hits. The standard pick." },
+    { n:"Ripcord", v:"good", f:["contested"], s:"Sticky grenade; detonate to pull + taunt, −10 armor, 300%", t:"Pulls and taunts enemies and shreds armor, and rocket jumps make it a strong movement tool once mastered. Its momentum lock and erratic bounces put many players off. Turn on the \"hold input\" setting." } ]},
   { slot:"Special", opts:[
     { n:"Rally Point", v:"good", f:["contested"], s:"400% slam + 30m holdout zone, barrier, teleports turrets, 24s CD", t:"Reddit rates it very highly: it triggers teleporter items (Lepton Daisy, War Banner, Corpse Lily, Mycelium Cap) on demand, and with Lysate Cell it can stack thousands of barrier." },
     { n:"Crash Point", v:"good", f:["contested"], s:"Leap + 700% dive, stun/pull, 7s CD", t:"Mobility and burst on a short cooldown, preferred by aggressive players and on runs without turret or teleporter items. Some call it the weakest alt." } ]}
@@ -334,11 +334,11 @@ const DATA = [
 
 { name:"Acolyte", dlc:"Hallowed Concepts (Oct 2026)", conf:"early",
   summary:"Ritual melee fighter that can't heal conventionally. Builds Convictions with Sacrifice to unleash a Litany transformation.",
-  build:"N'kuhana's Favor (Grace while learning) · Blade Slice · Bola or Soul Jar · Javelin · Sacrifice · Dark Summons",
+  build:"Grace (safer) or Favor (more attack speed) · Blade Slice · Bola or Soul Jar · Javelin · Sacrifice · Dark Summons",
   slots:[
-  { slot:"Passive", opts:[
-    { n:"N'kuhana's Favor", v:"best", s:"Healing → attack speed stacks; +20 hidden armor", t:"Reddit is clear: \"outright far better\" and \"almost strictly better unless extreme early game.\" Leeching Seed + Favor reaches 300%+ attack speed, which also speeds up Sacrifice." },
-    { n:"N'kuhana's Grace", v:"sit", s:"Healing + 40% damage taken → recoverable HP; atk speed per HP held", t:"The easier passive while learning her, because it lets you recover HP in base form. Its attack speed is capped, so experienced players move on." } ]},
+  { slot:"Passive", note:"Grace is safer; Favor has the higher ceiling.", opts:[
+    { n:"N'kuhana's Favor", v:"good", f:["contested"], s:"Healing → attack speed stacks; +20 hidden armor", t:"The higher ceiling: all healing becomes attack speed, and Leeching Seed + Favor reaches 300%+, which also speeds up Sacrifice. The catch is that outside your Litany you can't recover HP, which is risky in boss arenas." },
+    { n:"N'kuhana's Grace", v:"good", f:["contested"], s:"Healing + 40% damage taken → recoverable HP; atk speed per HP held", t:"Keeps recoverable health, so you heal back by dealing damage. Less attack speed than Favor, but more forgiving, and many recommend it as the default." } ]},
   { slot:"Primary", opts:[ { n:"Blade Slice", v:"only", s:"150% slash; quickstrike 3×200%", t:"Save a quickstrike charge or two as an evasive dash." } ]},
   { slot:"Secondary", opts:[
     { n:"Bola Throw", v:"good", f:["contested"], s:"Gathers up to 5 for 200%, extracts souls at 30%", t:"Players call its crowd control \"game-breaking.\" Hitting a soul and its body together doubles your damage, and it lets you fight from up to 100m away." },
@@ -348,7 +348,7 @@ const DATA = [
     { n:"Blade Sling", v:"sit", s:"200%/s lingering glaive (1.0 proc per hit), dash for 300%", t:"Slower but procs constantly, so it's strong for bleed and Bola-combo builds. One detailed guide makes it the core damage source. Its cooldown doesn't start while it's out." } ]},
   { slot:"Special", opts:[ { n:"Sacrifice", v:"only", s:"1000% delayed strike; builds Convictions (7 = Litany)", t:"" } ]},
   { slot:"Litany", opts:[
-    { n:"Dark Summons", v:"good", s:"Transform into Anima Harvester (execute <25%, big AoE, can't drop below 1 HP)", t:"The consistent pick: invulnerable burst, heals to full, and better at bossing. Tip: press R again to exit early and keep your unused Convictions." },
-    { n:"Anima Echo", v:"sit", s:"Echoes your melee attacks; no transform", t:"Higher ceiling with Favor and attack speed: it can stay up almost permanently and doubles on-hit procs. Consistency-focused players rate it like Huntress's Flurry, \"viable but less consistent.\"" } ]}
+    { n:"Dark Summons", v:"best", s:"Transform into Anima Harvester (execute <25%, big AoE, can't drop below 1 HP)", t:"The clear pick: a full transformation with an execute, big AoE, and you heal back to full. Tip: press R again to exit early and keep your unused Convictions." },
+    { n:"Anima Echo", v:"weak", s:"Echoes your melee attacks; no transform", t:"Doubles your melee hits and on-hit procs without transforming, but it gives up Dark Summons' execute and full heal. A distant second choice." } ]}
   ]}
 ];

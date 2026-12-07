@@ -99,3 +99,13 @@ Four research agents wrote the item tables in `research/synth/` (`baseline.md`, 
 | Date | Title | Channel | URL |
 |---|---|---|---|
 
+## Skill-grade pass (2026-12-06)
+
+Checked skill grades for the newer survivors and the October 2026 skills against the most recent loadout videos. Main sources:
+- brianbrian121, Ranking Every Change in the Latest Hallowed Concepts DLC (2026-11-03): https://www.youtube.com/watch?v=SVDlkfn9_Y4
+- rndThursday, Best Loadouts for Hallowed Concepts (2026-10-15): https://www.youtube.com/watch?v=NqlnONCsIQw
+- rndThursday, Best Operator & Drifter Loadouts (2026-03-29): https://www.youtube.com/watch?v=PHL3V1ZgLVg
+- rndThursday, Best Loadouts for the Seekers of the Storm Survivors (2025-06-02): https://www.youtube.com/watch?v=2gmZeq4tMO4
+- Cross-checks: Woolie and RedRoc Operator guides, rndThursday Operator guide, cinika1 and MySpaceGuide Acolyte/Enforcer guides.
+
+Changes: Sojourn, Ice Box, Amp Core, Cleanup, Shield Tackle and Dark Summons up to S; FIREWALL, Surge Protection and Anima Echo down to C; Acolyte's passives now contested (Grace safer, Favor higher ceiling). Laser Cutter stays contested (sources split hard).

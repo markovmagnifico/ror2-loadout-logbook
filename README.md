@@ -59,4 +59,4 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 | `tools/rank_matrix.ps1`, `apply_medians.ps1`, `reconcile_survivors.ps1` | Ranking pipeline for item grades |
 | `tools/shot.ps1` | Headless Edge screenshot (`-Phone` for narrow) |
 
-Known gap: Ominous Loan Note has no icon (its def points at the game's placeholder `texNullIcon`). `tools/def_icons.ps1` shows which sprite a def references when an icon goes missing.
+Two untiered leftovers in the game files (Ominous Loan Note, Ocular Battery) are skipped by the build; the Loan Note points at the placeholder `texNullIcon`. `tools/def_icons.ps1` shows which sprite a def references when an icon goes missing.
