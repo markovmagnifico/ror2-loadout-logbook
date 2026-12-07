@@ -44,3 +44,19 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 - Add an item that has no icon yet: add its bundle id to `tools/item_bundles.txt` and run `update-from-game.ps1`.
 
 `update-from-game.ps1` needs a local install of the game and [AssetRipper](https://github.com/AssetRipper/AssetRipper) (paths are parameters). It only reads the game files.
+
+## Tools
+
+| Script | Use |
+|---|---|
+| `tools/ar_scan.ps1`, `ar_icons.ps1`, `ar_items.ps1` | Called by `update-from-game.ps1`: skill data, skill/portrait icons, item icons |
+| `tools/catalog_run.ps1` + `ar_catalog.ps1` | Full item/equipment catalogue (`gamedata/catalog.json`) |
+| `tools/named_icons.ps1` | Hand-mapped icons whose sprite names don't follow the usual pattern |
+| `tools/find_sprites.ps1` | Diagnostic: which bundle holds a sprite |
+| `tools/yt_to_text.ps1`, `item_mentions.ps1`, `tier_calls.ps1`, `tier_by_chapter.ps1` | Reading YouTube transcripts for research |
+| `tools/extract_threads.ps1` | Text out of saved Reddit pages |
+| `tools/synth_parse.ps1`, `synth_to_items.ps1` | One-off generator for the first `items.js` (overwrites hand edits) |
+| `tools/rank_matrix.ps1`, `apply_medians.ps1`, `reconcile_survivors.ps1` | Ranking pipeline for item grades |
+| `tools/shot.ps1` | Headless Edge screenshot (`-Phone` for narrow) |
+
+Known gaps: Newly Hatched Zoea, Box of Dynamite, Ominous Loan Note and Ocular Battery have no icon yet.

@@ -46,7 +46,8 @@ foreach ($it in (Read-Json "$root\gamedata\catalog.json")) {
   $nm = ([string]$it.Name).Trim(); if (-not $nm -or $items.Contains($nm) -or $nm -in 'Artifact Key','Defensive Microbots','Encrypted Cerebellum','Exposed Cerebellum','Shredded Page') { continue }
   $file = if ($it.File) { $it.File } else { $oldIcons[$it.Name] }
   $items[$nm] = [ordered]@{ c = $cat; k = $it.Kind; p = [string]$it.Pickup; d = [string]$it.Desc; cd = $(if ($it.Kind -eq 'equipment') { $it.Cooldown }); i = (To-DataUri $file 56) }
-}$game = "const GAME = " + ([ordered]@{ skills = $skills; bodies = $bodies; items = $items } | ConvertTo-Json -Depth 6 -Compress) + ";"
+}
+$game = "const GAME = " + ([ordered]@{ skills = $skills; bodies = $bodies; items = $items } | ConvertTo-Json -Depth 6 -Compress) + ";"
 $t = [IO.File]::ReadAllText("$src\template.html", $utf8)
 $t = $t.Replace("/*__DATA__*/", [IO.File]::ReadAllText("$src\data.js", $utf8))
 $t = $t.Replace("/*__CONTENT__*/", [IO.File]::ReadAllText("$src\content.js", $utf8))
