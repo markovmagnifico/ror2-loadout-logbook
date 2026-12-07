@@ -210,7 +210,6 @@ details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:va
 h1.hl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cpl{font:600 11px var(--cond,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line-2);padding:5px 10px;cursor:pointer;vertical-align:middle}
 .cpl:hover{color:var(--gold);border-color:var(--gold)}.cpl.ok{color:var(--gold);border-color:var(--gold)}
-.whatsnew{border-left:3px solid var(--gold);padding-left:10px}.whatsnew a{color:var(--gold)}
 .foot{border-top:1px solid var(--line);margin-top:48px;color:var(--faint);font-size:12px}
 .foot .in{max-width:1500px;margin:0 auto;padding:16px 24px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 .foot .fl{display:flex;gap:18px;flex-wrap:wrap}
@@ -393,9 +392,7 @@ function Home(){
   document.getElementById("view").innerHTML = `<div class="home">
     <section class="intro">
       <div><div class="kicker">Risk of Rain 2</div><h1>Loadout Logbook</h1>
-        <p>Pick a survivor to see every skill graded S to D, the items worth grabbing and how to play them. Grades reflect community consensus as of December 2026.</p>
-        <p class="whatsnew"><b>New in December 2026:</b> skill grades re-checked for the seven newest survivors and the October skills; lunar and boss item grades now combine more rankings. <a href="#/about">How to read the grades</a></p>
-        <p><b>Current meta:</b> Seeker, False Son and Loader on top; REX and Commando struggle on Eclipse 8.</p></div>
+        <p>Pick a survivor to see every skill graded S to D, the items worth grabbing and how to play them. Grades reflect community consensus as of December 2026.</p></div>
       <div class="keybox">
         ${["S","A","B","C","D"].map(g=>`${chip(g)}<span><b>${GLABEL[g]}</b> · ${({S:"clear consensus pick",A:"solid, roughly even with alternatives",B:"depends on build or difficulty",C:"usually outclassed",D:"broadly considered not worth it"})[g]}</span>`).join("")}
         <span class="flag new" style="justify-self:start">New</span><span>Added in the Oct 2026 update; opinion still settling</span>
@@ -569,7 +566,7 @@ function ItemsPage(){
   document.title = "Items · Loadout Logbook";
   document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("i")}
     <input type="search" id="iq" placeholder="Filter items" aria-label="Filter items" value="${esc(IST.q)}">
-    <div class="legend">${legendHtml()}</div>`;
+    `;
   const chips = list => list.map(([k,v]) => `<button class="fchip ${RAR[k]} ${IST.cats.has(k)?"on":""}" data-cat="${k}">${v}</button>`).join("");
   document.getElementById("view").innerHTML = `<div class="home ipage">
     <section class="intro"><div><div class="kicker">Risk of Rain 2</div><h1>Items</h1>
@@ -591,7 +588,7 @@ function TierBoard(list, who, title){
   const rows = ["S","A","B","C","D",null].map(g => {
     const l = list.filter(it => gradeFor(it, who) === g || (g === null && !gradeFor(it, who))).sort((a,b) => CORDER.indexOf(a.c) - CORDER.indexOf(b.c) || a.n.localeCompare(b.n));
     if (!l.length) return "";
-    return `<div class="trow"><div class="tlab">${g ? chip(g) + `<span>${GLABEL[g]}</span>` : `<span class="ung">Not graded</span>`}</div><div class="tcell">${l.map(it => {
+    return `<div class="trow"><div class="tlab">${g ? chip(g) : `<span class="ung">Not graded</span>`}</div><div class="tcell">${l.map(it => {
       const a = arrow(it, who), adj = who && ADJ[who] && ADJ[who][it.n];
       const tip = [it.n, adj ? `${who}: ${adj.w}` : it.why, !adj && it.split ? "Contested: rankings disagree" : ""].filter(Boolean).join(" · ");
       return `<a class="ti ${RAR[it.c]} ${a} ${adj && !a && adj.d !== "x" ? "core" : ""} ${!adj && it.nsrc <= 1 ? "thin" : ""}" href="#/item/${it.slug}" title="${esc(tip)}">${itemIcon(it, 48)}${a ? `<i class="arw">${a==="up"?"▲":"▼"}</i>` : ""}<span class="tn">${esc(it.n)}</span></a>`; }).join("")}</div></div>`;
@@ -613,7 +610,7 @@ function ItemPage(it){
   document.title = it.n + " · Loadout Logbook";
   document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>${navTabs("i")}
     <div class="crumbs"><a href="#/items">All items</a><span>/</span><span style="color:var(--text)">${esc(it.n)}</span></div>
-    <div class="legend">${legendHtml()}</div>`;
+    `;
   const per = SURV.map(c => ({ c, a: ADJ[c.name] && ADJ[c.name][it.n] })).filter(x => x.a);
   const up = per.filter(x => !it.base || ORDER[x.a.g] < ORDER[it.base] || (x.a.g === it.base && x.a.g === "S"));
   const down = per.filter(x => it.base && ORDER[x.a.g] > ORDER[it.base]);
@@ -623,7 +620,7 @@ function ItemPage(it){
   document.getElementById("view").innerHTML = `<div class="home ipage"><div class="ihead">
       <span class="ibig ${RAR[it.c]}">${itemIcon(it, 112)}</span>
       <div><div class="kicker">${esc(CATNAME[it.c] || "")}${it.k === "equipment" && +it.cd > 0 ? ` · Cooldown ${+it.cd}s` : ""}</div><h1 class="hl">${esc(it.n)}${copyBtn()}</h1>
-        ${it.base ? `<p class="bline">${chip(it.base)}<b>${GLABEL[it.base]}</b> in general${it.why ? ` · ${esc(it.why)}` : ""}</p><p class="nsrc">${it.split ? `<span class="ctd">Contested</span> ${it.nsrc} rankings disagree by two or more tiers; this is the middle of them.` : it.nsrc >= 3 ? `Based on ${it.nsrc} rankings that broadly agree.` : it.nsrc === 2 ? "Based on 2 rankings that broadly agree." : it.nsrc === 1 ? "Based on a single ranking, so treat it as one opinion." : "No ranking found; graded from what the item does."}</p>` : `<p class="bline">Not graded yet.</p>`}
+        ${it.base ? `<p class="bline">${chip(it.base)}<b>In general</b>${it.why ? ` · ${esc(it.why)}` : ""}</p><p class="nsrc">${it.split ? `<span class="ctd">Contested</span> ${it.nsrc} rankings disagree by two or more tiers; this is the middle of them.` : it.nsrc >= 3 ? `Based on ${it.nsrc} rankings that broadly agree.` : it.nsrc === 2 ? "Based on 2 rankings that broadly agree." : it.nsrc === 1 ? "Based on a single ranking, so treat it as one opinion." : "No ranking found; graded from what the item does."}</p>` : `<p class="bline">Not graded yet.</p>`}
         ${it.p ? `<p class="pk">${esc(it.p)}</p>` : ""}</div></div>
     ${it.d ? `<div class="lbl">In-game</div><div class="ingame">${esc(it.d)}</div>` : ""}
     <h2 class="sec">By survivor <small>Grade for each survivor's kit</small></h2><div class="strip">${strip}</div>
