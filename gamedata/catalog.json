@@ -6675,7 +6675,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-dlc1_static_assets_all_fee585a5cd195b7632c4537bfe083f5a.bundle",
-        "Prefix":  "ror2-dlc1"
+        "Prefix":  "ror2-dlc1",
+        "File":  "items/item_voidmegacrabitem.png"
     },
     {
         "Kind":  "equipment",
@@ -7683,7 +7684,8 @@
         "Bundle":  "ror2-dlc3-items-dronesdropdynamite_static_assets_all_bf49045623fffc15339137ba11a13133.bundle",
         "Prefix":  "ror2-dlc3-items-dronesdropdynamite",
         "TierName":  "Tier2Def",
-        "TierFromDef":  1
+        "TierFromDef":  1,
+        "File":  "items/item_dronesdropdynamite.png"
     },
     {
         "Kind":  "item",
@@ -8046,7 +8048,8 @@
                        },
         "Tags":  "",
         "Bundle":  "ror2-dlc3-items-powerorbsphere_static_assets_all_6375c95cac9a9c074cda82c4236061bf.bundle",
-        "Prefix":  "ror2-dlc3-items-powerorbsphere"
+        "Prefix":  "ror2-dlc3-items-powerorbsphere",
+        "File":  "items/item_powerorb.png"
     },
     {
         "Kind":  "item",

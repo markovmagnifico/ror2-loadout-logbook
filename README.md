@@ -52,11 +52,11 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 | `tools/ar_scan.ps1`, `ar_icons.ps1`, `ar_items.ps1` | Called by `update-from-game.ps1`: skill data, skill/portrait icons, item icons |
 | `tools/catalog_run.ps1` + `ar_catalog.ps1` | Full item/equipment catalogue (`gamedata/catalog.json`) |
 | `tools/named_icons.ps1` | Hand-mapped icons whose sprite names don't follow the usual pattern |
-| `tools/find_sprites.ps1` | Diagnostic: which bundle holds a sprite |
+| `tools/find_sprites.ps1`, `def_icons.ps1` | Diagnostics: which bundle holds a sprite; which sprite a def references |
 | `tools/yt_to_text.ps1`, `item_mentions.ps1`, `tier_calls.ps1`, `tier_by_chapter.ps1` | Reading YouTube transcripts for research |
 | `tools/extract_threads.ps1` | Text out of saved Reddit pages |
 | `tools/synth_parse.ps1`, `synth_to_items.ps1` | One-off generator for the first `items.js` (overwrites hand edits) |
 | `tools/rank_matrix.ps1`, `apply_medians.ps1`, `reconcile_survivors.ps1` | Ranking pipeline for item grades |
 | `tools/shot.ps1` | Headless Edge screenshot (`-Phone` for narrow) |
 
-Known gaps: Newly Hatched Zoea, Box of Dynamite, Ominous Loan Note and Ocular Battery have no icon yet.
+Known gap: Ominous Loan Note has no icon (its def points at the game's placeholder `texNullIcon`). `tools/def_icons.ps1` shows which sprite a def references when an icon goes missing.

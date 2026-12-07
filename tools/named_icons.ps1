@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2",
   [string]$AssetRipper = "C:\Users\alex\Tools\AssetRipper_2.0.0\app\AssetRipper.GUI.Free.exe",
   [int]$Port = 5783
@@ -16,10 +16,10 @@ $map = [ordered]@{
   PageSummonFeralToddlers = '^texFanaticSummonsIcon$'; PageWarpGate = '^texWarpGateIcon$'; PageUpgradeItem = '^texDarkAlchemyIcon$'
   PageTeamInvisibility = '^texShadowCloakIcon$'; PageDie = '^texDieIcon$'; PagePurify = '^texPurifyIcon$'; PageClarity = '^texClarityIcon$'
   CursedBook = '^texChapterIcon$'
-  VoidMegaCrabItem = '(?i)(megacrab|zoea).*icon|icon.*(megacrab|zoea)'; DronesDropDynamite = '(?i)dynamite'
-  MoneyLoan = '(?i)loan'; PowerOrbSphere = '(?i)(powerorb|ocular)'
+  VoidMegaCrabItem = '^texMegaCrabItem$'; DronesDropDynamite = '^texDestructibleSpawnerIcon$'
+  PowerOrbSphere = '^texPowerOrbIcon$'  # MoneyLoan points at texNullIcon: the game has no icon for it
 }
-$bundleRx = 'lightningstrikeonhit|lunarskillreplacements|roboballbuddy|bosshunter|fragiledamagebonus|healingpotion|healandrevive|hexmountain|cursedbook|voidmegacrab|dronesdropdynamite|moneyloan|powerorbsphere|^ror2-dlc3-items_|^ror2-dlc3_'
+$bundleRx = 'lightningstrikeonhit|lunarskillreplacements|roboballbuddy|bosshunter|fragiledamagebonus|healingpotion|healandrevive|hexmountain|cursedbook|voidmegacrab|voidraidcrab|voidwardcrab|^ror2-dlc1_(static_)?assets|destructiblespawneritem_assets|powerorbpedestal_assets'
 $work = "$PSScriptRoot\.work"; $dst = "$work\stage_named"; $data = "$GameDir\Risk of Rain 2_Data"
 if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
 $dd = "$dst\Risk of Rain 2_Data"; New-Item -ItemType Directory -Force "$dd\Managed", "$dd\StreamingAssets\aa\StandaloneWindows64" | Out-Null
@@ -72,3 +72,4 @@ try {
   if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
   if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
 }
+
