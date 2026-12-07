@@ -60,7 +60,7 @@ h2.sec small{font:600 11px var(--body);letter-spacing:0;text-transform:none;colo
 .tog{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}
 .legend{margin-left:auto;display:flex;gap:var(--s3);align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap}
 .legend>span{display:flex;align-items:center;gap:5px}
-.crumbs{display:flex;align-items:center;gap:var(--s3);font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crumbs{white-space:nowrap;display:flex;align-items:center;gap:var(--s3);font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .crumbs a{text-decoration:none;color:var(--muted)} .crumbs a:hover{color:var(--text)}
 .navbtn{background:var(--panel);border:1px solid var(--line-2);padding:4px 10px;cursor:pointer;font:600 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 .navbtn:hover{color:var(--text);border-color:var(--muted)}
@@ -82,6 +82,9 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .who .ico{width:44px;height:44px}
 .who b{font:600 17px var(--cond);letter-spacing:.03em;display:flex;align-items:center;gap:6px}
 .who small{display:block;color:var(--faint);font-size:11.5px}
+.who a.wl{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card:focus-visible{outline-offset:-2px}
 .mo{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px;line-height:1.25}
 .matrix td:last-child{min-width:190px}
 .mo .ico{width:22px;height:22px;font-size:8px}
@@ -106,6 +109,7 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .surv{padding:var(--s6) var(--s7) 120px;max-width:1300px}
 .head{display:grid;grid-template-columns:132px 1fr auto;gap:var(--s5);align-items:end;padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
 .head .port{width:132px;height:132px}
+.head .port .ico{width:100%!important;height:100%!important}
 .head h1{font:700 56px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:var(--s2) 0}
 .head p{margin:0;color:#c3cdd8;max-width:68ch}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3)}
@@ -133,7 +137,7 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .fixed .f b{color:var(--text);font:600 14px var(--cond);letter-spacing:.02em}
 /* tier board */
 .board{border:1px solid var(--line);background:var(--panel)}
-.brow{display:grid;grid-template-columns:128px repeat(5,1fr);border-top:1px solid var(--line)}
+.brow{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
 .brow:first-child{border-top:none}
 .brow>.cell{padding:var(--s2);border-left:1px solid var(--line);min-height:68px;display:flex;flex-direction:column;gap:6px}
 .brow>.lab{padding:var(--s3);display:flex;flex-direction:column;justify-content:center;gap:4px;font:600 12px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -145,7 +149,8 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .card:hover,.card.open{border-color:var(--muted);background:var(--panel-3)}
 .card.open{border-color:var(--gold)}
 .card .ico{width:40px;height:40px}
-.card b{display:block;font:600 15px/1.15 var(--cond);letter-spacing:.02em}
+.card>span{min-width:0}
+.card b{display:block;font:600 15px/1.15 var(--cond);letter-spacing:.02em;overflow-wrap:break-word;hyphens:auto}
 .card .fls{display:flex;gap:4px;margin-top:3px}
 .cell.D .card{opacity:.6} .cell.D .card:hover,.cell.D .card.open{opacity:1}
 .detail{grid-column:1 / -1;display:none;border-top:1px dashed var(--line-2);background:var(--panel-2);padding:var(--s4) var(--s5) var(--s5) 140px}
@@ -175,15 +180,29 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .pcard h4{margin:0 0 var(--s2);font:600 12px var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .pcard p{margin:0;color:#c3cdd8;font-size:13.5px}
 .foot{margin-top:var(--s6);color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s3)}
-@media (max-width:1000px){ .intro{grid-template-columns:1fr} .surv{padding:var(--s5)} .brow{grid-template-columns:96px repeat(5,1fr)} .detail{padding-left:var(--s4)} .iboard{grid-template-columns:1fr} .head{grid-template-columns:96px 1fr} .head .port{width:96px;height:96px} .head .conf{grid-column:1 / -1;justify-self:start} }
+@media (max-width:1150px){ .legend>span{font-size:0;gap:0} .legend{gap:6px} }
+@media (max-width:900px){ .legend>span{display:none} }
+@media (max-width:1000px){ .intro{grid-template-columns:1fr} .surv{padding:var(--s5)} .brow{grid-template-columns:96px repeat(5,minmax(0,1fr))} .card{padding:5px;gap:6px} .card .ico{width:32px!important;height:32px!important} .card b{font-size:14px} .brow.hdr>.cell{padding:var(--s2);gap:6px;font-size:11px;letter-spacing:.06em} .detail{padding-left:var(--s4)} .iboard{grid-template-columns:1fr} .head{grid-template-columns:96px 1fr} .head .port{width:96px;height:96px} .head .conf{grid-column:1 / -1;justify-self:start} }
 @media (max-width:720px){
   .bar .in{flex-wrap:wrap;gap:var(--s2) var(--s3);padding:var(--s2) var(--s4)}
   .bar input[type=search]{width:100%;order:3}
   .legend>span,.crumbs{display:none}
   .legend .navbtn{padding:3px 8px}
-  /* home: matrix becomes one card per survivor */
-  .home{padding:var(--s4) var(--s4) 64px}
-  .intro h1{font-size:32px}
+  /* survivor page: rail becomes a horizontal strip */
+  .page{grid-template-columns:1fr}
+  .rail{position:static;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:var(--s2) var(--s3);border-right:none;border-bottom:1px solid var(--line)}
+  .rail a{width:40px;height:40px}
+  .surv{padding:var(--s4) var(--s4) 64px}
+  .head{grid-template-columns:72px 1fr;gap:var(--s3);align-items:start}
+  .head .port{width:72px;height:72px}
+  .head h1{font-size:34px}
+  .stats div{flex:1 1 33%;border-bottom:1px solid var(--line)}
+  h2.sec{margin-top:var(--s6)} h2.sec small{display:none}
+  .detail h4{font-size:19px;flex-wrap:wrap}
+  .equip .it{max-width:none;width:100%}
+}
+@media (max-width:1100px){
+/* home: matrix becomes one card per survivor; two slot columns until phone width */
   .matrix thead{display:none}
   table.matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
   .matrix td{border:none;padding:2px var(--s4)}
@@ -197,17 +216,11 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
   .matrix td[data-c="Other"]{display:block}
   .matrix td[data-c="Other"]::before{content:none}
   .who{min-width:0}
-  /* survivor page: rail becomes a horizontal strip */
-  .page{grid-template-columns:1fr}
-  .rail{position:static;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:var(--s2) var(--s3);border-right:none;border-bottom:1px solid var(--line)}
-  .rail a{width:40px;height:40px}
-  .surv{padding:var(--s4) var(--s4) 64px}
-  .head{grid-template-columns:72px 1fr;gap:var(--s3);align-items:start}
-  .head .port{width:72px;height:72px}
-  .head .port .ico{width:72px!important;height:72px!important}
-  .head h1{font-size:34px}
-  .stats div{flex:1 1 33%;border-bottom:1px solid var(--line)}
-  h2.sec{margin-top:var(--s6)} h2.sec small{display:none}
+  .matrix tr.row{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s4)}
+  .matrix tr.row td:first-child{grid-column:1 / -1}
+  .matrix tr.grp td{padding-left:var(--s4)}
+}
+@media (max-width:900px){
   /* tier board stacks: one block per slot, grade chip beside each group */
   .brow,.brow[style]{grid-template-columns:1fr!important}
   .brow.hdr{display:none}
@@ -219,9 +232,9 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
   .detail,.detail[style]{padding:var(--s3)!important}
   .detail.show{grid-template-columns:48px 1fr;gap:var(--s3)}
   .detail .ico{width:48px!important;height:48px!important}
-  .detail h4{font-size:19px;flex-wrap:wrap}
-  .equip .it{max-width:none;width:100%}
-}</style>
+  .card b{overflow-wrap:normal}
+}
+@media (max-width:720px){ .matrix tr.row{grid-template-columns:1fr} .home{padding:var(--s4) var(--s4) 64px} .intro h1{font-size:32px} }</style>
 </head>
 <body>
 <header class="bar"><div class="in" id="bar"></div></header>
@@ -299,14 +312,15 @@ function Home(){
   const tb = document.getElementById("tb");
   tb.addEventListener("click", e => { const r = e.target.closest("tr.row"); if (r) location.hash = "#/" + r.dataset.s; });
   ["q"].forEach(id => document.getElementById(id).addEventListener("input", Filter));
-  window.scrollTo(0, 0);
+  document.title = "Risk of Rain 2 · Loadout Logbook";
+  window.scrollTo(0, homeScroll);
 }
 function Row(c){
   const by = {}; COLS.forEach(k => by[k] = []);
   c.slots.forEach(s => by[colOf(s.slot)].push(s));
   const cell = k => by[k].map(s => (k==="Other"?`<div class="slotlab">${esc(s.slot)}</div>`:"") +
     [...s.opts].sort((a,b)=>ORDER[a.g]-ORDER[b.g]).map(o => `<div class="mo ${o.g}">${icon(o,22)}${chip(o.g)}<span class="nm">${esc(o.n)}</span>${flags(o)}</div>`).join("")).join("");
-  return `<tr class="row" data-s="${c.slug}"><td><div class="who">${portrait(c,44)}<div><b>${esc(c.name)}</b><small>${esc(c.dlc.replace(/\s*\(.*\)/,""))}</small></div></div></td>${COLS.map(k=>`<td data-c="${k}">${cell(k)}</td>`).join("")}</tr>`;
+  return `<tr class="row" data-s="${c.slug}"><td><div class="who">${portrait(c,44)}<div><b><a class="wl" href="#/${c.slug}">${esc(c.name)}</a></b><small>${esc(c.dlc.replace(/\s*\(.*\)/,""))}</small></div></div></td>${COLS.map(k=>`<td data-c="${k}">${cell(k)}</td>`).join("")}</tr>`;
 }
 function Filter(){
   const q = document.getElementById("q").value.trim().toLowerCase();
@@ -320,6 +334,7 @@ function Filter(){
 
 /* ---------- survivor page ---------- */
 function Survivor(c){
+  document.title = c.name + " · Loadout Logbook";
   const i = SURV.indexOf(c), prev = SURV[(i - 1 + SURV.length) % SURV.length], next = SURV[(i + 1) % SURV.length];
   document.getElementById("bar").innerHTML = `<a class="brand" href="#/">RoR2 <span>Loadout</span> Logbook</a>
     <div class="crumbs"><a href="#/">All survivors</a><span>/</span><span style="color:var(--text)">${esc(c.name)}</span></div>
@@ -390,9 +405,12 @@ function Items(x){
 }
 
 /* ---------- router ---------- */
+let homeScroll = 0, onHome = false;
 function Route(){
+  if (onHome) homeScroll = window.scrollY;
   const s = location.hash.replace(/^#\/?/, "");
   const c = SURV.find(x => x.slug === s);
+  onHome = !c;
   if (c) Survivor(c); else Home();
 }
 window.addEventListener("hashchange", Route);
