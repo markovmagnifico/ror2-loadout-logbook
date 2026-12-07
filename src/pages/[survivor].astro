@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import BarExtras from "../components/BarExtras.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import SkillBoard from "../components/SkillBoard.astro";
+import SurvivorItems from "../components/SurvivorItems.astro";
+import CopyLink from "../components/CopyLink.astro";
+import { SURV, neighbours, url } from "../lib/data.js";
+
+export function getStaticPaths() {
+  return SURV.map(c => ({ params: { survivor: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const { prev, next } = neighbours(c);
+const href = s => url(s.slug + "/");
+const hasChoice = c.slots.some(s => s.opts.length > 1);
+const st = c.stats;
+const stats = st && [["Health", st.hp, `+${st.lh}/lvl`], ["Regen", st.rg, "/s"], ["Damage", st.dmg, ""], ["Armor", st.ar, ""], ["Speed", st.sp, "m/s"]];
+---
+<Base title={`${c.name} · Loadout Logbook`} description={`${c.name}: every skill graded S to D, items for the kit and a game plan. ${c.summary}`}
+      path={c.slug + "/"} image={c.portrait} imageAlt={c.name} tab="s" prev={href(prev)} next={href(next)}>
+  <BarExtras slot="bar" crumbs={{ back: ["All survivors", url()], here: c.name }} legend
+             prev={{ name: prev.name, href: href(prev) }} next={{ name: next.name, href: href(next) }} />
+  <div class="page">
+    <nav class="rail" aria-label="Survivors">
+      {SURV.map(s => <a href={href(s)} class:list={{ on: s === c }} title={s.name} aria-current={s === c ? "page" : undefined}><Icon src={s.portrait} label={s.name} size={46} alt /></a>)}
+    </nav>
+    <article class="surv">
+      <header class="head">
+        <span class="port"><Icon src={c.portrait} label={c.name} size={132} lazy={false} /></span>
+        <div>
+          <div class="kicker">Survivor {String(c.idx + 1).padStart(2, "0")} · {c.dlc}</div>
+          <div class="title"><h1>{c.name}</h1><CopyLink /></div>
+          <p class="sum">{c.summary}</p>
+          {c.tags.length > 0 && <ul class="tags">{c.tags.map(t => <li>{t}</li>)}</ul>}
+        </div>
+      </header>
+      {stats && <dl class="stats">{stats.map(([k, v, u]) => <div><dt>{k}</dt><dd>{v}{u && <small>{u}</small>}</dd></div>)}</dl>}
+
+      <SectionHeading note={hasChoice ? "Click a skill for the in-game text and community take" : "Void Fiend has no alternates: each skill flips to a corrupted version at full Corruption"}>Skills</SectionHeading>
+      <SkillBoard c={c} />
+      <p class="note">Skill grades last reviewed {c.reviewed}. Patches can change them; check the date against the latest update.</p>
+
+      <SurvivorItems c={c} />
+
+      {c.plan.length > 0 && (
+        <section>
+          <SectionHeading>Game plan</SectionHeading>
+          <div class="plan">{c.plan.map(([h, p]) => <div class="pcard"><h3>{h}</h3><p>{p}</p></div>)}</div>
+        </section>
+      )}
+      <p class="note sources">Skill grades come from the wiki, current guides, Steam discussions and 33 r/riskofrain threads. Item grades come from 2022–2026 item tier-list videos, survivor guide videos, the wiki and those threads; picks marked inferred are reasoned from the kit (proc coefficients, mechanics). Names, descriptions, cooldowns, stats and icons come from the game files.</p>
+    </article>
+  </div>
+</Base>
+
+<script>
+  // keep the current survivor in view in the rail
+  const rail = document.querySelector<HTMLElement>(".rail")!, on = rail.querySelector<HTMLElement>("a.on");
+  if (on) { rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24; rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + 20; }
+</script>
+
+<style>
+  .page { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+  .rail { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow-y: auto; background: var(--rail); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--s3) 0; scrollbar-width: thin; scrollbar-color: #26344a var(--rail); }
+  .rail::-webkit-scrollbar { width: 6px; }
+  .rail::-webkit-scrollbar-track { background: var(--rail); }
+  .rail::-webkit-scrollbar-thumb { border: 0; background: #26344a; }
+  .rail a { display: block; flex: none; border: 1px solid var(--line-2); opacity: .6; --ico-size: 46px; }
+  .rail a:hover { opacity: 1; }
+  .rail a.on { opacity: 1; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .rail a :global(.ico) { border: none; }
+
+  .surv { padding: var(--s6) var(--s7) 64px; max-width: 1300px; min-width: 0; }
+  .head { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--s5); align-items: end; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+  .port { position: relative; display: block; --ico-size: 132px; }
+  .port::before, .port::after { content: ""; position: absolute; width: 8px; height: 8px; border: 0 solid var(--line-2); pointer-events: none; }
+  .port::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .port::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+  .title { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: var(--s2) 0; }
+  h1 { font: 700 56px/1 var(--cond); letter-spacing: .04em; text-transform: uppercase; }
+  .sum { margin: 0; color: var(--soft); max-width: 68ch; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--s3) 0 0; padding: 0; list-style: none; }
+  .tags li { font: 600 11px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); padding: 2px 8px; }
+
+  .stats { display: flex; flex-wrap: wrap; margin: var(--s4) 0 0; border: 1px solid var(--line); background: var(--panel); }
+  .stats div { padding: var(--s2) var(--s4); border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: none; }
+  .stats dt { font: 600 10px var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+  .stats dd { margin: 0; font: 700 20px var(--cond); letter-spacing: .02em; }
+  .stats small { font: 500 12px var(--cond); color: var(--faint); margin-left: 4px; }
+
+  .plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+  .pcard { background: var(--panel); border: 1px solid var(--line); padding: var(--s4); }
+  .pcard h3 { margin: 0 0 var(--s2); font: 600 12px var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .pcard p { margin: 0; color: var(--soft); font-size: 13.5px; }
+  .sources { margin-top: var(--s6); border-top: 1px solid var(--line); padding-top: var(--s3); }
+
+  @media (max-width: 1000px) {
+    .surv { padding: var(--s5); }
+    .head { grid-template-columns: 96px minmax(0, 1fr); }
+    .port { --ico-size: 96px; }
+  }
+  @media (max-width: 720px) {
+    .page { grid-template-columns: minmax(0, 1fr); }
+    .rail { position: static; height: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: var(--s2) var(--s3); border-right: none; border-bottom: 1px solid var(--line); }
+    .rail a { --ico-size: 40px; }
+    .surv { padding: var(--s4) var(--s4) var(--s6); }
+    .head { grid-template-columns: 72px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+    .port { --ico-size: 72px; }
+    h1 { font-size: 34px; }
+    .stats div { flex: 1 1 33%; border-bottom: 1px solid var(--line); }
+  }
+</style>

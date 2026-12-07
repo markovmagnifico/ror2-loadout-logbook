@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$SteamDir = "C:\Program Files (x86)\Steam",
   [switch]$Record   # store the current build as the one the site reflects
 )
@@ -14,5 +14,5 @@ if (-not (Test-Path $rec)) { "No recorded build yet. Run .\check-patch.ps1 -Reco
 $old = (Get-Content $rec -Raw).Trim() -split "`t"
 if ($old[0] -eq $build) { "Up to date: game build $build (installed $($when.ToString('yyyy-MM-dd'))) matches the site's data."; exit 0 }
 "PATCHED: game build $build (installed $($when.ToString('yyyy-MM-dd'))) differs from the site's build $($old[0]) ($($old[1]))."
-"Next: .\update-from-game.ps1, then 'git diff --stat gamedata' to see what changed, re-grade affected skills/items, .\check-patch.ps1 -Record, .\deploy.ps1"
+"Next: .\update-from-game.ps1, .\tools\export-site-data.ps1, then 'git diff --stat gamedata' to see what changed; re-grade affected skills/items, .\check-patch.ps1 -Record, then commit and push (the site redeploys itself)."
 exit 2

@@ -1,0 +1,65 @@
+---
+// A survivor's item section: core picks, items better / worse than usual, other notes, equipment,
+// and the full re-graded tier list in a collapsible block.
+import SectionHeading from "./SectionHeading.astro";
+import Chip from "./Chip.astro";
+import ItemPick from "./ItemPick.astro";
+import TierBoard from "./TierBoard.astro";
+import { ADJ, ITEMS, ITEM_BY, ORDER, isEquipment, url } from "../lib/data.js";
+interface Props { c: any; }
+const { c } = Astro.props;
+const adj = ADJ[c.name] || {};
+const rows = Object.entries(adj).map(([n, a]) => ({ it: ITEM_BY[n], a })).filter(r => r.it);
+const kind = ({ it, a }) => {
+  if (it.base && ORDER[a.g] < ORDER[it.base]) return "up";
+  if (it.base ? ORDER[a.g] > ORDER[it.base] : a.d === "d") return "down";
+  return ORDER[a.g] <= ORDER.A ? "core" : "same";
+};
+const byGrade = list => [...list].sort((x, y) => ORDER[x.a.g] - ORDER[y.a.g]);
+const items = rows.filter(r => !isEquipment(r.it)), equipment = byGrade(rows.filter(r => isEquipment(r.it)));
+const cols = [
+  ["core", "Core", "No survivor-specific core picks.", byGrade(items.filter(r => kind(r) === "core"))],
+  ["up", "Better than usual", "Nothing stands out.", byGrade(items.filter(r => kind(r) === "up"))],
+  ["down", "Worse than usual", "No notable traps.", byGrade(items.filter(r => kind(r) === "down" || (kind(r) === "same" && r.a.d === "d")))],
+];
+const also = byGrade(items.filter(r => kind(r) === "same" && r.a.d !== "d"));
+const move = r => { const k = kind(r); return k === "up" || k === "down" ? k : ""; };
+const std = ITEMS.filter(it => ["white", "green", "red", "boss", "lunar", "void"].includes(it.c));
+---
+{rows.length > 0 && (
+  <section>
+    <SectionHeading note={`Graded for ${c.name}'s kit · frame colour = rarity`}>Items</SectionHeading>
+    <div class="cols">
+      {cols.map(([k, title, empty, list]) => (
+        <div class="col">
+          <h3>{k === "core" ? <Chip g="S" size="sm" /> : <span class:list={["arrow", k]}>{k === "up" ? "▲" : "▼"}</span>}{title}</h3>
+          {list.length ? list.map(r => <ItemPick it={r.it} a={r.a} move={move(r)} />) : <p class="empty">{empty}</p>}
+        </div>
+      ))}
+    </div>
+    {also.length > 0 && <div class="group"><div class="kicker">Also worth knowing · same grade as usual</div><div class="grid">{also.map(r => <ItemPick it={r.it} a={r.a} move="" boxed />)}</div></div>}
+    {equipment.length > 0 && <div class="group"><div class="kicker">Equipment</div><div class="grid">{equipment.map(r => <ItemPick it={r.it} a={r.a} move={move(r)} boxed />)}</div></div>}
+    <details class="full">
+      <summary>Full item tier list for {c.name} ({std.length} items)</summary>
+      <TierBoard items={std} who={c.name} label={`Item tier list for ${c.name}`} />
+      <p class="note gold-links">▲ ▼ = moved from its general grade for {c.name}, gold outline = core pick, everything else uses the general grade. <a href={url(`items/?who=${encodeURIComponent(c.name)}`)}>Open on the Items page</a></p>
+    </details>
+    <p class="note">Sourced picks come from survivor guides, tier-list videos, the wiki and r/riskofrain threads; inferred ones are reasoned from the kit (proc coefficients, mechanics).</p>
+  </section>
+)}
+<style>
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  .col { background: var(--panel); border: 1px solid var(--line); padding: var(--s3); }
+  h3 { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s3); font: 700 13px var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .arrow { font-size: 13px; } .arrow.up { color: var(--up); } .arrow.down { color: var(--gD); }
+  .empty { color: var(--faint); font-size: 13px; margin: 0; }
+  .group { margin-top: var(--s4); }
+  .group .kicker { margin-bottom: var(--s2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s3); }
+  .full { margin-top: var(--s4); }
+  .full summary { cursor: pointer; color: var(--muted); font: 600 13px var(--cond); letter-spacing: .12em; text-transform: uppercase; padding: var(--s2) 0; }
+  .full summary:hover { color: var(--text); }
+  .full[open] summary { margin-bottom: var(--s2); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,9 +1,8 @@
-param([string]$Rankings = "$PSScriptRoot\..\research\synth\rankings.tsv", [string]$Items = "$PSScriptRoot\..\src\items.js", [switch]$DryRun)
+﻿param([string]$Rankings = "$PSScriptRoot\..\research\synth\rankings.tsv", [string]$Items = "$PSScriptRoot\..\src\data\items.json", [switch]$DryRun)
 # Sets each item's general grade to the median of the independent rankings in rankings.tsv (when there are 2+),
 # and stores the ranking count plus a contested flag (rankings 2+ tiers apart). Items with 0-1 rankings keep their grade. Prints every change.
 $u = New-Object Text.UTF8Encoding $false
-$t = [IO.File]::ReadAllText((Resolve-Path $Items), $u); $hdr = $t.Substring(0, $t.IndexOf('const ITEMDATA'))
-$j = $t.Substring($t.IndexOf('{')).TrimEnd().TrimEnd(';') | ConvertFrom-Json
+$j = [IO.File]::ReadAllText((Resolve-Path $Items), $u) | ConvertFrom-Json
 $ord = 'SABCD'
 $rows = Import-Csv (Resolve-Path $Rankings) -Delimiter "`t" -Encoding UTF8
 $changes = @()
@@ -21,4 +20,4 @@ foreach ($g in ($rows | Group-Object item)) {
 }
 $changes
 "changed: $($changes.Count)"
-if (-not $DryRun) { [IO.File]::WriteAllText((Resolve-Path $Items), $hdr + "const ITEMDATA = " + ($j | ConvertTo-Json -Depth 6 -Compress) + ";`n", $u) }
+if (-not $DryRun) { [IO.File]::WriteAllText((Resolve-Path $Items), ($j | ConvertTo-Json -Depth 6 -Compress), $u); node "$PSScriptRoot\..\scripts\format-items.mjs" }

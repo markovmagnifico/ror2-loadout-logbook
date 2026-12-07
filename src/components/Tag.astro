@@ -1,0 +1,11 @@
+---
+// Small uppercase label: "New" (skills added in the latest update) or "Contested" (sources 2+ tiers apart).
+interface Props { kind: "new" | "contested"; }
+const { kind } = Astro.props;
+---
+<span class:list={["tag", kind]}>{kind === "new" ? "New" : "Contested"}</span>
+<style>
+  .tag { display: inline-block; flex: none; font: 600 10px/1.4 var(--cond); letter-spacing: .12em; text-transform: uppercase; padding: 1px 5px; border: 1px solid; white-space: nowrap; }
+  .new { color: #8fd0ff; border-color: #2c5774; }
+  .contested { color: var(--gC); border: 1px dashed currentColor; }
+</style>

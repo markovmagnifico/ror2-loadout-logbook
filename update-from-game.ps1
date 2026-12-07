@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2",
   [string]$AssetRipper = "C:\Users\alex\Tools\AssetRipper_2.0.0\app\AssetRipper.GUI.Free.exe",
   [int]$Port = 5781
@@ -6,7 +6,7 @@ param(
 # Re-extracts game facts (skill names/descriptions/cooldowns, base stats, item rarities) and icons from a local
 # Risk of Rain 2 install, using AssetRipper in headless mode. Read-only against the game: it builds small
 # hard-linked "stage" folders so AssetRipper only loads the bundles we need, then deletes those links.
-# Writes: assets\skills, assets\portraits, assets\items, gamedata\*.json.  Afterwards run build.ps1.
+# Writes: assets\skills, assets\portraits, assets\items, gamedata\*.json.  Afterwards run tools\export-site-data.ps1.
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot; $tools = "$root\tools"; $work = "$tools\.work"
 $data = "$GameDir\Risk of Rain 2_Data"; $bundleDir = "$data\StreamingAssets\aa\StandaloneWindows64"
@@ -61,7 +61,7 @@ try {
 
   # 5. publish indexes into gamedata
   "skills_index.json", "bodies_index.json", "items_index.json" | ForEach-Object { Copy-Item "$work\$_" "$root\gamedata\$_" -Force }
-  "game data updated. Run .\build.ps1 to rebuild the page."
+  "game data updated. Run .\tools\export-site-data.ps1, then npm run build to check the site."
 } finally {
   if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
   # the stage folders only contain hard links; removing them never touches the game install

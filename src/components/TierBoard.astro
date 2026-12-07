@@ -1,0 +1,60 @@
+---
+// Item tier list: a narrow grade column and a wrap of item icons per grade.
+// `who` re-grades for one survivor (▲ ▼ = moved from the general grade, gold outline = core pick).
+// Every row is always rendered (empty ones hidden) so the Items page can re-grade in the browser by moving icons.
+import Chip from "./Chip.astro";
+import Icon from "./Icon.astro";
+import { GRADES, ADJ, gradeFor, moveFor, url } from "../lib/data.js";
+interface Props { items: any[]; who?: string; label: string; }
+const { items, who = "", label } = Astro.props;
+const rows = [...GRADES, ""].map(g => [g, items.filter(it => (gradeFor(it, who) || "") === g)]);
+const tip = it => {
+  const a = who && ADJ[who]?.[it.n];
+  return [it.n, a ? `${who}: ${a.w}` : it.why, !a && it.contested ? "Contested: rankings disagree" : ""].filter(Boolean).join(" · ");
+};
+const state = it => {
+  const a = who && ADJ[who]?.[it.n], m = moveFor(it, who);
+  return { m, core: !!(a && !m && a.d !== "x"), thin: !a && it.nsrc <= 1 };
+};
+---
+<div class="tboard" role="list" aria-label={label}>
+  {rows.map(([g, list]) => (
+    <div class="trow" data-row={g} role="listitem" hidden={list.length === 0}>
+      <div class="tlab">{g ? <Chip g={g} size="xl" /> : <span class="ung">Not<br />graded</span>}</div>
+      <div class="tcell">
+        {list.map(it => { const s = state(it); return (
+          <a class:list={["ti", s.m, { core: s.core, thin: s.thin }]} href={url(`items/${it.slug}/`)} title={tip(it)}
+             data-slug={it.slug} data-c={it.c} data-base={it.base || ""} data-n={it.n.toLowerCase()} data-p={(it.pickup || "").toLowerCase()} data-why={it.why} data-contested={it.contested ? "1" : undefined} data-nsrc={it.nsrc}>
+            <Icon src={it.icon} label={it.n} size={48} rar={it.rar} frame="item" alt />
+            <i class="arw" aria-hidden="true">{s.m === "up" ? "▲" : s.m === "down" ? "▼" : ""}</i>
+            <span class="tn" aria-hidden="true">{it.n}</span>
+          </a>
+        ); })}
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .tboard { border: 1px solid var(--line); background: var(--panel); }
+  .trow { display: grid; grid-template-columns: 76px minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .trow:first-child, .trow[hidden] + .trow { border-top: none; }
+  .trow:not([hidden]) ~ .trow:not([hidden]) { border-top: 1px solid var(--line); }
+  .tlab { display: flex; align-items: center; justify-content: center; padding: var(--s2); background: var(--panel-2); }
+  .ung { font: 600 11px/1.3 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); text-align: center; }
+  .tcell { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: var(--s2) var(--s3); min-height: 64px; }
+  .ti { position: relative; display: block; text-decoration: none; }
+  .ti:hover :global(.ico), .ti:focus-visible :global(.ico) { filter: brightness(1.25); }
+  .ti.thin :global(.ico) { opacity: .62; }
+  .ti.thin:hover :global(.ico), .ti.thin:focus-visible :global(.ico) { opacity: 1; }
+  .ti.core :global(.ico) { box-shadow: 0 0 0 2px var(--gold); }
+  .tn { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); z-index: 5; display: none; pointer-events: none; white-space: nowrap; background: #05080c; border: 1px solid var(--line-2); padding: 2px 6px; font: 600 12px var(--cond); }
+  .ti:hover .tn, .ti:focus-visible .tn { display: block; }
+  .arw { position: absolute; right: -3px; top: -5px; font-style: normal; font-size: 11px; line-height: 1; padding: 1px 2px; background: #05080c; }
+  .arw:empty { display: none; }
+  .ti.up .arw { color: var(--up); }
+  .ti.down .arw { color: var(--gD); }
+  @media (max-width: 720px) {
+    .trow { grid-template-columns: 52px minmax(0, 1fr); }
+    .tcell { padding: var(--s2); }
+  }
+</style>

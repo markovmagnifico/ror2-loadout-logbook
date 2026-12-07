@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Chip from "../components/Chip.astro";
+import Tag from "../components/Tag.astro";
+import { GRADES, GLABEL, GMEANING, SKILLS_REVIEWED, REPO, url } from "../lib/data.js";
+---
+<Base title="About · Loadout Logbook" description="How to read the Loadout Logbook's grades, where they come from, and how to suggest a change." path="about/" tab="a">
+  <article class="wrap about gold-links">
+    <div class="kicker">Risk of Rain 2</div>
+    <h1 class="page-title">About</h1>
+    <p class="lead">A fan-made guide to what to run on every survivor: each loadout slot graded, an item tier list for each kit, and a short game plan. Grades are community consensus as of {SKILLS_REVIEWED}, not developer data, and every run is different. Use them as a starting point.</p>
+
+    <SectionHeading>How to read it</SectionHeading>
+    <dl class="rows">
+      {GRADES.map(g => <div><dt><Chip g={g} /></dt><dd><b>{GLABEL[g]}</b> · {GMEANING[g]}</dd></div>)}
+      <div><dt><Tag kind="new" /></dt><dd>Added in the October 2026 update; opinion is still settling.</dd></div>
+      <div><dt><Tag kind="contested" /></dt><dd>Players or rankers disagree by two or more tiers. Read the note before trusting the grade.</dd></div>
+      <div><dt>Skill grades</dt><dd>Compare the options <b>within one slot</b>: an S skill is the pick for that slot, not necessarily stronger than an S skill on another survivor.</dd></div>
+      <div><dt>Item grades</dt><dd>Just the letter: S is the strongest, D the weakest. Survivor pages re-grade items for that kit.</dd></div>
+      <div><dt>Faded item icons</dt><dd>The item&rsquo;s general grade rests on a single ranking (or none), so treat it as one opinion. Item pages say how many rankings back each grade.</dd></div>
+      <div><dt>▲ ▼ on items</dt><dd>When a survivor is picked on the Items page, arrows mark items that are better or worse than usual for that kit.</dd></div>
+    </dl>
+
+    <SectionHeading>Where the grades come from</SectionHeading>
+    <p>Survivor guides and loadout videos, item tier-list videos (2022–2026), the Risk of Rain 2 wiki and r/riskofrain threads. General item grades are the median of independent rankings. Some survivor item picks are inferred from the kit (proc coefficients, mechanics) and are labelled as such. Every source is listed at the bottom of the <a href={url()}>home page</a>.</p>
+
+    <SectionHeading>Disagree with a grade? Found a bug?</SectionHeading>
+    <p>Open an issue on GitHub: <a href={`${REPO}/issues/new?template=grade.yml`} target="_blank" rel="noopener">suggest a grade change</a> or <a href={`${REPO}/issues/new?template=bug.yml`} target="_blank" rel="noopener">report a bug</a>. A short reason, or a link to a guide or patch note, helps most.</p>
+
+    <SectionHeading>Keyboard</SectionHeading>
+    <dl class="rows">
+      <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next survivor</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Clear search, or back to the home page from a survivor</dd></div>
+    </dl>
+
+    <SectionHeading>Credits</SectionHeading>
+    <p>Risk of Rain 2, its art, icons and in-game text belong to Hopoo Games and Gearbox Software; this is an unofficial fan project. Thanks to the guide makers and tier-list creators listed in the sources. Code and commentary are MIT licensed: <a href={REPO} target="_blank" rel="noopener">source on GitHub</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .about { max-width: 880px; }
+  .about p { color: var(--muted); line-height: 1.6; }
+  .lead { color: var(--text) !important; font-size: 16px; }
+  .rows { margin: 0; border: 1px solid var(--line); background: var(--panel); }
+  .rows div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); }
+  .rows div:first-child { border-top: none; }
+  dt { display: flex; align-items: center; gap: 4px; color: var(--text); font-weight: 600; }
+  dd { margin: 0; }
+  dd b { color: var(--text); }
+  kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 3px; font: 600 12px var(--body); color: var(--text); text-align: center; }
+  @media (max-width: 600px) { .rows div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

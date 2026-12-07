@@ -1,0 +1,25 @@
+---
+// Square game icon with an optional rarity frame. Falls back to initials when the sprite is missing.
+// Size comes from `size`; a parent can override it responsively by setting --ico-size on a container.
+import { initials } from "../lib/data.js";
+interface Props { src?: string | null; label: string; size: number; rar?: string; alt?: boolean; lazy?: boolean; frame?: "thin" | "item" | "big"; }
+const { src, label, size, rar, alt = false, lazy = true, frame = "thin" } = Astro.props;
+---
+<span class:list={["ico", rar, frame]} style={`--sz:${size}px`}>
+  {src
+    ? <img src={src} alt={alt ? label : ""} width={size} height={size} loading={lazy ? "lazy" : undefined} decoding="async" />
+    : <span class="ab" aria-hidden={alt ? undefined : "true"}>{initials(label)}</span>}
+</span>
+<style>
+  .ico {
+    flex: none; display: grid; place-items: center; overflow: hidden;
+    width: var(--ico-size, var(--sz)); height: var(--ico-size, var(--sz));
+    background: linear-gradient(150deg, #2b3d57, #162231); border: 1px solid var(--line-2);
+  }
+  .ico img { width: 100%; height: 100%; object-fit: cover; }
+  .ab { font: 700 calc(var(--ico-size, var(--sz)) * .32) var(--cond); color: #cfd9e4; }
+  .item { background: #0d141e; border-width: 2px; }
+  .big { background: #0d141e; border-width: 3px; }
+  .r0 { border-color: var(--r0); } .r1 { border-color: var(--r1); } .r2 { border-color: var(--r2); } .r3 { border-color: var(--r3); }
+  .r4 { border-color: var(--r4); } .rv { border-color: var(--rv); } .re { border-color: var(--re); }
+</style>

@@ -1,0 +1,123 @@
+---
+// The skills tier board: one row per loadout slot, options placed in their grade column (grades compare within a slot).
+// Click a card to open its details under the row. Slots with a single option are listed underneath as "Fixed slots".
+import Chip from "./Chip.astro";
+import Icon from "./Icon.astro";
+import Tag from "./Tag.astro";
+import SkillDetail from "./SkillDetail.astro";
+import { GRADES, GLABEL } from "../lib/data.js";
+interface Props { c: any; }
+const { c } = Astro.props;
+const choice = c.slots.filter(s => s.opts.length > 1);
+const fixed = c.slots.filter(s => s.opts.length === 1);
+---
+{choice.length > 0 ? (
+  <div class="board">
+    <div class="brow hdr" aria-hidden="true">
+      <div class="lab"></div>
+      {GRADES.map(g => <div class="cell"><Chip g={g} size="lg" /><span>{GLABEL[g]}</span></div>)}
+    </div>
+    {choice.map((s, r) => (
+      <div class="brow">
+        <div class="lab"><span class="slot">{s.slot}</span>{s.note && <small>{s.note}</small>}</div>
+        {GRADES.map(g => (
+          <div class:list={["cell", g]} data-g={g}>
+            {s.opts.map((o, i) => o.g === g && (
+              <button type="button" class="card" aria-expanded="false" aria-controls={`d${r}-${i}`}>
+                <Icon src={o.icon} label={o.name} size={40} />
+                <span class="txt"><b>{o.name}</b>{o.isNew && <span class="fls"><Tag kind="new" /></span>}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+        <div class="details" hidden>{s.opts.map((o, i) => <SkillDetail o={o} id={`d${r}-${i}`} />)}</div>
+      </div>
+    ))}
+  </div>
+) : (
+  <div class="board list">
+    {fixed.map(s => (
+      <div class="lrow"><div class="lab"><span class="slot">{s.slot}</span></div><SkillDetail o={s.opts[0]} open showGrade={false} /></div>
+    ))}
+  </div>
+)}
+{choice.length > 0 && fixed.length > 0 && (
+  <div class="fixed">
+    <span class="flab">Fixed slots</span>
+    {fixed.map(s => { const o = s.opts[0]; return (
+      <span class="f" title={o.desc || o.meta}>
+        <Icon src={o.icon} label={o.name} size={28} />
+        <span><span class="flab">{s.slot}</span><b>{o.name}</b></span>
+      </span>
+    ); })}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll(".board").forEach(board => board.addEventListener("click", e => {
+    const card = (e.target as HTMLElement).closest<HTMLButtonElement>(".card");
+    if (!card) return;
+    const row = card.closest(".brow")!;
+    const panel = document.getElementById(card.getAttribute("aria-controls")!)!;
+    const wasOpen = card.getAttribute("aria-expanded") === "true";
+    row.querySelectorAll(".card").forEach(x => x.setAttribute("aria-expanded", "false"));
+    row.querySelectorAll(".detail").forEach(x => x.classList.remove("show"));
+    if (!wasOpen) { card.setAttribute("aria-expanded", "true"); panel.classList.add("show"); }
+    row.querySelector<HTMLElement>(".details")!.hidden = wasOpen;
+  }));
+</script>
+
+<style>
+  .board { border: 1px solid var(--line); background: var(--panel); }
+  .brow { display: grid; grid-template-columns: 128px repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .brow:first-child { border-top: none; }
+  .cell { padding: var(--s2); border-left: 1px solid var(--line); min-height: 68px; display: flex; flex-direction: column; gap: 6px; }
+  .lab { padding: var(--s3); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .slot { font: 600 12px var(--cond); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .lab small { font: 12px/1.35 var(--body); color: var(--faint); }
+  .hdr .cell { min-height: 0; flex-direction: row; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); font: 600 12px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cell.S { background: rgba(232, 193, 90, .045); }
+  .cell.D { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(217, 97, 90, .035) 10px 20px); }
+
+  .card { display: flex; align-items: center; gap: var(--s2); width: 100%; padding: 6px; text-align: left; cursor: pointer; background: var(--panel-2); border: 1px solid var(--line); }
+  .card:hover { border-color: var(--muted); background: var(--panel-3); }
+  .card[aria-expanded="true"] { border-color: var(--gold); background: var(--panel-3); }
+  .card:focus-visible { outline-offset: -2px; }
+  .txt { min-width: 0; }
+  .card b { display: block; font: 600 15px/1.15 var(--cond); letter-spacing: .02em; overflow-wrap: break-word; hyphens: auto; }
+  .fls { display: flex; gap: 4px; margin-top: 3px; }
+  .cell.D .card { opacity: .6; }
+  .cell.D .card:hover, .cell.D .card[aria-expanded="true"] { opacity: 1; }
+
+  .details { grid-column: 1 / -1; border-top: 1px dashed var(--line-2); background: var(--panel-2); padding: var(--s4) var(--s5) var(--s5) 140px; }
+
+  .list .lrow { display: grid; grid-template-columns: 128px minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .list .lrow:first-child { border-top: none; }
+  .list .lrow > :global(.detail) { padding: var(--s3); border-left: 1px solid var(--line); }
+
+  .fixed { margin-top: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--line); background: var(--panel); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); }
+  .flab { display: block; font: 600 10px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .f { display: flex; align-items: center; gap: var(--s2); }
+  .f b { font: 600 14px var(--cond); letter-spacing: .02em; }
+
+  @media (max-width: 1000px) {
+    .brow { grid-template-columns: 96px repeat(5, minmax(0, 1fr)); }
+    .card { padding: 5px; gap: 6px; --ico-size: 32px; }
+    .card b { font-size: 14px; }
+    .hdr .cell { padding: var(--s2); gap: 6px; font-size: 11px; letter-spacing: .06em; }
+    .details { padding-left: var(--s4); }
+  }
+  @media (max-width: 900px) {
+    /* stacked: one block per slot, a grade chip beside each group */
+    .brow, .list .lrow { grid-template-columns: 1fr; }
+    .hdr { display: none; }
+    .lab { background: var(--panel-2); padding: var(--s2) var(--s3); }
+    .cell { border-left: none; min-height: 0; padding: var(--s2) var(--s3) var(--s2) 46px; position: relative; }
+    .cell:empty { display: none; }
+    .cell::before { content: attr(data-g); position: absolute; left: var(--s3); top: calc(var(--s2) + 13px); width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; padding-top: .06em; font: 700 13px/1 var(--cond); border: 1px solid currentColor; }
+    .cell.S::before { color: var(--gS); } .cell.A::before { color: var(--gA); } .cell.B::before { color: var(--gB); } .cell.C::before { color: var(--gC); } .cell.D::before { color: var(--gD); }
+    .card b { overflow-wrap: normal; }
+    .details { padding: var(--s3); }
+    .list .lrow > :global(.detail) { border-left: none; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+// In-game text and community take for one skill option.
+import Chip from "./Chip.astro";
+import Icon from "./Icon.astro";
+import Tag from "./Tag.astro";
+interface Props { o: any; id?: string; open?: boolean; showGrade?: boolean; }
+const { o, id, open = false, showGrade = true } = Astro.props;
+---
+<div class:list={["detail", { show: open }]} id={id} role={id ? "region" : undefined} aria-label={id ? o.name : undefined}>
+  <Icon src={o.icon} label={o.name} size={72} />
+  <div class="body">
+    <h3>{showGrade && <Chip g={o.g} size="lg" />}<span>{o.name}</span>{o.isNew && <Tag kind="new" />}</h3>
+    {o.meta && <div class="meta">{o.meta}</div>}
+    {o.desc && <><div class="lbl">In-game</div><div class="ingame">{o.desc}</div></>}
+    {o.text && <><div class="lbl">Community take</div><p class="take">{o.text}</p></>}
+  </div>
+</div>
+<style>
+  .detail { display: none; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s4); align-items: start; }
+  .detail.show { display: grid; }
+  h3 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); font: 600 22px/1.15 var(--cond); letter-spacing: .02em; }
+  .meta { font: 12.5px var(--mono); color: var(--muted); margin: var(--s1) 0 0; }
+  .lbl { font: 600 10px var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--faint); margin: var(--s3) 0 2px; }
+  .ingame { color: var(--soft); border-left: 2px solid var(--line-2); padding-left: var(--s3); max-width: 80ch; }
+  .take { margin: 0; max-width: 80ch; }
+  @media (max-width: 900px) {
+    .detail { grid-template-columns: 48px minmax(0, 1fr); gap: var(--s3); --ico-size: 48px; }
+    h3 { font-size: 19px; }
+  }
+</style>

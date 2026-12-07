@@ -1,10 +1,9 @@
-param([string]$Items = "$PSScriptRoot\..\src\items.js")
+﻿param([string]$Items = "$PSScriptRoot\..\src\data\items.json")
 # Keeps survivor adjustments consistent with the general grades after those change:
 # direction "u" (better on this survivor) is never graded below the general grade, "d" never above it. If the general
 # grade has caught up with the survivor grade, the item simply matches it (no longer shown as better/worse).
 $u = New-Object Text.UTF8Encoding $false
-$t = [IO.File]::ReadAllText((Resolve-Path $Items), $u); $hdr = $t.Substring(0, $t.IndexOf('const ITEMDATA'))
-$j = $t.Substring($t.IndexOf('{')).TrimEnd().TrimEnd(';') | ConvertFrom-Json
+$j = [IO.File]::ReadAllText((Resolve-Path $Items), $u) | ConvertFrom-Json
 $ord = 'SABCD'; $n = 0
 foreach ($sv in $j.surv.PSObject.Properties) {
   foreach ($row in $sv.Value) {
@@ -16,4 +15,4 @@ foreach ($sv in $j.surv.PSObject.Properties) {
   }
 }
 "adjusted: $n"
-[IO.File]::WriteAllText((Resolve-Path $Items), $hdr + "const ITEMDATA = " + ($j | ConvertTo-Json -Depth 6 -Compress) + ";`n", $u)
+[IO.File]::WriteAllText((Resolve-Path $Items), ($j | ConvertTo-Json -Depth 6 -Compress), $u); node "$PSScriptRoot\..\scripts\format-items.mjs"

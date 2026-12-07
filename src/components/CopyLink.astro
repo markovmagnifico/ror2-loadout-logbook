@@ -1,0 +1,8 @@
+---
+// "Copy link" button next to a page title; the click handler lives in the Base layout.
+---
+<button type="button" class="cpl" data-copy title="Copy a link to this page">Copy link</button>
+<style>
+  .cpl { font: 600 11px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--line-2); padding: 5px 10px; cursor: pointer; }
+  .cpl:hover, .cpl:global(.ok) { color: var(--gold); border-color: var(--gold); }
+</style>

@@ -1,0 +1,181 @@
+---
+import Base from "../layouts/Base.astro";
+import BarExtras from "../components/BarExtras.astro";
+import Chip from "../components/Chip.astro";
+import Icon from "../components/Icon.astro";
+import Tag from "../components/Tag.astro";
+import { SURV, ITEMS, COLS, DLC_GROUPS, GRADES, GLABEL, GMEANING, ORDER, colOf, url } from "../lib/data.js";
+import sourcesGeneral from "../data/sources_general.html?raw";
+import sourcesReddit from "../data/sources_reddit.html?raw";
+
+const groups = DLC_GROUPS.map(g => [g, SURV.filter(c => c.dlcGroup === g)]).filter(([, l]) => l.length);
+const cells = c => {
+  const by = Object.fromEntries(COLS.map(k => [k, []]));
+  c.slots.forEach(s => by[colOf(s.slot)].push(s));
+  return COLS.map(k => [k, by[k]]);
+};
+const sorted = opts => [...opts].sort((a, b) => ORDER[a.g] - ORDER[b.g]);
+const searchText = c => [c.name, ...c.slots.flatMap(s => s.opts.map(o => o.name))].join(" | ").toLowerCase();
+---
+<Base title="Risk of Rain 2 · Loadout Logbook" tab="s">
+  <BarExtras slot="bar" search={{ id: "q", placeholder: "Search survivors, skills or items" }} legend />
+  <div class="wrap">
+    <section class="intro">
+      <div>
+        <div class="kicker">Risk of Rain 2</div>
+        <h1 class="page-title">Loadout Logbook</h1>
+        <p class="lede">Pick a survivor to see every skill graded S to D, the items worth grabbing and how to play them. Grades reflect community consensus as of December 2026.</p>
+      </div>
+      <dl class="keybox">
+        {GRADES.map(g => <><dt><Chip g={g} /></dt><dd><b>{GLABEL[g]}</b> · {GMEANING[g]}</dd></>)}
+        <dt><Tag kind="new" /></dt><dd>Added in the Oct 2026 update; opinion still settling</dd>
+      </dl>
+    </section>
+
+    <div class="ihits" id="ihits" hidden>
+      <span class="hl">Items</span>
+      {ITEMS.filter(it => it.base).map(it => (
+        <a class="ih" href={url(`items/${it.slug}/`)} data-n={it.n.toLowerCase()} hidden>
+          <Icon src={it.icon} label={it.n} size={28} rar={it.rar} frame="item" />
+          <span>{it.n}</span><Chip g={it.base} size="sm" />
+        </a>
+      ))}
+    </div>
+
+    <table class="matrix">
+      <thead><tr><th scope="col">Survivor</th>{COLS.map(k => <th scope="col">{k}</th>)}</tr></thead>
+      {groups.map(([g, list]) => (
+        <tbody>
+          <tr class="grp"><th colspan="7" scope="rowgroup">{g}</th></tr>
+          {list.map(c => (
+            <tr class="row" data-q={searchText(c)}>
+              <td>
+                <div class="who">
+                  <Icon src={c.portrait} label={c.name} size={44} />
+                  <div><a class="wl" href={url(c.slug + "/")}>{c.name}</a><small>{c.dlc.replace(/\s*\(.*\)/, "")}</small></div>
+                </div>
+              </td>
+              {cells(c).map(([k, slots]) => (
+                <td data-c={k}>
+                  {slots.map(s => (
+                    <>
+                      {k === "Other" && <div class="slotlab">{s.slot}</div>}
+                      {sorted(s.opts).map(o => (
+                        <div class:list={["mo", o.g]}>
+                          <Icon src={o.icon} label={o.name} size={22} />
+                          <Chip g={o.g} size="xs" />
+                          <span class="nm">{o.name}</span>
+                          {o.isNew && <Tag kind="new" />}
+                        </div>
+                      ))}
+                    </>
+                  ))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+    <p class="none" id="none" hidden>No survivor or skill matches. Item matches, if any, are listed above.</p>
+
+    <section class="sources gold-links">
+      <h2>Sources</h2>
+      <Fragment set:html={sourcesGeneral} />
+      <details><summary>r/riskofrain threads used (33)</summary><Fragment set:html={sourcesReddit} /></details>
+      <p>Heretic isn't listed because she can't be picked from the character menu.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const q = document.getElementById("q") as HTMLInputElement;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>("tr.row")];
+  const hits = [...document.querySelectorAll<HTMLAnchorElement>(".ih")];
+  const box = document.getElementById("ihits")!;
+  const none = document.getElementById("none")!;
+
+  function filter() {
+    const s = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) { const ok = !s || r.dataset.q!.includes(s); r.hidden = !ok; if (ok) shown++; }
+    document.querySelectorAll("tbody").forEach(tb => { tb.hidden = !tb.querySelector("tr.row:not([hidden])"); });
+    let n = 0;
+    for (const a of hits) { const ok = s.length >= 2 && n < 14 && a.dataset.n!.includes(s); a.hidden = !ok; if (ok) n++; }
+    box.hidden = n === 0;
+    none.hidden = shown > 0;
+  }
+  q.addEventListener("input", filter);
+  if (q.value) filter();
+
+  // whole row is clickable; the name link stays the real (keyboard / middle-click) target
+  document.querySelector(".matrix")!.addEventListener("click", e => {
+    const t = e.target as HTMLElement;
+    if (t.closest("a")) return;
+    const r = t.closest<HTMLTableRowElement>("tr.row");
+    if (r) location.href = r.querySelector<HTMLAnchorElement>("a.wl")!.href;
+  });
+  if (new URLSearchParams(location.search).get("focus") === "search") q.focus();
+</script>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s5); align-items: start; margin-bottom: var(--s5); }
+  .lede { color: var(--soft); max-width: 72ch; }
+  .keybox { margin: 0; background: var(--panel); border: 1px solid var(--line); padding: var(--s3) var(--s4); display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s3); align-items: center; font-size: 12.5px; color: var(--muted); }
+  .keybox dt { display: flex; }
+  .keybox dd { margin: 0; }
+  .keybox b { color: var(--text); font-weight: 600; }
+
+  .ihits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0 0 var(--s4); padding: 10px var(--s3); border: 1px solid var(--line); background: var(--panel); }
+  .hl, .slotlab { font: 600 10px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .hl { margin-right: 6px; }
+  .ih { display: flex; align-items: center; gap: var(--s2); padding: 4px var(--s2) 4px 4px; border: 1px solid var(--line); text-decoration: none; font-size: 13px; }
+  .ih:hover { border-color: var(--gold); }
+
+  .matrix { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+  .matrix thead th { position: sticky; top: var(--bar-h); z-index: 5; background: var(--panel-2); text-align: left; font: 600 11px var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line-2); }
+  .matrix td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .grp th { background: var(--bg); text-align: left; font: 600 11px var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--faint); padding: var(--s4) var(--s3) var(--s2); }
+  .row { cursor: pointer; }
+  .row:hover td { background: var(--panel-2); }
+  .who { display: flex; gap: var(--s3); align-items: center; min-width: 190px; }
+  .wl { display: block; font: 600 17px var(--cond); letter-spacing: .03em; text-decoration: none; }
+  .row:hover .wl { color: var(--gold); }
+  .who small { display: block; color: var(--faint); font-size: 11.5px; }
+  .matrix td:last-child { min-width: 190px; }
+  .mo { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 13px; line-height: 1.25; }
+  .mo.S .nm { font-weight: 600; color: var(--text); }
+  .mo.B .nm, .mo.C .nm { color: var(--muted); }
+  .mo.D .nm { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--gD); }
+  .mo.O .nm { color: var(--faint); }
+  .slotlab { margin-top: 4px; }
+  .none { color: var(--muted); margin-top: var(--s3); }
+
+  .sources { margin-top: var(--s7); background: var(--panel); border: 1px solid var(--line); padding: var(--s4) var(--s5); color: var(--muted); font-size: 13px; }
+  .sources h2 { margin: 0 0 var(--s2); font: 700 14px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
+  .sources :global(li) { margin: 3px 0; }
+  .sources summary { cursor: pointer; color: var(--text); margin-top: var(--s3); }
+
+  @media (max-width: 1100px) {
+    /* the matrix becomes one card per survivor: two slot columns, then one on phones */
+    .matrix thead { display: none; }
+    .matrix, .matrix tbody, .matrix tr, .matrix td, .grp th { display: block; width: 100%; }
+    .matrix tbody[hidden] { display: none; }
+    .matrix td { border: none; padding: 2px var(--s4); }
+    .matrix td:empty { display: none; }
+    .matrix td:last-child { min-width: 0; }
+    .row { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: var(--s4); border-bottom: 1px solid var(--line); padding: var(--s3) 0; }
+    .row[hidden] { display: none !important; }
+    .row td:first-child { grid-column: 1 / -1; padding-bottom: var(--s2); }
+    .matrix td[data-c] { display: grid; grid-template-columns: 76px 1fr; align-items: start; }
+    .matrix td[data-c]::before { content: attr(data-c); font: 600 10px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); padding-top: 6px; }
+    .matrix td[data-c] > * { grid-column: 2; }
+    .matrix td[data-c="Other"] { display: block; }
+    .matrix td[data-c="Other"]::before { content: none; }
+    .matrix td[data-c]:empty { display: none; }
+    .who { min-width: 0; }
+    .grp th { padding-left: var(--s4); }
+  }
+  @media (max-width: 1000px) { .intro { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+</style>

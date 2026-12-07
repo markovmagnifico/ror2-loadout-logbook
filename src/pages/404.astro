@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/data.js";
+---
+<Base title="Page not found · Loadout Logbook" tab="">
+  <div class="wrap gold-links">
+    <div class="kicker">Risk of Rain 2</div>
+    <h1 class="page-title">Page not found</h1>
+    <p class="notice">That link doesn&rsquo;t match a page here (it may have been renamed).</p>
+    <p>Try the <a href={url()}>survivors</a> or the <a href={url("items/")}>items</a>.</p>
+  </div>
+</Base>

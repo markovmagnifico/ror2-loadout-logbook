@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import BarExtras from "../../components/BarExtras.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import Chip from "../../components/Chip.astro";
+import Icon from "../../components/Icon.astro";
+import Tag from "../../components/Tag.astro";
+import CopyLink from "../../components/CopyLink.astro";
+import { ITEMS, SURV, ADJ, ORDER, CATNAME, gradeFor, sourceNote, url } from "../../lib/data.js";
+
+export function getStaticPaths() {
+  return ITEMS.map(it => ({ params: { item: it.slug }, props: { it } }));
+}
+const { it } = Astro.props;
+const per = SURV.map(c => ({ c, a: ADJ[c.name]?.[it.n] })).filter(x => x.a);
+const better = per.filter(x => !it.base || ORDER[x.a.g] < ORDER[it.base] || (x.a.g === it.base && x.a.g === "S"));
+const worse = per.filter(x => it.base && ORDER[x.a.g] > ORDER[it.base]);
+const same = per.filter(x => !better.includes(x) && !worse.includes(x));
+const lists = [["Better on", better], ["Worse on", worse], ["Also noted for", same]].filter(([, l]) => l.length);
+const kicker = [CATNAME[it.c], it.equipment && it.cd > 0 ? `Cooldown ${it.cd}s` : ""].filter(Boolean).join(" · ");
+const desc = it.base ? `${it.n}: ${it.base} tier in general. ${it.why}` : `${it.n}: ${it.pickup}`;
+---
+<Base title={`${it.n} · Loadout Logbook`} description={desc} path={`items/${it.slug}/`} image={it.iconLg} imageAlt={it.n} tab="i">
+  <BarExtras slot="bar" crumbs={{ back: ["All items", url("items/")], here: it.n }} />
+  <article class="wrap">
+    <header class="ihead">
+      <Icon src={it.iconLg} label={it.n} size={112} rar={it.rar} frame="big" lazy={false} />
+      <div>
+        <div class="kicker">{kicker}</div>
+        <div class="title"><h1>{it.n}</h1><CopyLink /></div>
+        {it.base ? (
+          <>
+            <p class="grade"><Chip g={it.base} size="lg" /><b>In general</b>{it.why && <span class="why">{it.why}</span>}</p>
+            <p class="nsrc">{it.contested && <Tag kind="contested" />}<span>{sourceNote(it)}</span></p>
+          </>
+        ) : <p class="grade"><Chip g={null} size="lg" /><b>Not graded yet</b></p>}
+        {it.pickup && <p class="pickup">{it.pickup}</p>}
+      </div>
+    </header>
+    {it.desc && <section><div class="lbl">In-game</div><p class="ingame">{it.desc}</p></section>}
+
+    <SectionHeading note="Grade for each survivor's kit">By survivor</SectionHeading>
+    <ul class="strip">
+      {SURV.map(c => { const g = gradeFor(it, c.name); return (
+        <li><a class:list={["sg", { ungraded: !g }]} href={url(c.slug + "/")} title={`${c.name}: ${g || "not graded"}`}>
+          <Icon src={c.portrait} label={c.name} size={34} alt /><Chip g={g} size="sm" />
+        </a></li>
+      ); })}
+    </ul>
+
+    {lists.map(([title, list]) => (
+      <section>
+        <SectionHeading>{title}</SectionHeading>
+        <div class="wlist">
+          {list.map(({ c, a }) => (
+            <a class="wrow" href={url(c.slug + "/")}>
+              <Icon src={c.portrait} label={c.name} size={40} />
+              <div>
+                <div class="who"><Chip g={a.g} size="sm" /><b>{c.name}</b>{a.l && <small>with {a.l}</small>}{a.d === "x" && <Tag kind="contested" />}</div>
+                <p class="w">{a.w}</p>
+                <p class="basis">{a.b === "s" ? "Sourced" : "Inferred from the kit"}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .ihead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s5); align-items: start; margin-bottom: var(--s4); }
+  .title { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: var(--s1) 0 var(--s2); }
+  h1 { font: 700 40px/1 var(--cond); letter-spacing: .04em; text-transform: uppercase; }
+  .grade { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s1); }
+  .grade b { font: 600 15px var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+  .why { color: var(--soft); }
+  .why::before { content: "·"; margin-right: var(--s2); color: var(--faint); }
+  .nsrc { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s2); color: var(--faint); font-size: 12.5px; }
+  .pickup { margin: 0; color: var(--muted); }
+  .lbl { font: 600 11px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin: var(--s2) 0 4px; }
+  .ingame { max-width: 820px; margin: 0; background: var(--panel); border: 1px solid var(--line); padding: var(--s3); line-height: 1.5; }
+
+  .strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .sg { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; }
+  .sg:hover { border-color: var(--muted); }
+  .sg.ungraded { opacity: .45; }
+
+  .wlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s3); }
+  .wrow { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s3); align-items: start; padding: var(--s3); background: var(--panel); border: 1px solid var(--line); text-decoration: none; }
+  .wrow:hover { border-color: var(--muted); }
+  .who { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .who b { font: 600 16px/1.2 var(--cond); letter-spacing: .02em; }
+  .who small { font-size: 12px; color: var(--faint); }
+  .w { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--body-2); }
+  .basis { margin: 4px 0 0; font-size: 11px; letter-spacing: .04em; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    .ihead { grid-template-columns: 72px minmax(0, 1fr); gap: var(--s3); --ico-size: 72px; }
+    h1 { font-size: 30px; }
+    .wlist { grid-template-columns: 1fr; }
+  }
+</style>

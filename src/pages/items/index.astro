@@ -1,0 +1,137 @@
+---
+import Base from "../../layouts/Base.astro";
+import BarExtras from "../../components/BarExtras.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import TierBoard from "../../components/TierBoard.astro";
+import { ITEMS, SURV, ADJ, CATS, ECATS, CATS_ON, RAR, isEquipment, slug, url } from "../../lib/data.js";
+
+const regular = ITEMS.filter(it => !isEquipment(it)), equipment = ITEMS.filter(isEquipment);
+// survivor re-grades for the browser: { survivor: { itemSlug: [grade, why, direction] } }
+const adjBySlug = Object.fromEntries(Object.entries(ADJ).map(([s, m]) => [s, Object.fromEntries(Object.entries(m).map(([n, a]) => [slug(n), [a.g, a.w, a.d]]))]));
+const shown = list => list.filter(it => CATS_ON.includes(it.c)).length;
+const boards = [["items", "Items", regular], ["equipment", "Equipment", equipment]];
+---
+<Base title="Items · Loadout Logbook" description="Every Risk of Rain 2 item graded S to D, and re-graded for each survivor's kit." path="items/" tab="i">
+  <BarExtras slot="bar" search={{ id: "iq", placeholder: "Filter items" }} />
+  <div class="wrap">
+    <section class="intro">
+      <div>
+        <div class="kicker">Risk of Rain 2</div>
+        <h1 class="page-title">Items</h1>
+        <p class="lede">Every item graded S to D. Pick a survivor to see the list re-graded for their kit: arrows mark items that move up or down for them. Click any item for its in-game text and which survivors want it.</p>
+        <p class="sub">Faded icons rest on a single ranking (or none), so treat them as one opinion; each item page says how many rankings back it.</p>
+      </div>
+      <div class="panel">
+        <label class="lbl" for="who">Tier list for</label>
+        <select id="who">
+          <option value="">Everyone (general)</option>
+          {SURV.map(c => <option value={c.name}>{c.name}</option>)}
+        </select>
+        <fieldset><legend class="lbl">Items</legend>
+          <div class="fchips">{CATS.map(([k, v]) => <button type="button" class:list={["fchip", RAR[k]]} data-cat={k} aria-pressed={CATS_ON.includes(k) ? "true" : "false"}>{v}</button>)}</div>
+        </fieldset>
+        <fieldset><legend class="lbl">Equipment</legend>
+          <div class="fchips">{ECATS.map(([k, v]) => <button type="button" class:list={["fchip", RAR[k]]} data-cat={k} aria-pressed={CATS_ON.includes(k) ? "true" : "false"}>{v}</button>)}</div>
+        </fieldset>
+      </div>
+    </section>
+
+    <p class="whonote gold-links" id="whonote" hidden></p>
+    {boards.map(([id, title, list]) => (
+      <section class="board" data-board={id}>
+        <SectionHeading note={`${shown(list)} shown`}>{title}</SectionHeading>
+        <TierBoard items={list} label={`${title} tier list`} />
+      </section>
+    ))}
+    <p class="whonote" id="nomatch" hidden>No items match.</p>
+    <script is:inline type="application/json" id="adj" set:html={JSON.stringify(adjBySlug)}></script>
+    <script is:inline define:vars={{ catsOn: CATS_ON }}>
+      // hide off-by-default categories before first paint of the boards
+      document.querySelectorAll(".ti").forEach(t => { if (!catsOn.includes(t.dataset.c)) t.hidden = true; });
+    </script>
+  </div>
+</Base>
+
+
+<script>
+  const ADJ: Record<string, Record<string, [string, string, string]>> = JSON.parse(document.getElementById("adj")!.textContent!);
+  const ORDER: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+  const who = document.getElementById("who") as HTMLSelectElement;
+  const q = document.getElementById("iq") as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".fchip")];
+  const note = document.getElementById("whonote")!, nomatch = document.getElementById("nomatch")!;
+  const base = document.querySelector<HTMLAnchorElement>(".brand")!.getAttribute("href")!;
+  const params = new URLSearchParams(location.search);
+  if (params.get("who") && ADJ[params.get("who")!]) who.value = params.get("who")!;
+
+  function render() {
+    const w = who.value, s = q.value.trim().toLowerCase();
+    const on = new Set(chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.dataset.cat));
+    const adj = (w && ADJ[w]) || {};
+    let total = 0;
+    document.querySelectorAll<HTMLElement>("[data-board]").forEach(board => {
+      const rows = Object.fromEntries([...board.querySelectorAll<HTMLElement>(".trow")].map(r => [r.dataset.row, r]));
+      let n = 0;
+      board.querySelectorAll<HTMLAnchorElement>(".ti").forEach(t => {
+        const d = t.dataset, a = adj[d.slug!];
+        const g = a ? a[0] : d.base || "";
+        const move = a && d.base && a[0] !== d.base ? (ORDER[a[0]] < ORDER[d.base] ? "up" : "down") : "";
+        t.classList.toggle("up", move === "up"); t.classList.toggle("down", move === "down");
+        t.classList.toggle("core", !!a && !move && a[2] !== "x");
+        t.classList.toggle("thin", !a && +d.nsrc! <= 1);
+        t.querySelector(".arw")!.textContent = move === "up" ? "▲" : move === "down" ? "▼" : "";
+        t.title = [t.querySelector(".tn")!.textContent, a ? `${w}: ${a[1]}` : d.why, !a && d.contested ? "Contested: rankings disagree" : ""].filter(Boolean).join(" · ");
+        const cell = rows[g].querySelector(".tcell")!;
+        if (t.parentElement !== cell) cell.append(t);
+        const show = on.has(d.c) && (!s || d.n!.includes(s) || d.p!.includes(s));
+        t.hidden = !show; if (show) n++;
+      });
+      // keep each row in a stable order: category, then name (same order the server rendered)
+      Object.values(rows).forEach(r => {
+        const cell = r.querySelector(".tcell")!, list = [...cell.children] as HTMLElement[];
+        list.sort((x, y) => +x.dataset.i! - +y.dataset.i!).forEach(x => cell.append(x));
+        r.hidden = !list.some(x => !x.hidden);
+      });
+      board.hidden = n === 0;
+      board.querySelector("h2 small")!.textContent = `${n} shown`;
+      total += n;
+    });
+    nomatch.hidden = total > 0;
+    note.hidden = !w;
+    if (w) {
+      const page = base + w.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "/";
+      note.innerHTML = "";
+      note.append(`${w}: ${Object.keys(adj).length} items re-graded for this survivor. ▲ better on them than usual, ▼ worse, gold outline = core pick. `);
+      const link = document.createElement("a"); link.href = page; link.textContent = `Open ${w}'s page`; note.append(link);
+    }
+    const u = new URL(location.href);
+    if (w) u.searchParams.set("who", w); else u.searchParams.delete("who");
+    history.replaceState(null, "", u);
+  }
+  document.querySelectorAll<HTMLElement>(".ti").forEach((t, i) => (t.dataset.i = String(i)));
+  who.addEventListener("change", render);
+  q.addEventListener("input", render);
+  chips.forEach(c => c.addEventListener("click", () => { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true"); render(); }));
+  render();
+</script>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s5); align-items: start; }
+  .lede { color: var(--soft); max-width: 72ch; }
+  .sub { color: var(--muted); font-size: 13px; max-width: 72ch; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: var(--s3) var(--s4) var(--s2); display: grid; gap: var(--s2); }
+  .lbl { display: block; font: 600 11px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin: var(--s1) 0 2px; padding: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  select { background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); padding: 6px var(--s2); font-size: 14px; margin-bottom: var(--s1); }
+  .fchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s1); }
+  .fchip { background: transparent; border: 1px solid var(--line-2); color: var(--faint); padding: 4px 10px; font: 600 12px var(--cond); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .fchip:hover { color: var(--muted); }
+  .fchip[aria-pressed="true"] { color: var(--text); background: var(--panel-2); }
+  .fchip[aria-pressed="true"].r0 { border-color: var(--r0); } .fchip[aria-pressed="true"].r1 { border-color: var(--r1); }
+  .fchip[aria-pressed="true"].r2 { border-color: var(--r2); } .fchip[aria-pressed="true"].r3 { border-color: var(--r3); }
+  .fchip[aria-pressed="true"].r4 { border-color: var(--r4); } .fchip[aria-pressed="true"].rv { border-color: var(--rv); }
+  .fchip[aria-pressed="true"].re { border-color: var(--re); }
+  .whonote { color: var(--muted); font-size: 13.5px; margin: var(--s5) 0 0; }
+  .board :global(h2) { margin-top: var(--s6); }
+  @media (max-width: 1000px) { .intro { grid-template-columns: 1fr; } }
+</style>

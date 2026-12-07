@@ -1,0 +1,24 @@
+---
+// Boxed letter grade. One component, a fixed set of sizes, so the letter is always centred the same way.
+import { GLABEL } from "../lib/data.js";
+interface Props { g: string | null; size?: "xs" | "sm" | "md" | "lg" | "xl"; }
+const { g, size = "md" } = Astro.props;
+const grade = g || "O";
+---
+<span class:list={["chip", grade, size]} title={GLABEL[grade]} aria-label={grade === "O" ? "Not graded" : `Grade ${grade}`}>{grade === "O" ? "–" : grade}</span>
+<style>
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: var(--sz); height: var(--sz); border: 1px solid currentColor;
+    font: 700 var(--fs)/1 var(--cond); letter-spacing: 0; text-transform: none;
+    padding-top: .06em; /* Bahnschrift caps sit slightly high in their box */
+  }
+  .xs { --sz: 18px; --fs: 11px; }
+  .sm { --sz: 20px; --fs: 12px; }
+  .md { --sz: 22px; --fs: 13px; }
+  .lg { --sz: 26px; --fs: 15px; }
+  .xl { --sz: 38px; --fs: 22px; border-width: 2px; }
+  .S { color: var(--gS); } .A { color: var(--gA); } .B { color: var(--gB); } .C { color: var(--gC); } .D { color: var(--gD); }
+  .O { color: var(--faint); border-style: dashed; }
+  @media (max-width: 720px) { .xl { --sz: 30px; --fs: 17px; } }
+</style>

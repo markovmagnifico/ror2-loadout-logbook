@@ -1,0 +1,34 @@
+---
+// One item graded for a survivor: icon, grade, how it moved from the general grade, and why.
+import Chip from "./Chip.astro";
+import Icon from "./Icon.astro";
+import Tag from "./Tag.astro";
+import { url } from "../lib/data.js";
+interface Props { it: any; a: any; move: string; boxed?: boolean; }
+const { it, a, move, boxed = false } = Astro.props;
+---
+<a class:list={["pick", { boxed }]} href={url(`items/${it.slug}/`)}>
+  <Icon src={it.icon} label={it.n} size={44} rar={it.rar} frame="item" />
+  <div>
+    <div class="t">
+      <Chip g={a.g} size="sm" /><b>{it.n}</b>
+      {move && <span class:list={["mv", move]}>{move === "up" ? "▲" : "▼"} from {it.base}</span>}
+      {a.d === "x" && <Tag kind="contested" />}
+    </div>
+    <p class="w">{a.w}</p>
+    {a.l && <p class="ln">With {a.l}</p>}
+  </div>
+</a>
+<style>
+  .pick { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s3); align-items: start; text-decoration: none; }
+  .pick + .pick { margin-top: var(--s3); }
+  .boxed { background: var(--panel); border: 1px solid var(--line); padding: var(--s2) var(--s3); }
+  .boxed + .boxed { margin-top: 0; }
+  .t { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  b { font: 600 15px/1.2 var(--cond); letter-spacing: .02em; }
+  .pick:hover b { color: var(--gold); }
+  .mv { font: 600 11px/1.4 var(--body); padding: 0 5px; border: 1px solid currentColor; white-space: nowrap; }
+  .mv.up { color: var(--up); } .mv.down { color: var(--gD); }
+  .w { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--body-2); }
+  .ln { margin: 2px 0 0; font-size: 11.5px; color: var(--gold); opacity: .85; }
+</style>
