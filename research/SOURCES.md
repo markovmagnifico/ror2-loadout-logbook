@@ -109,3 +109,5 @@ Checked skill grades for the newer survivors and the October 2026 skills against
 - Cross-checks: Woolie and RedRoc Operator guides, rndThursday Operator guide, cinika1 and MySpaceGuide Acolyte/Enforcer guides.
 
 Changes: Sojourn, Ice Box, Amp Core, Cleanup, Shield Tackle and Dark Summons up to S; FIREWALL, Surge Protection and Anima Echo down to C; Acolyte's passives now contested (Grace safer, Favor higher ceiling). Laser Cutter stays contested (sources split hard).
+
+Lunar items got a second ranking: rndThursday, Ranking every lunar item (2022-08-04), https://www.youtube.com/watch?v=AeTmURbEJEE (source id RT22 in rankings_extra.tsv). 12 lunar grades moved to the median of the two rankings.
