@@ -1,0 +1,131 @@
+# Hand-read placements from tier-list transcripts (item<TAB>source<TAB>grade<TAB>note). F counts as D.
+# RA25 = rndThursday, "Ranking Every DLC Item From WORST to BEST" (2025-11-29, Alloyed Collective items + meals), https://www.youtube.com/watch?v=WWLjOALvehU
+Neutronium Weight	RA25	D	"bordering on F", buggy
+Box of Dynamite	RA25	C
+Kinetic Dampener	RA25	B
+Eclipse Lite	RA25	B	"don't sleep on it"
+Faraday Spur	RA25	B	high B
+Hiker's Boots	RA25	A
+Substandard Duplicator	RA25	A	situational, great on Drifter
+Collector's Compulsion	RA25	A	high A
+Functional Coupler	RA25	S
+Deus Ex Machina	RA25	S
+Networked Suffering	RA25	S
+Faulty Conductor	RA25	S
+Orphaned Core	RA25	S
+Quick Fix	RA25	A
+Seared Steak	RA25	A
+Hearty Stew	RA25	A
+Ultimate Meal	RA25	S
+Sautéed Worms	RA25	S
+# RY25 = Rybread Gaming, "Ranking All Items In Risk Of Rain 2 | Base Game Tier List" (2025-11-15, E8 lens, base-game items only), https://www.youtube.com/watch?v=0KCBexOwzlg
+Armor-Piercing Rounds	RY25	C	"between B and C"
+Bundle of Fireworks	RY25	B
+Cautious Slug	RY25	A
+Crowbar	RY25	C
+Energy Drink	RY25	S
+Focus Crystal	RY25	A
+Gasoline	RY25	S
+Lens-Maker's Glasses	RY25	S
+Medkit	RY25	A
+Monster Tooth	RY25	C
+Paul's Goat Hoof	RY25	S
+Personal Shield Generator	RY25	B
+Repulsion Armor Plate	RY25	A
+Rusted Key	RY25	B
+Soldier's Syringe	RY25	S	"between S and A"
+Sticky Bomb	RY25	B
+Stun Grenade	RY25	B
+Topaz Brooch	RY25	A
+Tougher Times	RY25	S
+Tri-Tip Dagger	RY25	A
+Warbanner	RY25	A
+AtG Missile Mk. 1	RY25	S
+Bandolier	RY25	B
+Berzerker's Pauldron	RY25	C
+Chronobauble	RY25	C
+Death Mark	RY25	B
+Fuel Cell	RY25	A
+Harvester's Scythe	RY25	A
+Hopoo Feather	RY25	S
+Infusion	RY25	A
+Kjaro's Band	RY25	S
+Runald's Band	RY25	S
+Leeching Seed	RY25	C
+Old Guillotine	RY25	C
+Old War Stealthkit	RY25	B
+Predatory Instincts	RY25	A
+Red Whip	RY25	A
+Rose Buckler	RY25	B
+Ukulele	RY25	A
+War Horn	RY25	C
+Wax Quail	RY25	B
+Will-o'-the-wisp	RY25	C
+Charged Perforator	RY25	S
+Empathy Cores	RY25	A
+Mired Urn	RY25	A
+Molten Perforator	RY25	A
+Queen's Gland	RY25	C
+Planula	RY25	C
+Shatterspleen	RY25	S
+Titanic Knurl	RY25	C
+57 Leaf Clover	RY25	S
+Aegis	RY25	A
+Alien Head	RY25	A
+Brainstalks	RY25	C
+Brilliant Behemoth	RY25	S	"could be convinced A"
+Ceremonial Dagger	RY25	B
+Dio's Best Friend	RY25	A
+Frost Relic	RY25	C
+H3AD-5T v2	RY25	S
+Hardlight Afterburner	RY25	A
+Rejuvenation Rack	RY25	C
+Resonance Disc	RY25	C
+Sentient Meat Hook	RY25	B
+Unstable Tesla Coil	RY25	A
+# PC22 = Pope Charles IV, "TIER LIST of all LEGENDARY items" (2022-10-09, before the 2024-25 reworks), https://www.youtube.com/watch?v=ZfhiNPvQaRc
+Aegis	PC22	D
+Alien Head	PC22	B
+Bottled Chaos	PC22	C
+Brainstalks	PC22	C
+Brilliant Behemoth	PC22	S
+Ceremonial Dagger	PC22	S
+Dio's Best Friend	PC22	S
+H3AD-5T v2	PC22	S
+Happiest Mask	PC22	D
+Hardlight Afterburner	PC22	B
+Interstellar Desk Plant	PC22	D
+Laser Scope	PC22	S	bottom of S
+Pocket I.C.B.M.	PC22	A
+N'kuhana's Opinion	PC22	D
+Resonance Disc	PC22	B
+Sentient Meat Hook	PC22	S
+Shattering Justice	PC22	S
+Soulbound Catalyst	PC22	B
+Symbiotic Scorpion	PC22	S	top of S
+Unstable Tesla Coil	PC22	A
+# PE22 = Pope Charles IV, "TIER LIST of all EQUIPMENT" (2022-10-16), https://www.youtube.com/watch?v=-cwxmXm51co (only placements that are unambiguous in the transcript)
+Blast Shower	PE22	B
+Eccentric Vase	PE22	C
+Executive Card	PE22	S
+Gnarled Woodsprite	PE22	A
+Goobo Jr.	PE22	D
+Jade Elephant	PE22	B
+Milky Chrysalis	PE22	B
+Primordial Cube	PE22	C
+The Crowdfunder	PE22	A	high A
+Preon Accumulator	PE22	S
+Volcanic Egg	PE22	D
+Her Biting Embrace	PE22	C
+Shared Design	PE22	S
+Silence Between Two Strikes	PE22	S
+# RR25 = rndThursday, "Ranking the reworked items from WORST to BEST" (2025-01-21, Seekers of the Storm items after the reworks; he rates all of them A or S), https://www.youtube.com/watch?v=EMNVO9MFWCA
+Warped Echo	RR25	A	bottom of A
+Luminous Shot	RR25	A
+Chance Doll	RR25	A
+Electric Boomerang	RR25	A
+Breaching Fin	RR25	A
+War Bonds	RR25	A	top of A
+Seed of Life	RR25	S
+Elusive Antlers	RR25	S
+Longstanding Solitude	RR25	S	"best item in the game"

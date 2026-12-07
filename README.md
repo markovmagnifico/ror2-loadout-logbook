@@ -36,7 +36,9 @@ If PowerShell blocks scripts, prefix with `powershell -ExecutionPolicy Bypass -F
 
 - Change a grade or comment: edit `src/data.js`. Grades are `best`, `good`, `sit`, `weak`, `avoid` (S–D) or `only`.
 - Change game plans or tags: edit `src/content.js`.
-- Change item grades: edit `src/items.js`. `base[name] = [grade, why, confidence]`; `surv[survivor] = [[item, grade, why, "s"|"i" (sourced/inferred), loadout note, "u"|"d"|"c" (better/worse/core)], ...]`. Names must match the in-game English name. The file was generated once from `research/synth/*.md` by `tools/synth_parse.ps1` + `tools/synth_to_items.ps1`; re-running those overwrites hand edits.
+- Change item grades: edit `src/items.js`. `base[name] = [grade, why, rankings, contested]`; `surv[survivor] = [[item, grade, why, "s"|"i" (sourced/inferred), loadout note, "u"|"d"|"c"|"x" (better/worse/core/contested)], ...]`. Names must match the in-game English name.
+- General grades are the median of independent rankings: `research/synth/rankings_extra.tsv` holds hand-read placements from tier-list videos (add a line per item when you watch a new one; `tools/tier_by_chapter.ps1` and `tools/tier_calls.ps1` help read them off transcripts). Then run `tools/rank_matrix.ps1` (writes `research/synth/rankings.tsv`), `tools/apply_medians.ps1` (sets grades, ranking counts and contested flags in `src/items.js`) and `tools/reconcile_survivors.ps1` (keeps survivor adjustments consistent).
+- `tools/synth_parse.ps1` + `tools/synth_to_items.ps1` generated `src/items.js` from the first research pass; re-running them overwrites hand edits.
 - Refresh the full item catalogue after a patch: `tools/catalog_run.ps1` (slow, ~10 min), then `build.ps1`.
 - Add an item that has no icon yet: add its bundle id to `tools/item_bundles.txt` and run `update-from-game.ps1`.
 

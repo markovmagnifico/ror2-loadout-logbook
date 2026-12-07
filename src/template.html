@@ -187,6 +187,9 @@ a.it{text-decoration:none;color:inherit} a.it:hover b{color:var(--gold)}
 .it .ln{display:block;font-size:11.5px;color:var(--gold);opacity:.85;margin-top:2px}
 details.full{margin-top:var(--s4)} details.full>summary{cursor:pointer;color:var(--muted);font:600 13px var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:var(--s2) 0}
 details.full>summary:hover{color:var(--text)} details.full .tboard{margin-top:var(--s2)}
+.ctd{font:600 10.5px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--gC);border:1px dashed currentColor;padding:1px 5px}
+.nsrc{color:var(--faint);font-size:12.5px;margin:0 0 var(--s2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ti.thin .ico{opacity:.62} .ti.thin:hover .ico{opacity:1}
 .srcnote{color:var(--faint);font-size:12px;margin-top:var(--s3)}
 .ipage .lbl{font:600 11px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:var(--s2) 0 4px}
 .ipage .ingame{background:var(--panel);border:1px solid var(--line);padding:var(--s3);font-size:14px;line-height:1.5}
@@ -450,15 +453,16 @@ function Item(it, eq){
 function Items(c){
   const adj = ADJ[c.name]; if (!adj) return "";
   const rows = Object.entries(adj).map(([n, a]) => ({ it: ITEM_BY[n], a })).filter(r => r.it);
-  const kind = r => { const b = r.it.base; if (r.a.d === "d") return "down"; if (b && ORDER[r.a.g] < ORDER[b]) return "up"; return ORDER[r.a.g] <= ORDER.A ? "core" : "same"; };
-  const card = r => { const k = kind(r); return `<a class="it ${RAR[r.it.c]}" href="#/item/${r.it.slug}">${itemIcon(r.it, 44)}<div><b>${chip(r.a.g)}${esc(r.it.n)}${k==="up"||k==="down" ? `<span class="mv ${k}">${k==="up"?"▲":"▼"} from ${r.it.base}</span>` : ""}</b><span class="w">${esc(r.a.w)}</span>${r.a.l ? `<span class="ln">With ${esc(r.a.l)}</span>` : ""}</div></a>`; };
+  const kind = r => { const b = r.it.base; if (b && ORDER[r.a.g] < ORDER[b]) return "up"; if (b ? ORDER[r.a.g] > ORDER[b] : r.a.d === "d") return "down"; return ORDER[r.a.g] <= ORDER.A ? "core" : "same"; };
+  const card = r => { const k = kind(r); return `<a class="it ${RAR[r.it.c]}" href="#/item/${r.it.slug}">${itemIcon(r.it, 44)}<div><b>${chip(r.a.g)}${esc(r.it.n)}${k==="up"||k==="down" ? `<span class="mv ${k}">${k==="up"?"▲":"▼"} from ${r.it.base}</span>` : ""}${r.a.d === "x" ? `<span class="ctd">Contested</span>` : ""}</b><span class="w">${esc(r.a.w)}</span>${r.a.l ? `<span class="ln">With ${esc(r.a.l)}</span>` : ""}</div></a>`; };
   const col = (title, list, empty) => `<div class="icol"><h3>${title}</h3>${list.length ? list.sort((a,b)=>ORDER[a.a.g]-ORDER[b.a.g]).map(card).join("") : `<div class="empty">${empty}</div>`}</div>`;
   const isEq = r => ECATS.some(([k]) => k === r.it.c);
   const items = rows.filter(r => !isEq(r)), eqs = rows.filter(isEq);
-  const core = items.filter(r => kind(r) === "core"), up = items.filter(r => kind(r) === "up"), down = items.filter(r => ["down","same"].includes(kind(r)));
+  const core = items.filter(r => kind(r) === "core"), up = items.filter(r => kind(r) === "up"), down = items.filter(r => kind(r) === "down" || (kind(r) === "same" && r.a.d === "d")), also = items.filter(r => kind(r) === "same" && r.a.d !== "d");
   const std = ITEMS.filter(it => ["white","green","red","boss","lunar","void"].includes(it.c));
   return `<h2 class="sec">Items <small>Graded for ${esc(c.name)}'s kit · frame color = rarity</small></h2>
     <div class="iboard">${col(`${chip("S")}Core`, core, "No survivor-specific core picks.")}${col(`<span class="mv up">▲</span>Better than usual`, up, "Nothing stands out.")}${col(`<span class="mv down">▼</span>Worse than usual`, down, "No notable traps.")}</div>
+    ${also.length ? `<div class="equip"><div class="kicker">Also worth knowing · same grade as usual</div>${also.sort((a,b)=>ORDER[a.a.g]-ORDER[b.a.g]).map(card).join("")}</div>` : ""}
     ${eqs.length ? `<div class="equip"><div class="kicker">Equipment</div>${eqs.sort((a,b)=>ORDER[a.a.g]-ORDER[b.a.g]).map(card).join("")}</div>` : ""}
     <details class="full"><summary>Full item tier list for ${esc(c.name)} (${std.length} items)</summary>${TierBoard(std, c.name, "").replace(/^<h2.*?<\/h2>/, "")}
       <p class="whonote">▲▼ = moved from its general grade for ${esc(c.name)}, gold outline = core pick, everything else uses the general grade. <a href="#/items" data-who="${esc(c.name)}">Open on the Items page</a></p></details>
@@ -472,7 +476,7 @@ const ECATS = [["equip","Equipment"],["lunareq","Lunar"],["aspect","Elite aspect
 const CORDER = ["white","green","red","boss","lunar","void","food","cursed","hex","page","equip","lunareq","aspect"];
 const CAT_ON = new Set(["white","green","red","boss","lunar","void","equip","lunareq"]);
 const CATNAME = Object.fromEntries([...CATS, ...ECATS.map(([k,v]) => [k, k==="lunareq" ? "Lunar equipment" : k==="aspect" ? "Elite aspect" : v])]);
-const ITEMS = Object.entries(GAME.items).map(([n, d]) => ({ n, ...d, slug: slug(n), base: (ITEMDATA.base[n] || [])[0] || null, why: (ITEMDATA.base[n] || [])[1] || "", conf: (ITEMDATA.base[n] || [])[2] || "" }));
+const ITEMS = Object.entries(GAME.items).map(([n, d]) => ({ n, ...d, slug: slug(n), base: (ITEMDATA.base[n] || [])[0] || null, why: (ITEMDATA.base[n] || [])[1] || "", nsrc: +(ITEMDATA.base[n] || [])[2] || 0, split: !!(ITEMDATA.base[n] || [])[3] }));
 const ITEM_BY = Object.fromEntries(ITEMS.map(i => [i.n, i]));
 const ADJ = {};   // ADJ[survivor][item] = {g, w, b, l}
 for (const [s, rows] of Object.entries(ITEMDATA.surv)) { ADJ[s] = {}; for (const [n, g, w, b, l, d] of rows) if (ITEM_BY[n]) ADJ[s][n] = { g, w, b, l, d }; }
@@ -511,8 +515,8 @@ function TierBoard(list, who, title){
     if (!l.length) return "";
     return `<div class="trow"><div class="tlab">${g ? chip(g) + `<span>${GLABEL[g]}</span>` : `<span class="ung">Not graded</span>`}</div><div class="tcell">${l.map(it => {
       const a = arrow(it, who), adj = who && ADJ[who] && ADJ[who][it.n];
-      const tip = [it.n, adj ? `${who}: ${adj.w}` : it.why].filter(Boolean).join(" · ");
-      return `<a class="ti ${RAR[it.c]} ${a} ${adj && !a ? "core" : ""}" href="#/item/${it.slug}" title="${esc(tip)}">${itemIcon(it, 48)}${a ? `<i class="arw">${a==="up"?"▲":"▼"}</i>` : ""}<span class="tn">${esc(it.n)}</span></a>`; }).join("")}</div></div>`;
+      const tip = [it.n, adj ? `${who}: ${adj.w}` : it.why, !adj && it.split ? "Contested: rankings disagree" : ""].filter(Boolean).join(" · ");
+      return `<a class="ti ${RAR[it.c]} ${a} ${adj && !a && adj.d !== "x" ? "core" : ""} ${!adj && it.nsrc <= 1 ? "thin" : ""}" href="#/item/${it.slug}" title="${esc(tip)}">${itemIcon(it, 48)}${a ? `<i class="arw">${a==="up"?"▲":"▼"}</i>` : ""}<span class="tn">${esc(it.n)}</span></a>`; }).join("")}</div></div>`;
   }).join("");
   return `<h2 class="sec">${title}<small>${list.length} shown</small></h2><div class="tboard">${rows}</div>`;
 }
@@ -522,7 +526,7 @@ function Boards(){
   const items = pick(CATS), eq = pick(ECATS);
   const adj = who && ADJ[who] ? Object.keys(ADJ[who]).length : 0;
   document.getElementById("iboards").innerHTML =
-    (who ? `<p class="whonote">${esc(who)}: ${adj} items re-graded for this survivor. ▲ better on them than usual, ▼ worse, gold outline = core pick. <a href="#/${slug(who)}">Open ${esc(who)}'s page</a></p>` : "") +
+    (who ? `<p class="whonote">${esc(who)}: ${adj} items re-graded for this survivor. ▲ better on them than usual, ▼ worse, gold outline = core pick. <a href="#/${slug(who)}">Open ${esc(who)}'s page</a></p>` : `<p class="whonote">Faded icons rest on a single ranking (or none), so treat them as one opinion. Open an item to see how many rankings back it.</p>`) +
     (TierBoard(items, who, "Items") || `<p class="whonote">No items match.</p>`) + TierBoard(eq, who, "Equipment");
 }
 
@@ -536,12 +540,12 @@ function ItemPage(it){
   const up = per.filter(x => !it.base || ORDER[x.a.g] < ORDER[it.base] || (x.a.g === it.base && x.a.g === "S"));
   const down = per.filter(x => it.base && ORDER[x.a.g] > ORDER[it.base]);
   const same = per.filter(x => !up.includes(x) && !down.includes(x));
-  const who = list => list.map(({c, a}) => `<a class="wrow" href="#/${c.slug}">${portrait(c, 40)}<div><b>${chip(a.g)}${esc(c.name)}${a.l ? `<small>with ${esc(a.l)}</small>` : ""}</b><span>${esc(a.w)}</span><em>${a.b === "s" ? "Sourced" : "Inferred from the kit"}</em></div></a>`).join("");
+  const who = list => list.map(({c, a}) => `<a class="wrow" href="#/${c.slug}">${portrait(c, 40)}<div><b>${chip(a.g)}${esc(c.name)}${a.l ? `<small>with ${esc(a.l)}</small>` : ""}${a.d === "x" ? `<span class="ctd">Contested</span>` : ""}</b><span>${esc(a.w)}</span><em>${a.b === "s" ? "Sourced" : "Inferred from the kit"}</em></div></a>`).join("");
   const strip = SURV.map(c => { const g = gradeFor(it, c.name); return `<a class="sg ${g || "O"}" href="#/${c.slug}" title="${esc(c.name)}: ${g || "not graded"}">${portrait(c, 34)}${g ? chip(g) : chip("O")}</a>`; }).join("");
   document.getElementById("view").innerHTML = `<div class="home ipage"><div class="ihead">
       <span class="ibig ${RAR[it.c]}">${itemIcon(it, 112)}</span>
       <div><div class="kicker">${esc(CATNAME[it.c] || "")}${it.k === "equipment" && +it.cd > 0 ? ` · Cooldown ${+it.cd}s` : ""}</div><h1>${esc(it.n)}</h1>
-        ${it.base ? `<p class="bline">${chip(it.base)}<b>${GLABEL[it.base]}</b> in general${it.why ? ` · ${esc(it.why)}` : ""}</p>` : `<p class="bline">Not graded yet.</p>`}
+        ${it.base ? `<p class="bline">${chip(it.base)}<b>${GLABEL[it.base]}</b> in general${it.why ? ` · ${esc(it.why)}` : ""}</p><p class="nsrc">${it.split ? `<span class="ctd">Contested</span> ${it.nsrc} rankings disagree by two or more tiers; this is the middle of them.` : it.nsrc >= 3 ? `Based on ${it.nsrc} rankings that broadly agree.` : it.nsrc === 2 ? "Based on 2 rankings that broadly agree." : it.nsrc === 1 ? "Based on a single ranking, so treat it as one opinion." : "No ranking found; graded from what the item does."}</p>` : `<p class="bline">Not graded yet.</p>`}
         ${it.p ? `<p class="pk">${esc(it.p)}</p>` : ""}</div></div>
     ${it.d ? `<div class="lbl">In-game</div><div class="ingame">${esc(it.d)}</div>` : ""}
     <h2 class="sec">By survivor <small>Grade for each survivor's kit</small></h2><div class="strip">${strip}</div>
