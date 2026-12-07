@@ -284,8 +284,8 @@ function Home(){
   document.getElementById("view").innerHTML = `<div class="home">
     <section class="intro">
       <div><div class="kicker">Risk of Rain 2</div><h1>Loadout Logbook</h1>
-        <p>Every survivor's loadout options, graded from <b>S</b> (take this) to <b>D</b> (skip), plus item picks and a game plan. Click a survivor to open their page.</p>
-        <p>Consensus top three: <b>Seeker, False Son and Loader</b>, with Railgunner close behind on Eclipse 8. REX and Commando are the most-cited strugglers on Eclipse 8.</p></div>
+        <p>Pick a survivor to see every skill graded S to D, the items worth grabbing and how to play them. Grades reflect community consensus as of December 2026.</p>
+        <p><b>Current meta:</b> Seeker, False Son and Loader on top; REX and Commando struggle on Eclipse 8.</p></div>
       <div class="keybox">
         ${["S","A","B","C","D"].map(g=>`${chip(g)}<span><b>${GLABEL[g]}</b> · ${({S:"clear consensus pick",A:"solid, roughly even with alternatives",B:"depends on build or difficulty",C:"usually outclassed",D:"broadly considered not worth it"})[g]}</span>`).join("")}
         <span class="flag new" style="justify-self:start">New</span><span>Added in the Oct 2026 update; opinion still settling</span>
