@@ -176,7 +176,52 @@ table.matrix{width:100%;border-collapse:collapse;background:var(--panel);border:
 .pcard p{margin:0;color:#c3cdd8;font-size:13.5px}
 .foot{margin-top:var(--s6);color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s3)}
 @media (max-width:1000px){ .intro{grid-template-columns:1fr} .surv{padding:var(--s5)} .brow{grid-template-columns:96px repeat(5,1fr)} .detail{padding-left:var(--s4)} .iboard{grid-template-columns:1fr} .head{grid-template-columns:96px 1fr} .head .port{width:96px;height:96px} .head .conf{grid-column:1 / -1;justify-self:start} }
-</style>
+@media (max-width:720px){
+  .bar .in{flex-wrap:wrap;gap:var(--s2) var(--s3);padding:var(--s2) var(--s4)}
+  .bar input[type=search]{width:100%;order:3}
+  .legend>span,.crumbs{display:none}
+  .legend .navbtn{padding:3px 8px}
+  /* home: matrix becomes one card per survivor */
+  .home{padding:var(--s4) var(--s4) 64px}
+  .intro h1{font-size:32px}
+  .matrix thead{display:none}
+  table.matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
+  .matrix td{border:none;padding:2px var(--s4)}
+  .matrix td:empty,.matrix td[data-c]:empty{display:none}
+  .matrix td:last-child{min-width:0}
+  .matrix tr.row{border-bottom:1px solid var(--line);padding:var(--s3) 0}
+  .matrix tr.row td:first-child{padding-bottom:var(--s2)}
+  .matrix td[data-c]{display:grid;grid-template-columns:76px 1fr;align-items:start}
+  .matrix td[data-c]::before{content:attr(data-c);font:600 10px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding-top:6px}
+  .matrix td[data-c]>*{grid-column:2}
+  .matrix td[data-c="Other"]{display:block}
+  .matrix td[data-c="Other"]::before{content:none}
+  .who{min-width:0}
+  /* survivor page: rail becomes a horizontal strip */
+  .page{grid-template-columns:1fr}
+  .rail{position:static;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:var(--s2) var(--s3);border-right:none;border-bottom:1px solid var(--line)}
+  .rail a{width:40px;height:40px}
+  .surv{padding:var(--s4) var(--s4) 64px}
+  .head{grid-template-columns:72px 1fr;gap:var(--s3);align-items:start}
+  .head .port{width:72px;height:72px}
+  .head .port .ico{width:72px!important;height:72px!important}
+  .head h1{font-size:34px}
+  .stats div{flex:1 1 33%;border-bottom:1px solid var(--line)}
+  h2.sec{margin-top:var(--s6)} h2.sec small{display:none}
+  /* tier board stacks: one block per slot, grade chip beside each group */
+  .brow,.brow[style]{grid-template-columns:1fr!important}
+  .brow.hdr{display:none}
+  .brow>.lab{background:var(--panel-2);padding:var(--s2) var(--s3)}
+  .brow>.cell{border-left:none;min-height:0;padding:var(--s2) var(--s3) var(--s2) 46px;position:relative}
+  .brow>.cell:empty{display:none}
+  .brow>.cell[data-g]::before{content:attr(data-g);position:absolute;left:var(--s3);top:calc(var(--s2) + 13px);width:22px;height:22px;display:grid;place-items:center;font:700 13px var(--cond);border:1px solid currentColor}
+  .cell.S::before{color:var(--gS)} .cell.A::before{color:var(--gA)} .cell.B::before{color:var(--gB)} .cell.C::before{color:var(--gC)} .cell.D::before{color:var(--gD)}
+  .detail,.detail[style]{padding:var(--s3)!important}
+  .detail.show{grid-template-columns:48px 1fr;gap:var(--s3)}
+  .detail .ico{width:48px!important;height:48px!important}
+  .detail h4{font-size:19px;flex-wrap:wrap}
+  .equip .it{max-width:none;width:100%}
+}</style>
 </head>
 <body>
 <header class="bar"><div class="in" id="bar"></div></header>
@@ -262,7 +307,7 @@ function Row(c){
   c.slots.forEach(s => by[colOf(s.slot)].push(s));
   const cell = k => by[k].map(s => (k==="Other"?`<div class="slotlab">${esc(s.slot)}</div>`:"") +
     [...s.opts].sort((a,b)=>ORDER[a.g]-ORDER[b.g]).map(o => `<div class="mo ${o.g}">${icon(o,22)}${chip(o.g)}<span class="nm">${esc(o.n)}</span>${flags(o)}</div>`).join("")).join("");
-  return `<tr class="row" data-s="${c.slug}"><td><div class="who">${portrait(c,44)}<div><b>${esc(c.name)}</b><small>${esc(c.dlc.replace(/\s*\(.*\)/,""))}</small></div></div></td>${COLS.map(k=>`<td>${cell(k)}</td>`).join("")}</tr>`;
+  return `<tr class="row" data-s="${c.slug}"><td><div class="who">${portrait(c,44)}<div><b>${esc(c.name)}</b><small>${esc(c.dlc.replace(/\s*\(.*\)/,""))}</small></div></div></td>${COLS.map(k=>`<td data-c="${k}">${cell(k)}</td>`).join("")}</tr>`;
 }
 function Filter(){
   const q = document.getElementById("q").value.trim().toLowerCase();
@@ -291,7 +336,7 @@ function Survivor(c){
   let rid = 0;
   const board = choice.map(s => {
     const r = rid++;
-    const cells = ["S","A","B","C","D"].map(g => `<div class="cell ${g}">${s.opts.map((o,oi) => o.g === g ? Card(o, `${r}-${oi}`) : "").join("")}</div>`).join("");
+    const cells = ["S","A","B","C","D"].map(g => `<div class="cell ${g}" data-g="${g}">${s.opts.map((o,oi) => o.g === g ? Card(o, `${r}-${oi}`) : "").join("")}</div>`).join("");
     const det = s.opts.map((o,oi) => Detail(o, `${r}-${oi}`)).join("");
     return `<div class="brow"><div class="lab">${esc(s.slot)}${s.note ? `<small>${esc(s.note)}</small>` : ""}</div>${cells}${det}</div>`;
   }).join("");
@@ -317,7 +362,7 @@ function Survivor(c){
     if (!was) { d.classList.add("show"); card.classList.add("open"); }
   });
   window.scrollTo(0, 0);
-  const rail = v.querySelector(".rail"), on = rail.querySelector("a.on"); rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24;
+  const rail = v.querySelector(".rail"), on = rail.querySelector("a.on"); rail.scrollTop = on.offsetTop - rail.clientHeight / 2 + 24; rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + 20;
 }
 function Card(o, id){ return `<button class="card" data-d="${id}">${icon(o,40)}<span><b>${esc(o.n)}</b>${(o.f||[]).length ? `<span class="fls">${flags(o)}</span>` : ""}</span></button>`; }
 function Meta(o){ const k = o.game; if (!k) return ""; const p = []; if (k.cd && +k.cd > 0 && !(+k.cd <= 1 && /drone/i.test(o.n))) p.push(`Cooldown ${+k.cd}s`); if (k.st && +k.st > 1) p.push(`${k.st} charges`); return p.join(" · "); }
